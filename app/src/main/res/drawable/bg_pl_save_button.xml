@@ -7,3 +7,4 @@
         android:endColor="#00ae75"
         android:type="linear" />
     <corners android:radius="15dp" />
+</shape>

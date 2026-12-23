@@ -8,3 +8,4 @@
         android:endColor="#05a96f"
         android:type="linear" />
     <corners android:radius="25dp" />
+</shape>

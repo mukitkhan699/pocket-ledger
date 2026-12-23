@@ -7,3 +7,4 @@
         android:centerColor="#02090c"
         android:endColor="#03100e"
         android:type="linear" />
+</shape>

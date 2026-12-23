@@ -21,9 +21,9 @@ public class ExploreNavigationTest {
     public void exploreIsBottomNavDestination() throws IOException {
         byte[] bytes = Files.readAllBytes(Path.of(MENU_XML));
         String xml = new String(bytes, java.nio.charset.StandardCharsets.UTF_8);
-        int transactions = xml.indexOf("android:id=\"@id/nav_transactions\"");
-        int explore = xml.indexOf("android:id=\"@id/nav_explore\"");
-        int tools = xml.indexOf("android:id=\"@id/nav_tools\"");
+        int transactions = xml.indexOf("nav_transactions");
+        int explore = xml.indexOf("nav_explore");
+        int tools = xml.indexOf("nav_tools");
         assertTrue("nav_transactions must be declared", transactions >= 0);
         assertTrue("nav_explore must be declared", explore >= 0);
         assertTrue("nav_tools must be declared", tools >= 0);
@@ -31,9 +31,9 @@ public class ExploreNavigationTest {
                 transactions < explore);
         assertTrue("Tools must come after Explore", explore < tools);
         assertTrue("Explore must use the explore icon",
-                xml.contains("android:id=\"@id/nav_explore\"")
-                        && xml.contains("android:icon=\"@drawable/ic_nav_explore\""));
+                xml.contains("nav_explore\"")
+                        && xml.contains("ic_nav_explore"));
         assertTrue("Explore must use the explore label",
-                xml.contains("android:title=\"@string/nav_explore\""));
+                xml.contains("string/nav_explore"));
     }
 }

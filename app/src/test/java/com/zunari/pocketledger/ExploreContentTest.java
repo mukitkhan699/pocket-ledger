@@ -7,6 +7,8 @@ import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
+import java.util.List;
+
 import com.zunari.pocketledger.adapters.InsightAdapter;
 import com.zunari.pocketledger.models.ExploreItem;
 import com.zunari.pocketledger.utils.ExploreContent;
@@ -51,12 +53,13 @@ public class ExploreContentTest {
 
     @Test
     public void adapterHandlesEmptyAndPopulatedLists() {
-        InsightAdapter.Listener listener = item -> {
-        };
-        InsightAdapter adapter = new InsightAdapter(listener);
+        InsightAdapter adapter = new InsightAdapter(item -> {
+        });
         assertEquals(0, adapter.getItemCount());
-        adapter.setItems(ExploreContent.itemsByCategory("saving"));
-        assertTrue(adapter.getItemCount() > 0);
+        List<ExploreItem> saving = ExploreContent.itemsByCategory("saving");
+        assertFalse("saving category must have items", saving.isEmpty());
+        adapter.setItems(saving);
+        assertEquals(saving.size(), adapter.getItemCount());
         adapter.clear();
         assertEquals(0, adapter.getItemCount());
     }

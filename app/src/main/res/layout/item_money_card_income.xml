@@ -54,9 +54,8 @@
             android:textColor="#10e89d"
             android:textSize="32sp"
             android:textStyle="bold"
-            android:lineHeight="0.99"
-            android:letterSpacing="-0.03"
-            android:whiteSpace="nowrap" />
+            android:lineSpacingMultiplier="0.99"
+            android:letterSpacing="-0.03" />
 
         <!-- Period -->
         <LinearLayout

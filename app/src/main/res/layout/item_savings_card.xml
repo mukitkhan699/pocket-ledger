@@ -45,7 +45,7 @@
             <ImageView
                 android:layout_width="17dp"
                 android:layout_height="17dp"
-                android:layout_marginLeft="auto"
+                
                 android:contentDescription="@string/content_description_chevron"
                 android:scaleType="centerInside"
                 android:src="@drawable/ic_chevron_right"

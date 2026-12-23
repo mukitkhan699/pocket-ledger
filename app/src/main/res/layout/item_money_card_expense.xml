@@ -38,7 +38,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="11dp"
-                android:text="@string/expense"
+                android:text="@string/type_expense"
                 android:textColor="#ccd6dc"
                 android:textSize="13sp"
                 android:textStyle="bold" />
@@ -54,9 +54,8 @@
             android:textColor="#ff646c"
             android:textSize="32sp"
             android:textStyle="bold"
-            android:lineHeight="0.99"
-            android:letterSpacing="-0.03"
-            android:whiteSpace="nowrap" />
+            android:lineSpacingMultiplier="0.99"
+            android:letterSpacing="-0.03" />
 
         <!-- Period -->
         <LinearLayout

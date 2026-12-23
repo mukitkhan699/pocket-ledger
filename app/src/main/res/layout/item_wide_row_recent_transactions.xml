@@ -33,7 +33,7 @@
         android:id="@+id/viewAllTransactions"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginLeft="auto"
+        
         android:text="@string/view_all"
         android:textColor="#10e89d"
         android:textSize="12sp" />

@@ -30,7 +30,7 @@ import okhttp3.ResponseBody;
 
 /**
  * Fetches and parses RSS/Atom feeds from publishers. Uses OkHttp directly
- * (no third-party news SDK, no Supabase). All parsing is local SAX-based XML
+ * (no third-party news SDK). All parsing is local SAX-based XML
  * parsing; no remote code execution.
  *
  * Feed URLs are public publisher RSS/Atom endpoints. No authentication is

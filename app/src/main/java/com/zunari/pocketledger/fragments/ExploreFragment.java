@@ -47,7 +47,7 @@ import java.util.List;
  * only from publishers the user has explicitly enabled, cached in a separate
  * SQLite database ({@code pocket_ledger_news.db}), and read from that cache
  * for display. No network request is made before the user enables at least one
- * publisher. No Supabase, no authentication, no cloud sync.
+ * publisher. No cloud authentication, no cloud synchronization.
  */
 public class ExploreFragment extends Fragment
         implements ArticleAdapter.Listener, PublisherPickerSheet.Listener {

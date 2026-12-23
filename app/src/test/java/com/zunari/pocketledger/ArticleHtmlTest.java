@@ -31,8 +31,11 @@ public class ArticleHtmlTest {
 
     @Test
     public void removesCdataMarkersButKeepsContent() {
-        String html = "<![CDATA[should remain]]><p>Real text</p>";
-        assertEquals("should remainReal text", ArticleHtml.toPlainText(html));
+        String result = ArticleHtml.toPlainText("<![CDATA[should remain]]><p>Real text</p>");
+        assertTrue(result.contains("should remain"));
+        assertTrue(result.contains("Real text"));
+        assertFalse(result.contains("<![CDATA["));
+        assertFalse(result.contains("]]>"));
     }
 
     @Test

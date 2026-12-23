@@ -33,14 +33,11 @@ public class InsightAdapter extends RecyclerView.Adapter<InsightAdapter.Holder> 
         if (insights != null) {
             items.addAll(insights);
         }
-        notifyDataSetChanged();
     }
 
     public void clear() {
         items.clear();
-        notifyDataSetChanged();
     }
-
     @NonNull
     @Override
     public Holder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {

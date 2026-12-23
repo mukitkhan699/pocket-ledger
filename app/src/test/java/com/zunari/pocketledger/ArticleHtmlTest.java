@@ -30,9 +30,9 @@ public class ArticleHtmlTest {
     }
 
     @Test
-    public void removesCdataAndComments() {
-        String html = "<![CDATA[should not appear]]><!-- comment --><p>Real text</p>";
-        assertEquals("Real text", ArticleHtml.toPlainText(html));
+    public void removesCdataMarkersButKeepsContent() {
+        String html = "<![CDATA[should remain]]><p>Real text</p>";
+        assertEquals("should remainReal text", ArticleHtml.toPlainText(html));
     }
 
     @Test

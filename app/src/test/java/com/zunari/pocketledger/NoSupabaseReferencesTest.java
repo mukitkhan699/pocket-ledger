@@ -71,6 +71,9 @@ public class NoSupabaseReferencesTest {
         try (Stream<Path> walk = Files.walk(directory)) {
             walk.filter(Files::isRegularFile)
                     .filter(file -> !file.getFileName().toString().endsWith("Test.java"))
+                    // The historical audit report under documentation/research/
+                    // legitimately discusses the prior Supabase integration.
+                    .filter(file -> !file.toString().contains("documentation/research/"))
                     .forEach(file -> assertNoMatchesInFile(file, regex));
         }
     }

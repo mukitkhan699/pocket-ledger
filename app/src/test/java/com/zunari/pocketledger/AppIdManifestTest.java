@@ -34,10 +34,13 @@ public class AppIdManifestTest {
     }
 
     @Test
-    public void manifestHasNoNetworkPermissions() throws IOException {
+    public void manifestHasNetworkPermissionForNewsOnly() throws IOException {
         String manifest = readFile(MANIFEST);
-        assertFalse("INTERNET permission must be removed",
+        // INTERNET is required for user-enabled news feed fetching.
+        assertTrue("INTERNET permission required for news",
                 manifest.contains("android.permission.INTERNET"));
+        // ACCESS_NETWORK_STATE is not required (ConnectivityManager#getActiveNetwork
+        // works without it on modern Android).
         assertFalse("ACCESS_NETWORK_STATE permission must be removed",
                 manifest.contains("android.permission.ACCESS_NETWORK_STATE"));
     }
@@ -47,10 +50,10 @@ public class AppIdManifestTest {
         String manifest = readFile(MANIFEST);
         assertTrue("SplashActivity missing", manifest.contains(".activities.SplashActivity"));
         assertTrue("MainActivity missing", manifest.contains(".activities.MainActivity"));
+        assertTrue("ArticleDetailActivity missing",
+                manifest.contains(".activities.ArticleDetailActivity"));
         assertFalse("AuthActivity must be removed",
                 manifest.contains(".activities.AuthActivity"));
-        assertFalse("ArticleDetailActivity must be removed",
-                manifest.contains(".activities.ArticleDetailActivity"));
         assertFalse("obsolete package name in manifest",
                 manifest.contains("com.pocketledger"));
     }

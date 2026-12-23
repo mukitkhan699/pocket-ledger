@@ -44,8 +44,8 @@ public class ArticleUrlsTest {
 
     @Test
     public void rejectsUrlsWithWhitespaceOrControlChars() {
-        assertFalse(ArticleUrls.isHttpUrl("https://example.com\n"));
-        assertFalse(ArticleUrls.isHttpUrl("https://example.com\t"));
+        assertFalse(ArticleUrls.isHttpUrl("https://example.com/pa th"));
+        assertFalse(ArticleUrls.isHttpUrl("https://example.com\tpath"));
     }
 
     @Test

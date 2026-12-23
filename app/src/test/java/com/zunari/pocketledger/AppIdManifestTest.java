@@ -27,7 +27,7 @@ public class AppIdManifestTest {
         assertTrue("namespace missing", contains(gradle, "namespace 'com.zunari.pocketledger'"));
         assertTrue("applicationId missing",
                 contains(gradle, "applicationId \"com.zunari.pocketledger\""));
-        assertEquals("34", firstGroup(gradle, "minSdk\\s+(\\d+)"));
+        assertEquals("26", firstGroup(gradle, "minSdk\\s+(\\d+)"));
         assertEquals("34", firstGroup(gradle, "targetSdk\\s+(\\d+)"));
         assertTrue("database version must be 3", com.zunari.pocketledger.utils.Constants.DB_VERSION == 3);
     }

@@ -86,7 +86,7 @@
                 android:id="@+id/notificationButton"
                 android:layout_width="45dp"
                 android:layout_height="45dp"
-                
+                android:layout_marginLeft="auto"
                 android:background="@android:color/transparent"
                 android:padding="0dp"
                 android:scaleType="centerInside"
@@ -108,26 +108,39 @@
                 android:orientation="horizontal"
                 android:layout_marginTop="0dp">
 
-                <include layout="@layout/item_money_card_income" />
-                <include layout="@layout/item_money_card_expense" />
+                <include
+                    android:id="@+id/incomeCard"
+                    layout="@layout/item_money_card_income" />
+                <include
+                    android:id="@+id/expenseCard"
+                    layout="@layout/item_money_card_expense" />
             </LinearLayout>
-
         </LinearLayout>
 
         <!-- ===== Wide Row: Expense Category Breakdown ===== -->
-        <include layout="@layout/item_wide_row_category" />
+        <include
+            android:id="@+id/itemWideRowCategory"
+            layout="@layout/item_wide_row_category" />
 
         <!-- ===== Wide Row: Recent Transactions ===== -->
-        <include layout="@layout/item_wide_row_recent_transactions" />
+        <include
+            android:id="@+id/itemWideRowRecent"
+            layout="@layout/item_wide_row_recent_transactions" />
 
         <!-- ===== Empty State (shown when no transactions) ===== -->
-        <include layout="@layout/item_empty_state" />
+        <include
+            android:id="@+id/itemEmptyState"
+            layout="@layout/item_empty_state" />
 
         <!-- ===== Savings Card ===== -->
-        <include layout="@layout/item_savings_card" />
+        <include
+            android:id="@+id/itemSavingsCard"
+            layout="@layout/item_savings_card" />
 
         <!-- ===== Quick Add Transaction ===== -->
-        <include layout="@layout/item_quick_add" />
+        <include
+            android:id="@+id/itemQuickAdd"
+            layout="@layout/item_quick_add" />
 
         <!-- Bottom padding for nav -->
         <View

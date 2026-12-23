@@ -90,33 +90,37 @@ public class DashboardFragment extends Fragment {
         avatar = view.findViewById(R.id.avatar);
         notificationButton = view.findViewById(R.id.notificationButton);
 
-        // Money cards
-        incomeAmount = view.findViewById(R.id.incomeAmount);
-        expenseAmount = view.findViewById(R.id.expenseAmount);
+        // Money cards - find through include parents
+        View incomeCard = view.findViewById(R.id.incomeCard);
+        View expenseCard = view.findViewById(R.id.expenseCard);
+        incomeAmount = incomeCard.findViewById(R.id.incomeAmount);
+        expenseAmount = expenseCard.findViewById(R.id.expenseAmount);
 
-        // Wide rows
+        // Wide rows - find through include parents
         view.findViewById(R.id.itemWideRowCategory).setOnClickListener(v ->
                 startActivity(new Intent(requireContext(), CategoriesActivity.class)));
-        viewAllTransactions = view.findViewById(R.id.viewAllTransactions);
+        View wideRowRecent = view.findViewById(R.id.itemWideRowRecent);
+        viewAllTransactions = wideRowRecent.findViewById(R.id.viewAllTransactions);
         viewAllTransactions.setOnClickListener(v -> {
             if (requireActivity() instanceof MainActivity) {
                 ((MainActivity) requireActivity()).openTransactions();
             }
         });
 
-        // Recent transactions
-        recentTransactionsRecyclerView = view.findViewById(R.id.recentTransactionsRecyclerView);
+        // Recent transactions - find through include parent
+        recentTransactionsRecyclerView = wideRowRecent.findViewById(R.id.recentTransactionsRecyclerView);
         recentTransactionsRecyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
-        recentTransactionsEmpty = view.findViewById(R.id.recentTransactionsEmpty);
+        recentTransactionsEmpty = wideRowRecent.findViewById(R.id.recentTransactionsEmpty);
 
-        // Savings card
-        savedAmount = view.findViewById(R.id.savedAmount);
-        savingsTarget = view.findViewById(R.id.savingsTarget);
-        savingsProgress = view.findViewById(R.id.savingsProgress);
-        savingsProgressText = view.findViewById(R.id.savingsProgressText);
+        // Savings card - find through include parent
+        View savingsCard = view.findViewById(R.id.itemSavingsCard);
+        savedAmount = savingsCard.findViewById(R.id.savedAmount);
+        savingsTarget = savingsCard.findViewById(R.id.savingsTarget);
+        savingsProgress = savingsCard.findViewById(R.id.savingsProgress);
+        savingsProgressText = savingsCard.findViewById(R.id.savingsProgressText);
 
-        // Quick add
-        quickAddButton = view.findViewById(R.id.quickAddButton);
+        // Quick add - find through include parent
+        quickAddButton = view.findViewById(R.id.itemQuickAdd);
         quickAddButton.setOnClickListener(v ->
                 startActivity(new Intent(requireContext(), EditTransactionActivity.class)));
 

@@ -288,6 +288,7 @@ public class ExploreFragment extends Fragment {
 
         if (items == null || items.isEmpty()) {
             adapter.clear();
+            adapter.notifyDataSetChanged();
             if (!TextUtils.isEmpty(currentQuery)) {
                 showState(noSearchResultsState);
             } else {
@@ -298,6 +299,7 @@ public class ExploreFragment extends Fragment {
 
         showState(insightList);
         adapter.setItems(items);
+        adapter.notifyDataSetChanged();
     }
 
     private void showLoading(boolean loading) {

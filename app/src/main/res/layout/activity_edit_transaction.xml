@@ -46,7 +46,7 @@
             android:paddingHorizontal="@dimen/screen_padding"
             android:paddingBottom="@dimen/space_24">
 
-            <com.pocketledger.customviews.SegmentedControl
+            <com.zunari.pocketledger.customviews.SegmentedControl
                 android:id="@+id/typeControl"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content" />

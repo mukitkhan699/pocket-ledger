@@ -2,21 +2,22 @@
 
 ## Local SQLite
 
-Database: `pocket_ledger.db` (schema version 2). Money is stored as integer **minor units**
+Database: `pocket_ledger.db` (schema version 3). Pocket Ledger is local-only: SQLite is the
+sole source of truth and there is no cloud schema. Money is stored as integer **minor units**
 (poisha) in `*_minor` columns. Timestamps are UTC ISO-8601 strings with millisecond precision.
 Soft deletes use `deleted = 0/1`.
 
 | Table | Purpose | Key columns |
 | --- | --- | --- |
-| `profiles` | One row per local account | `id` (= user ID), `user_id` unique, `email`, `full_name` |
+| `profiles` | One local device profile | `id` (= user ID), `user_id` unique, `email`, `full_name` |
 | `categories` | Income/expense categories | `id`, `user_id`, `name`, `type`, `icon`, `color`, `is_default`, `is_food` |
 | `transactions` | Income/expense records | `type`, `category_id`, `amount_minor`, `occurred_at` |
 | `loans` | Money borrowed or lent | `direction`, `person_name`, `principal_minor`, `loan_date` |
 | `loan_repayments` | Repayments against a loan | `loan_id`, `amount_minor`, `repayment_date` |
-| `user_settings` | Theme and preferences | `theme`, `auto_sync_enabled`, `last_sync_at` |
-| `sync_metadata` | Pull cursor per table | `user_id`, `table_name`, `last_pulled_at` |
-| `sync_queue` | Pending local changes | `table_name`, `record_id`, `attempts`, `last_error` |
-| `sync_conflicts` | Conflict audit log | `table_name`, `record_id`, `local_payload`, `server_payload` |
+| `user_settings` | Local preferences | `theme` |
+
+There are no `sync_metadata`, `sync_queue`, or `sync_conflicts` tables, and `user_settings`
+stores only the local theme setting.
 
 Constraints and indexes:
 
@@ -28,32 +29,18 @@ Constraints and indexes:
 - DAO upserts update the existing row and only insert when absent. This avoids SQLite
   `INSERT OR REPLACE` deleting and re-inserting rows, which would trigger cascades.
 
-## Cloud PostgreSQL (Supabase)
-
-The cloud schema mirrors the local tables with these differences:
-
-- IDs are `uuid`; `user_id` references `auth.users(id)`.
-- Money is `numeric(12,2)` (`amount`, `principal`).
-- Booleans are real `boolean` columns (`deleted`, `is_default`, `is_food`, `auto_sync_enabled`).
-- Dates are `date`; timestamps are `timestamptz`.
-- `updated_at` is set by a server trigger, so the server clock wins during conflict detection.
-- Partial unique indexes match the local active-row uniqueness rules.
-- RLS restricts every row to `auth.uid() = user_id`.
-
-The full DDL is in [`supabase/migrations/0001_init.sql`](../supabase/migrations/0001_init.sql).
-[`supabase/migrations/0002_remove_meals.sql`](../supabase/migrations/0002_remove_meals.sql) removes
-the retired Hostel Meals tables and columns from cloud projects created with version 1.
-
 ## Schema migrations
 
-- **Version 1 → 2 (local):** `DatabaseHelper.onUpgrade` rebuilds `transactions` without
-  `meal_entry_id` and `user_settings` without `notifications_enabled`, drops the
+- **Version 1 → 2 (local):** `DatabaseHelper.migrateToVersion2` rebuilds `transactions`
+  without `meal_entry_id` and `user_settings` without `notifications_enabled`, drops the
   `meal_settings` and `meal_entries` tables, and removes their stale sync queue/metadata rows.
   Existing transactions, categories, loans, repayments, profiles, and preferences are copied
   forward in place; no database is deleted or reset. Transactions created by the retired meal
   feature remain as ordinary transactions.
-- **Cloud:** apply `0001_init.sql`, then `0002_remove_meals.sql` on new projects. Existing
-  projects only need `0002_remove_meals.sql`.
+- **Version 2 → 3 (local-only):** `DatabaseHelper.migrateToVersion3` rebuilds `user_settings`
+  without `auto_sync_enabled` and `last_sync_at`, then drops `sync_metadata`, `sync_queue`,
+  and `sync_conflicts`. All financial tables and their rows are preserved; no data is deleted
+  or reset. After the migration the app operates entirely offline.
 
 ## Money and dates
 

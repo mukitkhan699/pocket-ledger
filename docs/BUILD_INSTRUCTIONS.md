@@ -16,20 +16,6 @@ distributions locally.
 - A text editor / Git / optional GitHub CLI (`gh`).
 - No local JDK, Android SDK or Gradle installation is needed or used for builds.
 
-## Supabase configuration
-
-Cloud auth/sync is optional. Add GitHub repository secrets (or workspace `local.properties`
-for reference only; it is gitignored and never used on CI):
-
-```properties
-SUPABASE_URL=https://YOUR_PROJECT.supabase.co
-SUPABASE_ANON_KEY=YOUR_ANON_KEY
-```
-
-Without these values, Supabase auth/sync runs in local-only mode and does not contact
-Supabase. The Explore news feed still uses HTTPS requests for RSS feeds and articles when
-online.
-
 ## Run CI and builds in GitHub Actions
 
 Continuous integration (`.github/workflows/android-ci.yml`) runs on every push and pull
@@ -55,7 +41,7 @@ gh run watch
 ```
 
 It runs the migration test and unit tests, builds the release APK, verifies package ID
-`com.pocketledger`, version `1.0.0` (versionCode `1`), minSdk 26 / targetSdk 34 and
+`com.zunari.pocketledger`, version `1.0.0` (versionCode `1`), minSdk 26 / targetSdk 34 and
 non-debuggable status with `aapt2`, verifies the signature state with `apksigner`, generates
 a SHA-256 checksum, and uploads the APK/checksum and test reports as artifacts.
 
@@ -63,7 +49,7 @@ a SHA-256 checksum, and uploads the APK/checksum and test reports as artifacts.
 
 ```bash
 gh run download --name pocket-ledger-debug-apk
-gh run download --name pocket-ledger-release-signed
+gh run download --name pocket-ledger-release-signed   # or pocket-ledger-release-UNSIGNED when signing secrets are absent
 gh run download --name unit-test-reports
 ```
 
@@ -89,8 +75,9 @@ print credentials.
 
 ## Verification scripts
 
-- `scripts/test_db_migration.py` — run by GitHub Actions to apply the exact SQLite v1→v2
-  migration and fresh-schema SQL from `DatabaseHelper.java` against in-memory SQLite.
+- `scripts/test_db_migration.py` — run by GitHub Actions to apply the exact SQLite v1→v3
+  local-only migration (financial data preserved, sync tables removed) and fresh-schema SQL
+  from `DatabaseHelper.java` against in-memory SQLite.
 - `scripts/verify_release_apk.sh` — run by the release workflow to verify package/version,
   SDK levels, non-debuggable status, and signed/unsigned state with `aapt2` and `apksigner`.
 

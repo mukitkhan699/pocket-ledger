@@ -78,146 +78,6 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Account -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_20"
-            android:text="@string/account"
-            android:textAppearance="@style/TextAppearance.PocketLedger.CaptionBold"
-            android:textColor="@color/text_secondary" />
-
-        <com.google.android.material.card.MaterialCardView
-            style="@style/Widget.PocketLedger.Card"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_8">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:paddingVertical="@dimen/space_4">
-
-                <LinearLayout
-                    android:id="@+id/syncNowRow"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="?attr/selectableItemBackground"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    style="@style/Widget.PocketLedger.SettingsRow">
-
-                    <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:importantForAccessibility="no"
-                        android:src="@drawable/ic_sync"
-                        app:tint="@color/accent" />
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/space_12"
-                        android:layout_weight="1"
-                        android:text="@string/sync_now"
-                        android:textAppearance="@style/TextAppearance.PocketLedger.Body" />
-
-                    <TextView
-                        android:id="@+id/syncStatusValue"
-                        style="@style/Widget.PocketLedger.AmountText"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/space_8"
-                        android:text="@string/cloud_connected"
-                        android:textAppearance="@style/TextAppearance.PocketLedger.Caption" />
-                </LinearLayout>
-
-                <View style="@style/Widget.PocketLedger.Divider" />
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    style="@style/Widget.PocketLedger.SettingsRow">
-
-                    <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:importantForAccessibility="no"
-                        android:src="@drawable/ic_cloud"
-                        app:tint="@color/accent" />
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/space_12"
-                        android:layout_weight="1"
-                        android:text="@string/last_sync"
-                        android:textAppearance="@style/TextAppearance.PocketLedger.Body" />
-
-                    <TextView
-                        android:id="@+id/lastSyncValue"
-                        style="@style/Widget.PocketLedger.AmountText"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/space_8"
-                        android:text="@string/never"
-                        android:textAppearance="@style/TextAppearance.PocketLedger.Caption" />
-                </LinearLayout>
-
-                <View style="@style/Widget.PocketLedger.Divider" />
-
-                <LinearLayout
-                    android:id="@+id/autoSyncRow"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="?attr/selectableItemBackground"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    style="@style/Widget.PocketLedger.SettingsRow">
-
-                    <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:importantForAccessibility="no"
-                        android:src="@drawable/ic_sync"
-                        app:tint="@color/accent" />
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/space_12"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:ellipsize="end"
-                            android:maxLines="1"
-                            android:text="@string/auto_sync"
-                            android:textAppearance="@style/TextAppearance.PocketLedger.Body" />
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:ellipsize="end"
-                            android:maxLines="2"
-                            android:text="@string/auto_sync_desc"
-                            android:textAppearance="@style/TextAppearance.PocketLedger.Caption" />
-                    </LinearLayout>
-
-                    <com.google.android.material.switchmaterial.SwitchMaterial
-                        android:id="@+id/autoSyncSwitch"
-                        style="@style/Widget.PocketLedger.Switch"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" />
-                </LinearLayout>
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
         <!-- Data -->
         <TextView
             android:layout_width="wrap_content"
@@ -264,32 +124,6 @@
                         android:textAppearance="@style/TextAppearance.PocketLedger.Body" />
                 </LinearLayout>
 
-                <View style="@style/Widget.PocketLedger.Divider" />
-
-                <LinearLayout
-                    android:id="@+id/conflictsRow"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:background="?attr/selectableItemBackground"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    style="@style/Widget.PocketLedger.SettingsRow">
-
-                    <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:importantForAccessibility="no"
-                        android:src="@drawable/ic_info"
-                        app:tint="@color/accent" />
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/space_12"
-                        android:layout_weight="1"
-                        android:text="@string/sync_conflicts"
-                        android:textAppearance="@style/TextAppearance.PocketLedger.Body" />
-                </LinearLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -370,17 +204,6 @@
                 </LinearLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/logoutButton"
-            style="@style/Widget.PocketLedger.Button.Secondary"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_20"
-            android:text="@string/logout"
-            android:textColor="@color/expense"
-            app:icon="@drawable/ic_logout"
-            app:iconTint="@color/expense" />
 
         <View
             android:layout_width="match_parent"

@@ -3,9 +3,11 @@
 
 Run by GitHub Actions only; local Gradle/Android builds are prohibited.
 This script builds an in-memory version-1 database, applies the exact SQL
-extracted from DatabaseHelper.migrateToVersion2(), and verifies that financial
-data is preserved while retired Hostel Meals data is removed. It also applies
-the exact fresh-schema SQL from DatabaseHelper.onCreate().
+extracted from DatabaseHelper.migrateToVersion2() and
+DatabaseHelper.migrateToVersion3(), and verifies that financial data is
+preserved through the local-only migration while sync tables and sync
+columns are removed. It also applies the exact fresh-schema SQL from
+DatabaseHelper.onCreate().
 """
 
 import re
@@ -14,7 +16,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-HELPER = ROOT / "app/src/main/java/com/pocketledger/database/DatabaseHelper.java"
+HELPER = ROOT / "app/src/main/java/com/zunari/pocketledger/database/DatabaseHelper.java"
 
 
 def extract_sql(method_name):
@@ -50,9 +52,13 @@ def rows(cursor, query):
 
 def main():
     fresh_sql = extract_sql("onCreate")
-    migration_sql = extract_sql("migrateToVersion2")
-    print(f"fresh statements: {len(fresh_sql)}; migration statements: {len(migration_sql)}")
+    migration_v2_sql = extract_sql("migrateToVersion2")
+    migration_v3_sql = extract_sql("migrateToVersion3")
+    print(f"fresh statements: {len(fresh_sql)}; "
+          f"migration v2 statements: {len(migration_v2_sql)}; "
+          f"migration v3 statements: {len(migration_v3_sql)}")
 
+    # --- Version 1 seed schema (the schema a v1 database has) ---------------
     conn = sqlite3.connect(":memory:")
     conn.execute("PRAGMA foreign_keys=ON")
     cursor = conn.cursor()
@@ -99,8 +105,11 @@ CREATE INDEX ix_conflicts_user ON sync_conflicts(user_id, created_at);
         cursor.execute("INSERT INTO sync_conflicts VALUES (?,?,?,?,?,?,?)", ("cf-" + table, "u1", table, "x", "{}", "{}", "t0"))
     conn.commit()
 
+    # Apply the full upgrade path: v1 -> v2 -> v3.
     conn.execute("BEGIN")
-    for statement in migration_sql:
+    for statement in migration_v2_sql:
+        cursor.execute(statement)
+    for statement in migration_v3_sql:
         cursor.execute(statement)
     conn.commit()
 
@@ -110,26 +119,28 @@ CREATE INDEX ix_conflicts_user ON sync_conflicts(user_id, created_at);
     ]
     assert rows(cursor, "SELECT id,user_id,type,category_id,description,notes,amount_minor,occurred_at,created_at,updated_at,deleted FROM transactions ORDER BY id") == expected_transactions
     assert rows(cursor, "SELECT * FROM transactions ORDER BY id") == expected_transactions
+    # Meal link column was dropped when transactions was rebuilt.
     assert [row[1] for row in rows(cursor, "PRAGMA table_info(transactions)")] == [
         "id", "user_id", "type", "category_id", "description", "notes",
         "amount_minor", "occurred_at", "created_at", "updated_at", "deleted",
     ]
+    # user_settings keeps theme only; sync columns are gone.
     assert [row[1] for row in rows(cursor, "PRAGMA table_info(user_settings)")] == [
-        "id", "user_id", "theme", "auto_sync_enabled", "last_sync_at",
-        "created_at", "updated_at", "deleted",
+        "id", "user_id", "theme", "created_at", "updated_at", "deleted",
     ]
-    assert rows(cursor, "SELECT id,user_id,theme,auto_sync_enabled,last_sync_at,created_at,updated_at,deleted FROM user_settings") == [
-        ("us1", "u1", "light", 0, "t1", "t0", "t1", 0)
+    assert rows(cursor, "SELECT id,user_id,theme,created_at,updated_at,deleted FROM user_settings") == [
+        ("us1", "u1", "light", "t0", "t1", 0)
     ]
+    # Retired meal tables and their indexes are gone.
     assert rows(cursor, "SELECT name FROM sqlite_master WHERE type='table' AND name IN ('meal_settings','meal_entries')") == []
     assert rows(cursor, "SELECT name FROM sqlite_master WHERE type='index' AND name IN ('ux_tx_meal','ux_meal_user_date_type','ix_meal_user_date')") == []
     indexes = [row[0] for row in rows(cursor, "SELECT name FROM sqlite_master WHERE type='index' AND name IN ('ix_tx_user_date','ix_tx_user_type','ix_tx_category')")]
     assert sorted(indexes) == ["ix_tx_category", "ix_tx_user_date", "ix_tx_user_type"]
-    for table in ("sync_queue", "sync_metadata", "sync_conflicts"):
-        names = [row[0] for row in rows(cursor, f"SELECT table_name FROM {table}")]
-        assert "meal_settings" not in names and "meal_entries" not in names, (table, names)
-        assert "transactions" in names and "user_settings" in names
+    # All sync tables are dropped.
+    assert rows(cursor, "SELECT name FROM sqlite_master WHERE type='table' AND name IN ('sync_metadata','sync_queue','sync_conflicts')") == []
+    # Financial data survives.
     assert rows(cursor, "SELECT COUNT(*) FROM categories") == [(1,)]
+    assert rows(cursor, "SELECT COUNT(*) FROM transactions") == [(2,)]
     assert rows(cursor, "SELECT COUNT(*) FROM loans") == [(1,)]
     assert rows(cursor, "SELECT COUNT(*) FROM loan_repayments") == [(1,)]
     assert rows(cursor, "SELECT COUNT(*) FROM profiles") == [(1,)]
@@ -141,7 +152,7 @@ CREATE INDEX ix_conflicts_user ON sync_conflicts(user_id, created_at);
     except sqlite3.IntegrityError:
         pass
 
-    # Verify a fresh install creates the exact version-2 schema.
+    # Verify a fresh install creates the exact version-3 (local-only) schema.
     fresh_conn = sqlite3.connect(":memory:")
     fresh_conn.execute("PRAGMA foreign_keys=ON")
     fresh_cursor = fresh_conn.cursor()
@@ -151,15 +162,14 @@ CREATE INDEX ix_conflicts_user ON sync_conflicts(user_id, created_at);
     tables = {row[0] for row in rows(fresh_cursor, "SELECT name FROM sqlite_master WHERE type='table'")}
     assert tables == {
         "profiles", "categories", "transactions", "loans", "loan_repayments",
-        "user_settings", "sync_metadata", "sync_queue", "sync_conflicts",
+        "user_settings",
     }, tables
     assert [row[1] for row in rows(fresh_cursor, "PRAGMA table_info(transactions)")] == [
         "id", "user_id", "type", "category_id", "description", "notes",
         "amount_minor", "occurred_at", "created_at", "updated_at", "deleted",
     ]
     assert [row[1] for row in rows(fresh_cursor, "PRAGMA table_info(user_settings)")] == [
-        "id", "user_id", "theme", "auto_sync_enabled", "last_sync_at",
-        "created_at", "updated_at", "deleted",
+        "id", "user_id", "theme", "created_at", "updated_at", "deleted",
     ]
     print("MIGRATION AND FRESH SCHEMA TESTS PASSED")
 

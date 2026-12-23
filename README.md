@@ -3,20 +3,22 @@
 [![Android CI](https://github.com/mukitkhan699/pocket-ledger/actions/workflows/android-ci.yml/badge.svg?branch=main)](https://github.com/mukitkhan699/pocket-ledger/actions/workflows/android-ci.yml)
 [![Android Release](https://github.com/mukitkhan699/pocket-ledger/actions/workflows/android-release.yml/badge.svg)](https://github.com/mukitkhan699/pocket-ledger/actions/workflows/android-release.yml)
 
-A native Android (Java + XML) personal finance app for students, with offline-first SQLite
-storage, optional Supabase auth/cloud sync, loans, reports, and JSON/CSV backup. Currency is
-BDT (`৳`) only.
+A native Android (Java + XML) personal finance app for students. It runs entirely offline:
+all data is stored in a local SQLite database, which is the sole source of truth. There is no
+login, no account, no cloud synchronization, and no Supabase dependency. Currency is BDT
+(`৳`) only.
+
+**Application ID:** `com.zunari.pocketledger`
 
 ## Highlights
 
-- Offline-first: every write is local and queued for sync; the app works without an account.
-- Explore news feed with selectable publishers and offline article caching.
+- Fully offline/local-only: every write is local SQLite; the app works without internet or an account.
 - Dashboard with balance, monthly income/expense, category breakdown, savings summary, and recent transactions.
 - Transactions with search, type/category/date filters, and daily net headers.
 - Loans borrowed/lent with repayment tracking and outstanding balances.
 - Reports by day/week/month/year with bar chart and category breakdown.
-- Categories (including optional food-spending tracking), themes, auto-sync, conflict log, and backup/restore.
-- Supabase sync with deterministic IDs, tombstones, conflict detection, and WorkManager retries.
+- Categories (including optional food-spending tracking), themes, and backup/restore.
+- JSON backup export and JSON restore, merging records by ID on this device only.
 
 ## Builds are GitHub Actions only
 
@@ -33,7 +35,7 @@ Workflows:
   uploads the debug APK with test reports. It never produces a production release.
 - [`.github/workflows/android-release.yml`](.github/workflows/android-release.yml) — manual
   dispatch and `v*` tags. Runs tests, builds the release APK, verifies package
-  `com.pocketledger` / version `1.0.0` (versionCode `1`), verifies signing state with
+  `com.zunari.pocketledger` / version `1.0.0` (versionCode `1`), verifies signing state with
   `apksigner`, generates SHA-256 checksums, and uploads the APK, checksum and test reports.
 
 ### Trigger and download
@@ -64,12 +66,7 @@ Add these GitHub repository secrets under **Settings → Secrets and variables �
 | `ANDROID_KEY_ALIAS` | Signing key alias inside the keystore. |
 | `ANDROID_KEY_PASSWORD` | Signing key password. |
 
-Optional app configuration secrets:
-
-| Secret | Description |
-| --- | --- |
-| `SUPABASE_URL` | Supabase project URL. If omitted, builds run in local-only mode for sync. |
-| `SUPABASE_ANON_KEY` | Supabase anon/publishable key. |
+Supabase is not used; no `SUPABASE_URL` or `SUPABASE_ANON_KEY` secrets exist.
 
 Never commit keystores, passwords, `local.properties`, or tokens. The workflow decodes the
 keystore into `$RUNNER_TEMP`, deletes it in an `always()` step, never prints secret values, and
@@ -77,7 +74,7 @@ verifies signed output with `apksigner`. An unsigned APK is never labeled as a s
 
 ## Tests
 
-Unit tests, SQLite v1→v2 migration tests and builds run automatically in GitHub Actions.
+Unit tests, SQLite v1→v3 migration tests and builds run automatically in GitHub Actions.
 See the Actions run or download `unit-test-reports` / `release-test-reports`. There is no
 local Gradle test command.
 
@@ -101,8 +98,32 @@ local Gradle test command.
 ## Documentation
 
 - [Build instructions](docs/BUILD_INSTRUCTIONS.md)
-- [Supabase setup](docs/SUPABASE_SETUP.md)
 - [Database schema](docs/DATABASE_SCHEMA.md)
-- [Sync architecture](docs/SYNC_ARCHITECTURE.md)
 - [Backup and restore](docs/BACKUP_RESTORE.md)
 - [Release audit](documentation/releases/v1.0.0-release-audit.md)
+
+## Architecture and data migration
+
+Pocket Ledger is now `com.zunari.pocketledger`, a local-only application. SQLite is the single
+source of truth for transactions, categories, loans, repayments, and settings.
+
+**Changing the application ID means data does not transfer automatically.** Existing
+installations of the previous `com.pocketledger` app keep their private app data isolated;
+Android does not share data between applications with different IDs, and this app never reads
+or deletes the old application's data.
+
+To move to the new app:
+
+1. On the old `com.pocketledger` install, open **Settings → Backup & restore → Create JSON backup** and save the exported file somewhere safe (for example, copy it to another device or cloud storage yourself).
+2. Install the new `com.zunari.pocketledger` app.
+3. Open **Settings → Backup & restore → Restore from JSON** and select the exported file. Records are merged by ID; existing records with the same ID are updated.
+
+This export/import step is user-controlled. The app does not offer automatic transfer, and no
+data from the old app is deleted or overwritten during installation of the new one.
+
+## Removed
+
+Supabase SDK, Supabase client/config, Supabase URL and anon-key configuration, authentication
+and session management, cloud sync workers/queues/conflict resolution, the Explore news feed,
+network permissions (`INTERNET`, `ACCESS_NETWORK_STATE`), and all cloud-sync UI have been
+removed. No remote backend was introduced.

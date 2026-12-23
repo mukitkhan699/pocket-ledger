@@ -115,7 +115,7 @@
             </LinearLayout>
 
             <!-- Segmented Control: Summary / Trends / Categories -->
-            <com.pocketledger.customviews.SegmentedControl
+            <com.zunari.pocketledger.customviews.SegmentedControl
                 android:id="@+id/dashboardSegmentControl"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

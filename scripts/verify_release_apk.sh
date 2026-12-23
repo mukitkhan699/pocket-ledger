@@ -31,7 +31,7 @@ PACKAGE="$(printf '%s\n' "$FIRST_LINE" | sed -n "s/^package: name='\([^']*\)'.*/
 VERSION_CODE="$(printf '%s\n' "$FIRST_LINE" | sed -n "s/.* versionCode='\([^']*\)'.*/\1/p")"
 VERSION_NAME="$(printf '%s\n' "$FIRST_LINE" | sed -n "s/.* versionName='\([^']*\)'.*/\1/p")"
 
-[ "$PACKAGE" = "com.pocketledger" ] || fail "Unexpected package ID: ${PACKAGE:-<missing>} (expected com.pocketledger)"
+[ "$PACKAGE" = "com.zunari.pocketledger" ] || fail "Unexpected package ID: ${PACKAGE:-<missing>} (expected com.zunari.pocketledger)"
 [ "$VERSION_CODE" = "1" ] || fail "Unexpected versionCode: ${VERSION_CODE:-<missing>} (expected 1)"
 [ "$VERSION_NAME" = "1.0.0" ] || fail "Unexpected versionName: ${VERSION_NAME:-<missing>} (expected 1.0.0)"
 printf '%s\n' "$BADGING" | grep -q "^sdkVersion:'26'" || fail "Unexpected minSdkVersion (expected 26)"

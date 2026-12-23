@@ -10,18 +10,6 @@ The committed Gradle Wrapper (`gradlew`, `gradlew.bat`, `gradle/wrapper/gradle-w
 `gradle/wrapper/gradle-wrapper.properties`) is kept solely for GitHub Actions. Gradle 8.7,
 JDK 17 and Android SDK 34 are configured on the GitHub-hosted runners.
 
-## Supabase configuration
-
-For cloud sync, add repository secrets under **Settings → Secrets and variables → Actions**:
-
-```properties
-SUPABASE_URL=https://your-project.supabase.co
-SUPABASE_ANON_KEY=your-anon-key
-```
-
-Never commit `local.properties`, keys, or signing credentials. Without these secrets, builds
-run in local-only mode for Supabase auth/sync (Explore still uses HTTPS feeds when online).
-
 ## Run builds on GitHub Actions
 
 Manual CI (unit tests, database migration tests and debug APK):
@@ -42,7 +30,7 @@ Download workflow artifacts:
 
 ```bash
 gh run download --name pocket-ledger-debug-apk
-gh run download --name pocket-ledger-release-signed
+gh run download --name pocket-ledger-release-signed   # or pocket-ledger-release-UNSIGNED when signing secrets are absent
 ```
 
 If signing secrets are unavailable, the release workflow uploads
@@ -70,16 +58,9 @@ step. No signing credential is committed or printed.
   (`pocket-ledger-release-signed` or `pocket-ledger-release-UNSIGNED`), unit test reports and
   migration test log. Failed runs also upload Gradle/verification logs.
 
-## Supabase schema
-
-Apply migrations in order in the Supabase SQL editor:
-
-1. `supabase/migrations/0001_init.sql`
-2. `supabase/migrations/0002_remove_meals.sql`
-
 ## Version info
 
-- Package: `com.pocketledger`
+- Package: `com.zunari.pocketledger`
 - versionCode: `1`
 - versionName: `1.0.0`
 - minSdk: `26`

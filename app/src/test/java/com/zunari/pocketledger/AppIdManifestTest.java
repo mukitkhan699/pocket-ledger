@@ -1,0 +1,70 @@
+package com.zunari.pocketledger;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
+
+import org.junit.Test;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+/**
+ * Verifies the application ID, namespace, SDK configuration and manifest
+ * settings required for the local-only {@code com.zunari.pocketledger} build.
+ */
+public class AppIdManifestTest {
+
+    private static final String BUILD_GRADLE = "app/build.gradle";
+    private static final String MANIFEST = "app/src/main/AndroidManifest.xml";
+
+    @Test
+    public void applicationIdAndNamespaceAreComZunariPocketledger() throws IOException {
+        String gradle = readFile(BUILD_GRADLE);
+        assertTrue("namespace missing", contains(gradle, "namespace 'com.zunari.pocketledger'"));
+        assertTrue("applicationId missing",
+                contains(gradle, "applicationId \"com.zunari.pocketledger\""));
+        assertEquals("34", firstGroup(gradle, "minSdk\\s+(\\d+)"));
+        assertEquals("34", firstGroup(gradle, "targetSdk\\s+(\\d+)"));
+        assertTrue("database version must be 3", com.zunari.pocketledger.utils.Constants.DB_VERSION == 3);
+    }
+
+    @Test
+    public void manifestHasNoNetworkPermissions() throws IOException {
+        String manifest = readFile(MANIFEST);
+        assertFalse("INTERNET permission must be removed",
+                manifest.contains("android.permission.INTERNET"));
+        assertFalse("ACCESS_NETWORK_STATE permission must be removed",
+                manifest.contains("android.permission.ACCESS_NETWORK_STATE"));
+    }
+
+    @Test
+    public void manifestDeclaresCurrentPackageComponents() throws IOException {
+        String manifest = readFile(MANIFEST);
+        assertTrue("SplashActivity missing", manifest.contains(".activities.SplashActivity"));
+        assertTrue("MainActivity missing", manifest.contains(".activities.MainActivity"));
+        assertFalse("AuthActivity must be removed",
+                manifest.contains(".activities.AuthActivity"));
+        assertFalse("ArticleDetailActivity must be removed",
+                manifest.contains(".activities.ArticleDetailActivity"));
+        assertFalse("obsolete package name in manifest",
+                manifest.contains("com.pocketledger"));
+    }
+
+    private static String readFile(String relative) throws IOException {
+        return Files.readString(Path.of(relative));
+    }
+
+    private static boolean contains(String text, String snippet) {
+        return text.contains(snippet);
+    }
+
+    private static String firstGroup(String text, String regex) {
+        Matcher matcher = Pattern.compile(regex).matcher(text);
+        assertTrue("pattern not found: " + regex, matcher.find());
+        return matcher.group(1);
+    }
+}

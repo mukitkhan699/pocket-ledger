@@ -1,0 +1,247 @@
+[
+  {
+    "id": "pl-news-prothom-alo",
+    "name": "Prothom Alo",
+    "feed_url": "https://www.prothomalo.com/stories.rss",
+    "language": "en",
+    "category": "bangladesh"
+  },
+  {
+    "id": "pl-news-daily-star",
+    "name": "The Daily Star",
+    "feed_url": "https://www.thedailystar.net/taxonomy/term/107/rss.xml",
+    "language": "en",
+    "category": "bangladesh"
+  },
+  {
+    "id": "pl-news-tbs-news",
+    "name": "The Business Standard",
+    "feed_url": "https://www.tbsnews.net/top-news/rss.xml",
+    "language": "en",
+    "category": "business"
+  },
+  {
+    "id": "pl-news-bd24live",
+    "name": "BD24Live",
+    "feed_url": "https://www.bd24live.com/feed/",
+    "language": "en",
+    "category": "bangladesh"
+  },
+  {
+    "id": "pl-news-jagonews24",
+    "name": "Jago News 24",
+    "feed_url": "https://www.jagonews24.com/rss/rss.xml",
+    "language": "bn",
+    "category": "bangladesh"
+  },
+  {
+    "id": "pl-news-risingbd",
+    "name": "RisingBD",
+    "feed_url": "https://www.risingbd.com/rss/rss.xml",
+    "language": "bn",
+    "category": "bangladesh"
+  },
+  {
+    "id": "pl-news-arthosuchak",
+    "name": "Arthosuchak",
+    "feed_url": "https://www.arthosuchak.com/feed/",
+    "language": "bn",
+    "category": "economy"
+  },
+  {
+    "id": "pl-news-ajker-patrika",
+    "name": "Ajker Patrika",
+    "feed_url": "https://www.ajkerpatrika.com/feed",
+    "language": "bn",
+    "category": "bangladesh"
+  },
+  {
+    "id": "pl-news-bangla-tribune",
+    "name": "Bangla Tribune",
+    "feed_url": "https://www.banglatribune.com/feed/",
+    "language": "bn",
+    "category": "bangladesh"
+  },
+  {
+    "id": "pl-news-samakal",
+    "name": "Samakal",
+    "feed_url": "https://www.samakal.com/rss.xml",
+    "language": "bn",
+    "category": "bangladesh"
+  },
+  {
+    "id": "pl-news-news24bd",
+    "name": "News24BD",
+    "feed_url": "https://news24bd.net/?feed=rss2",
+    "language": "bn",
+    "category": "bangladesh"
+  },
+  {
+    "id": "pl-news-ittefaq",
+    "name": "The Daily Ittefaq",
+    "feed_url": "https://www.ittefaq.com.bd/feed/",
+    "language": "bn",
+    "category": "bangladesh"
+  },
+  {
+    "id": "pl-news-daily-janakantha",
+    "name": "Daily Janakantha",
+    "feed_url": "https://www.dailyjanakantha.com/rss/rss.xml",
+    "language": "bn",
+    "category": "bangladesh"
+  },
+  {
+    "id": "pl-news-bbc-news",
+    "name": "BBC News",
+    "feed_url": "https://feeds.bbci.co.uk/news/rss.xml",
+    "language": "en",
+    "category": "world"
+  },
+  {
+    "id": "pl-news-bbc-world",
+    "name": "BBC World",
+    "feed_url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+    "language": "en",
+    "category": "world"
+  },
+  {
+    "id": "pl-news-al-jazeera",
+    "name": "Al Jazeera",
+    "feed_url": "https://www.aljazeera.com/xml/rss/all.xml",
+    "language": "en",
+    "category": "world"
+  },
+  {
+    "id": "pl-news-deutsche-welle",
+    "name": "Deutsche Welle",
+    "feed_url": "https://rss.dw.com/xml/rss-en-all",
+    "language": "en",
+    "category": "world"
+  },
+  {
+    "id": "pl-news-france-24",
+    "name": "France 24",
+    "feed_url": "https://www.france24.com/en/france/rss",
+    "language": "en",
+    "category": "world"
+  },
+  {
+    "id": "pl-news-bbc-business",
+    "name": "BBC Business",
+    "feed_url": "https://feeds.bbci.co.uk/news/business/rss.xml",
+    "language": "en",
+    "category": "business"
+  },
+  {
+    "id": "pl-news-guardian-business",
+    "name": "The Guardian Business",
+    "feed_url": "https://www.theguardian.com/uk/business/rss",
+    "language": "en",
+    "category": "business"
+  },
+  {
+    "id": "pl-news-bloomberg-business",
+    "name": "Bloomberg Business",
+    "feed_url": "https://www.bloomberg.com/feeds/business/news.rss",
+    "language": "en",
+    "category": "business"
+  },
+  {
+    "id": "pl-news-cnbc-business",
+    "name": "CNBC Business",
+    "feed_url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114",
+    "language": "en",
+    "category": "business"
+  },
+  {
+    "id": "pl-news-bbc-economy",
+    "name": "BBC Economy",
+    "feed_url": "https://feeds.bbci.co.uk/news/business/economy/rss.xml",
+    "language": "en",
+    "category": "economy"
+  },
+  {
+    "id": "pl-news-guardian-money",
+    "name": "The Guardian Money",
+    "feed_url": "https://www.theguardian.com/uk/money/rss",
+    "language": "en",
+    "category": "economy"
+  },
+  {
+    "id": "pl-news-bloomberg-economics",
+    "name": "Bloomberg Economics",
+    "feed_url": "https://www.bloomberg.com/feeds/economics/news.rss",
+    "language": "en",
+    "category": "economy"
+  },
+  {
+    "id": "pl-news-cnbc-economy",
+    "name": "CNBC Economy",
+    "feed_url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10001147",
+    "language": "en",
+    "category": "economy"
+  },
+  {
+    "id": "pl-news-bloomberg-markets",
+    "name": "Bloomberg Markets",
+    "feed_url": "https://www.bloomberg.com/feeds/markets/news.rss",
+    "language": "en",
+    "category": "markets"
+  },
+  {
+    "id": "pl-news-marketwatch",
+    "name": "MarketWatch",
+    "feed_url": "https://feeds.content.dowjones.io/public/rss/mw_topstories",
+    "language": "en",
+    "category": "markets"
+  },
+  {
+    "id": "pl-news-bbc-technology",
+    "name": "BBC Technology",
+    "feed_url": "https://feeds.bbci.co.uk/news/technology/rss.xml",
+    "language": "en",
+    "category": "technology"
+  },
+  {
+    "id": "pl-news-guardian-technology",
+    "name": "The Guardian Technology",
+    "feed_url": "https://www.theguardian.com/uk/technology/rss",
+    "language": "en",
+    "category": "technology"
+  },
+  {
+    "id": "pl-news-bloomberg-technology",
+    "name": "Bloomberg Technology",
+    "feed_url": "https://www.bloomberg.com/feeds/technology/news.rss",
+    "language": "en",
+    "category": "technology"
+  },
+  {
+    "id": "pl-news-techcrunch",
+    "name": "TechCrunch",
+    "feed_url": "https://techcrunch.com/feed/",
+    "language": "en",
+    "category": "technology"
+  },
+  {
+    "id": "pl-news-the-verge",
+    "name": "The Verge",
+    "feed_url": "https://www.theverge.com/rss/index.xml",
+    "language": "en",
+    "category": "technology"
+  },
+  {
+    "id": "pl-news-wired",
+    "name": "Wired",
+    "feed_url": "https://www.wired.com/feed/rss",
+    "language": "en",
+    "category": "technology"
+  },
+  {
+    "id": "pl-news-ars-technica",
+    "name": "Ars Technica",
+    "feed_url": "https://feeds.arstechnica.com/arstechnica/index",
+    "language": "en",
+    "category": "technology"
+  }
+]

@@ -19,27 +19,52 @@
     <string name="explore_subtitle">Your money. Your knowledge.</string>
 
     <string name="explore_category_for_you">For You</string>
-    <string name="explore_category_budgeting">Budgeting</string>
-    <string name="explore_category_saving">Saving</string>
-    <string name="explore_category_loans">Loans</string>
-    <string name="explore_category_food">Food Spending</string>
-    <string name="explore_category_reports">Reports</string>
+    <string name="explore_category_bangladesh">Bangladesh</string>
+    <string name="explore_category_economy">Economy</string>
+    <string name="explore_category_business">Business</string>
+    <string name="explore_category_markets">Markets</string>
+    <string name="explore_category_technology">Technology</string>
+    <string name="explore_category_money">Money</string>
 
     <string name="explore_your_feed">Your feed</string>
-    <string name="explore_no_content_title">Nothing here yet</string>
-    <string name="explore_no_content_hint">Browse a category or search to see local insights.</string>
+    <string name="explore_no_publishers_title">No publishers selected yet</string>
+    <string name="explore_no_publishers_hint">Pick the publications you want to follow — your Explore feed is built from those sources.</string>
+    <string name="explore_no_publishers_secondary">Publishers are off by default. You can change your selection anytime.</string>
+    <string name="choose_publishers">Choose publishers</string>
+
+    <string name="explore_no_articles_title">No stories yet</string>
+    <string name="explore_no_articles_hint">Refresh to pull the latest stories from the publishers you follow.</string>
     <string name="explore_empty_category_title">Nothing in this category yet</string>
     <string name="explore_empty_category_hint">Try another category or search for a topic.</string>
 
-    <string name="explore_no_search_results_title">No results found</string>
+    <string name="explore_no_search_results_title">No stories found</string>
     <string name="explore_no_search_results_hint">Try a different keyword, or clear your search.</string>
 
-    <string name="search_articles">Search insights</string>
-    <string name="refresh_now">Refresh</string>
+    <string name="publishers_title">Choose publishers</string>
+    <string name="publishers_subtitle">Follow the publications you want in your Explore feed.</string>
+    <string name="publishers_search_hint">Search publishers</string>
+    <string name="publishers_enabled_count">%1$d enabled</string>
+    <string name="publishers_none_found">No publishers match your search.</string>
+    <string name="publisher_meta_format">%1$s · %2$s</string>
+
+    <string name="search_articles">Search stories</string>
+    <string name="refresh_now">Refresh now</string>
     <string name="refresh">Refresh</string>
     <string name="clear_search">Clear search</string>
-    <string name="explore_loading">Loading insights…</string>
-    <string name="explore_no_content_secondary">Local insights are stored on this device. Browse a category or search for a topic.</string>
+    <string name="explore_loading">Loading stories…</string>
+
+    <string name="article_default_title">Article</string>
+    <string name="article_loading">Loading article…</string>
+    <string name="article_error_title">Couldn’t load article</string>
+    <string name="article_error_message">Check your connection and try again.</string>
+    <string name="article_error_invalid_url">This article link is not available.</string>
+    <string name="article_link_unsupported">This link can’t be opened in Pocket Ledger.</string>
+    <string name="article_retry">Retry</string>
+
+    <string name="content_description_article">Article</string>
+    <string name="content_description_article_thumbnail">Article thumbnail</string>
+    <string name="content_description_article_placeholder">Article placeholder</string>
+    <string name="content_description_publisher">Publisher</string>
 
     <string name="tools_title">Tools</string>
     <string name="tools_coming_soon">More tools coming soon</string>

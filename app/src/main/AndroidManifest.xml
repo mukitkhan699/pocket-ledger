@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <application
         android:name=".PocketLedgerApp"
         android:allowBackup="false"
@@ -30,6 +32,10 @@
 
         <activity
             android:name=".activities.TransactionDetailActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activities.ArticleDetailActivity"
             android:exported="false" />
 
         <activity

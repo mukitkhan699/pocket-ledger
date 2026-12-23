@@ -31,6 +31,19 @@ public final class Constants {
     public static final int REQUEST_EXPORT_CSV = 202;
     public static final int REQUEST_RESTORE_JSON = 203;
 
+    // --- News (Explore) constants -----------------------------------------
+    // The news system uses a separate SQLite database from financial data.
+    public static final String NEWS_DB_NAME = "pocket_ledger_news.db";
+    public static final int NEWS_DB_VERSION = 1;
+
+    public static final String TABLE_NEWS_SOURCES = "sources";
+    public static final String TABLE_NEWS_ARTICLES = "articles";
+
+    public static final String ACTION_NEWS_UPDATED = "com.zunari.pocketledger.NEWS_UPDATED";
+
+    public static final String WORK_NEWS = "pocketledger-news";
+    public static final String WORK_NEWS_NOW = "pocketledger-news-now";
+
     private Constants() {
     }
 }

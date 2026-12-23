@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="@dimen/screen_padding">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/publishers_title"
+        android:textColor="@color/explore_text_primary"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_2"
+        android:text="@string/publishers_subtitle"
+        android:textColor="@color/explore_text_secondary"
+        android:textSize="14sp" />
+
+    <EditText
+        android:id="@+id/publisherSearchInput"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="@dimen/space_16"
+        android:background="@drawable/bg_input"
+        android:hint="@string/publishers_search_hint"
+        android:imeOptions="actionSearch"
+        android:inputType="text"
+        android:maxLines="1"
+        android:paddingHorizontal="@dimen/space_14"
+        android:textColor="@color/explore_text_primary"
+        android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/publisherSearchEmpty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_16"
+        android:gravity="center"
+        android:text="@string/publishers_none_found"
+        android:textColor="@color/explore_text_secondary"
+        android:textSize="14sp"
+        android:visibility="gone" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_16"
+        android:text="@string/publishers_enabled_count"
+        android:textColor="@color/explore_text_secondary"
+        android:textSize="@dimen/text_caption" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/publisherList"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="@dimen/space_12"
+        android:scrollbars="vertical" />
+
+    <Button
+        android:id="@+id/publishersDoneButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_16"
+        android:text="@string/done" />

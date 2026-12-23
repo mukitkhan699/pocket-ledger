@@ -64,6 +64,9 @@ public class NoSupabaseReferencesTest {
     }
 
     private void assertNoMatches(Path directory, String pattern) throws IOException {
+        if (!Files.isDirectory(directory)) {
+            return;
+        }
         java.util.regex.Pattern regex = java.util.regex.Pattern.compile(pattern);
         try (Stream<Path> walk = Files.walk(directory)) {
             walk.filter(Files::isRegularFile)

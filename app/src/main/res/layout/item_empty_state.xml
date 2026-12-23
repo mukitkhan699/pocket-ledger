@@ -42,3 +42,5 @@
         android:text="@string/no_transactions_hint"
         android:textColor="#9daaba"
         android:textSize="13sp" />
+
+</LinearLayout>

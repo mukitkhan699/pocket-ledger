@@ -46,3 +46,5 @@
         android:scaleType="centerInside"
         android:src="@drawable/ic_chevron_right"
         android:tint="#9aa8b6" />
+
+</LinearLayout>

@@ -26,3 +26,5 @@
         android:textColor="#fff"
         android:textSize="15sp"
         android:textStyle="bold" />
+
+</LinearLayout>

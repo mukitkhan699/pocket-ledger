@@ -86,7 +86,7 @@
                 android:id="@+id/notificationButton"
                 android:layout_width="45dp"
                 android:layout_height="45dp"
-
+                android:layout_marginLeft="auto"
                 android:background="@android:color/transparent"
                 android:padding="0dp"
                 android:scaleType="centerInside"
@@ -108,39 +108,483 @@
                 android:orientation="horizontal"
                 android:layout_marginTop="0dp">
 
-                <include
-                    android:id="@+id/incomeCard"
-                    layout="@layout/item_money_card_income" />
-                <include
-                    android:id="@+id/expenseCard"
-                    layout="@layout/item_money_card_expense" />
+                <!-- Income Card -->
+                <androidx.cardview.CardView
+                    android:layout_width="0dp"
+                    android:layout_height="120dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="0dp"
+                    android:layout_marginTop="0dp"
+                    android:background="@drawable/bg_pl_money_income"
+                    app:cardCornerRadius="21dp"
+                    android:foreground="@drawable/bg_pl_money_income"
+                    app:cardElevation="0dp"
+                    app:cardPreventCornerOverlap="true">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:padding="15dp"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+
+                            <ImageView
+                                android:layout_width="30dp"
+                                android:layout_height="30dp"
+                                android:background="@drawable/bg_pl_money_income_icon"
+                                android:contentDescription="@string/content_description_category_icon"
+                                android:scaleType="centerInside"
+                                android:src="@drawable/ic_pl_money_income" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="11dp"
+                                android:text="@string/income"
+                                android:textColor="#ccd6dc"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/incomeAmount"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="3dp"
+                            android:text="৳1,145.00"
+                            android:textColor="#10e89d"
+                            android:textSize="32sp"
+                            android:textStyle="bold"
+                            android:lineSpacingMultiplier="0.99"
+                            android:letterSpacing="-0.03" />
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+
+                            <ImageView
+                                android:layout_width="14dp"
+                                android:layout_height="14dp"
+                                android:src="@drawable/ic_calendar"
+                                android:tint="#bbc5d0" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="6dp"
+                                android:text="This month"
+                                android:textColor="#bbc5d0"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </androidx.cardview.CardView>
+
+                <!-- Expense Card -->
+                <androidx.cardview.CardView
+                    android:layout_width="0dp"
+                    android:layout_height="120dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="14dp"
+                    android:layout_marginTop="0dp"
+                    android:background="@drawable/bg_pl_money_expense"
+                    android:foreground="@drawable/bg_pl_money_expense"
+                    app:cardCornerRadius="21dp"
+                    app:cardElevation="0dp"
+                    app:cardPreventCornerOverlap="true">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:padding="15dp"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+
+                            <ImageView
+                                android:layout_width="30dp"
+                                android:layout_height="30dp"
+                                android:background="@drawable/bg_pl_money_expense_icon"
+                                android:contentDescription="@string/content_description_category_icon"
+                                android:scaleType="centerInside"
+                                android:src="@drawable/ic_pl_money_expense" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="11dp"
+                                android:text="@string/type_expense"
+                                android:textColor="#ccd6dc"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/expenseAmount"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="3dp"
+                            android:text="৳ 2,508.00"
+                            android:textColor="#ff646c"
+                            android:textSize="32sp"
+                            android:textStyle="bold"
+                            android:lineSpacingMultiplier="0.99"
+                            android:letterSpacing="-0.03" />
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical">
+
+                            <ImageView
+                                android:layout_width="14dp"
+                                android:layout_height="14dp"
+                                android:src="@drawable/ic_calendar"
+                                android:tint="#bbc5d0" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="6dp"
+                                android:text="This month"
+                                android:textColor="#bbc5d0"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </androidx.cardview.CardView>
             </LinearLayout>
         </LinearLayout>
 
         <!-- ===== Wide Row: Expense Category Breakdown ===== -->
-        <include
+        <LinearLayout
             android:id="@+id/itemWideRowCategory"
-            layout="@layout/item_wide_row_category" />
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginStart="14dp"
+            android:layout_marginEnd="14dp"
+            android:layout_marginTop="15dp"
+            android:background="@drawable/bg_pl_wide_row"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp">
+
+            <ImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:background="@drawable/bg_pl_category_chip"
+                android:contentDescription="@string/content_description_category_icon"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_pie_chart" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="14dp"
+                android:text="@string/category_breakdown"
+                android:textColor="#f5f7fb"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <ImageView
+                android:layout_width="17dp"
+                android:layout_height="17dp"
+                android:layout_marginLeft="auto"
+                android:contentDescription="@string/content_description_chevron"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_chevron_right"
+                android:tint="#9aa8b6" />
+
+        </LinearLayout>
 
         <!-- ===== Wide Row: Recent Transactions ===== -->
-        <include
+        <LinearLayout
             android:id="@+id/itemWideRowRecent"
-            layout="@layout/item_wide_row_recent_transactions" />
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginStart="14dp"
+            android:layout_marginEnd="14dp"
+            android:layout_marginTop="15dp"
+            android:background="@drawable/bg_pl_wide_row"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp">
+
+            <ImageView
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:background="@drawable/bg_pl_category_chip"
+                android:contentDescription="@string/content_description_category_icon"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_history" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="14dp"
+                android:text="@string/recent_transactions"
+                android:textColor="#f5f7fb"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/viewAllTransactions"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="auto"
+                android:text="@string/view_all"
+                android:textColor="#10e89d"
+                android:textSize="12sp" />
+
+            <ImageView
+                android:layout_width="17dp"
+                android:layout_height="17dp"
+                android:layout_marginStart="8dp"
+                android:contentDescription="@string/content_description_chevron"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_chevron_right"
+                android:tint="#9aa8b6" />
+
+        </LinearLayout>
 
         <!-- ===== Empty State (shown when no transactions) ===== -->
-        <include
+        <LinearLayout
             android:id="@+id/itemEmptyState"
-            layout="@layout/item_empty_state" />
+            android:layout_width="match_parent"
+            android:layout_height="137dp"
+            android:layout_marginStart="14dp"
+            android:layout_marginEnd="14dp"
+            android:layout_marginTop="13dp"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingTop="3dp">
+
+            <LinearLayout
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:layout_marginBottom="2dp"
+                android:background="@drawable/bg_pl_empty_graphic"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:layout_width="43dp"
+                    android:layout_height="43dp"
+                    android:contentDescription="@string/content_description_category_icon"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_history" />
+
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/no_transactions"
+                android:textColor="#f5f7fb"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:lineHeight="24sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:text="@string/no_transactions_hint"
+                android:textColor="#9daaba"
+                android:textSize="13sp" />
+
+        </LinearLayout>
 
         <!-- ===== Savings Card ===== -->
-        <include
+        <LinearLayout
             android:id="@+id/itemSavingsCard"
-            layout="@layout/item_savings_card" />
+            android:layout_width="match_parent"
+            android:layout_height="137dp"
+            android:layout_marginStart="14dp"
+            android:layout_marginEnd="14dp"
+            android:layout_marginTop="13dp"
+            android:background="@drawable/bg_pl_savings"
+            android:foreground="@drawable/bg_pl_savings"
+            android:orientation="vertical"
+            android:padding="14dp"
+            android:paddingBottom="11dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:contentDescription="@string/content_description_category_icon"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_savings"
+                    android:tint="#10dfa0" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:text="@string/monthly_savings_summary"
+                    android:textColor="#f5f7fb"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <ImageView
+                    android:layout_width="17dp"
+                    android:layout_height="17dp"
+                    android:layout_marginLeft="auto"
+                    android:contentDescription="@string/content_description_chevron"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_chevron_right"
+                    android:tint="#9aa9b6" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="11dp"
+                android:layout_marginBottom="8dp"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Saved"
+                        android:textColor="#aab5c2"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/savedAmount"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="৳0.00"
+                        android:textColor="#22e99f"
+                        android:textSize="22sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <View
+                    android:id="@+id/valueDivider"
+                    android:layout_width="1dp"
+                    android:layout_height="27dp"
+                    android:layout_marginStart="-6dp"
+                    android:layout_marginEnd="-6dp"
+                    android:background="#8383bc59" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:gravity="end">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Target"
+                        android:textColor="#aab5c2"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/savingsTarget"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="৳0.00"
+                        android:textColor="#f6f7fb"
+                        android:textSize="22sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="7dp"
+                android:orientation="horizontal">
+
+                <View
+                    android:id="@+id/savingsProgress"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_pl_progress"
+                    android:layout_marginStart="0dp" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="#8383bc59" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/savingsProgressText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="7dp"
+                android:text="No income in period"
+                android:textColor="#a8b3c0"
+                android:textSize="12sp" />
+
+        </LinearLayout>
 
         <!-- ===== Quick Add Transaction ===== -->
-        <include
+        <LinearLayout
             android:id="@+id/itemQuickAdd"
-            layout="@layout/item_quick_add" />
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginStart="14dp"
+            android:layout_marginEnd="14dp"
+            android:layout_marginTop="15dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/bg_pl_quick_add"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:contentDescription="@string/content_description_add"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_add"
+                android:tint="#f3fffb" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:text="@string/quick_add"
+                android:textColor="#fff"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
 
         <!-- Bottom padding for nav -->
         <View

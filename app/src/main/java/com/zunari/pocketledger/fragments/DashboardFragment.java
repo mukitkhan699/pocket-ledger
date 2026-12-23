@@ -30,7 +30,6 @@ import com.zunari.pocketledger.models.Transaction;
 import com.zunari.pocketledger.repositories.DashboardRepository;
 import com.zunari.pocketledger.repositories.TransactionRepository;
 import com.zunari.pocketledger.utils.AppExecutors;
-import com.zunari.pocketledger.utils.Constants;
 import com.zunari.pocketledger.utils.DateUtils;
 import com.zunari.pocketledger.utils.LocalAccount;
 import com.zunari.pocketledger.utils.Money;
@@ -90,36 +89,32 @@ public class DashboardFragment extends Fragment {
         avatar = view.findViewById(R.id.avatar);
         notificationButton = view.findViewById(R.id.notificationButton);
 
-        // Money cards - find through include parents
-        View incomeCard = view.findViewById(R.id.incomeCard);
-        View expenseCard = view.findViewById(R.id.expenseCard);
-        incomeAmount = incomeCard.findViewById(R.id.incomeAmount);
-        expenseAmount = expenseCard.findViewById(R.id.expenseAmount);
+        // Money cards
+        incomeAmount = view.findViewById(R.id.incomeAmount);
+        expenseAmount = view.findViewById(R.id.expenseAmount);
 
-        // Wide rows - find through include parents
+        // Wide rows
         view.findViewById(R.id.itemWideRowCategory).setOnClickListener(v ->
                 startActivity(new Intent(requireContext(), CategoriesActivity.class)));
-        View wideRowRecent = view.findViewById(R.id.itemWideRowRecent);
-        viewAllTransactions = wideRowRecent.findViewById(R.id.viewAllTransactions);
+        viewAllTransactions = view.findViewById(R.id.viewAllTransactions);
         viewAllTransactions.setOnClickListener(v -> {
             if (requireActivity() instanceof MainActivity) {
                 ((MainActivity) requireActivity()).openTransactions();
             }
         });
 
-        // Recent transactions - find through include parent
-        recentTransactionsRecyclerView = wideRowRecent.findViewById(R.id.recentTransactionsRecyclerView);
+        // Recent transactions
+        recentTransactionsRecyclerView = view.findViewById(R.id.recentTransactionsRecyclerView);
         recentTransactionsRecyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
-        recentTransactionsEmpty = wideRowRecent.findViewById(R.id.recentTransactionsEmpty);
+        recentTransactionsEmpty = view.findViewById(R.id.recentTransactionsEmpty);
 
-        // Savings card - find through include parent
-        View savingsCard = view.findViewById(R.id.itemSavingsCard);
-        savedAmount = savingsCard.findViewById(R.id.savedAmount);
-        savingsTarget = savingsCard.findViewById(R.id.savingsTarget);
-        savingsProgress = savingsCard.findViewById(R.id.savingsProgress);
-        savingsProgressText = savingsCard.findViewById(R.id.savingsProgressText);
+        // Savings card
+        savedAmount = view.findViewById(R.id.savedAmount);
+        savingsTarget = view.findViewById(R.id.savingsTarget);
+        savingsProgress = view.findViewById(R.id.savingsProgress);
+        savingsProgressText = view.findViewById(R.id.savingsProgressText);
 
-        // Quick add - find through include parent
+        // Quick add
         quickAddButton = view.findViewById(R.id.itemQuickAdd);
         quickAddButton.setOnClickListener(v ->
                 startActivity(new Intent(requireContext(), EditTransactionActivity.class)));
@@ -146,7 +141,6 @@ public class DashboardFragment extends Fragment {
         dateText.setText(DateUtils.dateForDisplay(DateUtils.today()));
         String name = LocalAccount.displayName(requireContext());
         userName.setText(name);
-        // Avatar shows first letter of name
         String firstLetter = name.substring(0, 1).toUpperCase();
         avatar.setContentDescription(firstLetter);
 
@@ -172,16 +166,13 @@ public class DashboardFragment extends Fragment {
             AppExecutors.main(() -> {
                 if (!isRefreshActive(generation)) return;
 
-                // Update income/expense amounts
                 incomeAmount.setText(Money.format(summary.incomeMinor));
                 expenseAmount.setText(Money.format(summary.expenseMinor));
 
                 totalBalanceMinor = summary.totalBalanceMinor;
 
-                // Load recent transactions
                 loadRecentTransactions(appContext, generation, userId(), fromIso, toIso);
 
-                // Update savings summary
                 updateSavingsSummary(summary);
             });
         });
@@ -270,7 +261,6 @@ public class DashboardFragment extends Fragment {
         if (summary.monthIncomeMinor > 0) {
             long rawProgress = (periodNet * 100L) / summary.monthIncomeMinor;
             int progress = (int) Math.max(0, Math.min(100, rawProgress));
-            // Set progress width on the progress bar frame
             FrameLayout.LayoutParams params = (FrameLayout.LayoutParams) savingsProgress.getLayoutParams();
             params.width = (int) (getResources().getDisplayMetrics().widthPixels * progress / 100f);
             savingsProgress.setLayoutParams(params);
@@ -282,6 +272,4 @@ public class DashboardFragment extends Fragment {
             savingsProgressText.setText("No income in period");
         }
     }
-
-    // Balance toggle removed in new design - balances always visible
 }

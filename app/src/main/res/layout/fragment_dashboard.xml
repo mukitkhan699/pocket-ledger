@@ -360,9 +360,64 @@
 
         </LinearLayout>
 
-        <!-- ===== Empty State (shown when no transactions) ===== -->
+        <!-- ===== Recent Transactions List ===== -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recentTransactionsRecyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_marginEnd="14dp"
+            android:layout_marginTop="10dp"
+            android:clipToPadding="false"
+            android:overScrollMode="never"
+            android:scrollbars="none" />
+
         <LinearLayout
-            android:id="@+id/itemEmptyState"
+            android:id="@+id/recentTransactionsEmpty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_marginEnd="14dp"
+            android:layout_marginTop="13dp"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingTop="3dp">
+
+            <LinearLayout
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:layout_marginBottom="2dp"
+                android:background="@drawable/bg_pl_empty_graphic"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:layout_width="43dp"
+                    android:layout_height="43dp"
+                    android:contentDescription="@string/content_description_category_icon"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_history" />
+
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/no_transactions"
+                android:textColor="#f5f7fb"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                android:lineHeight="24sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:text="@string/no_transactions_hint"
+                android:textColor="#9daaba"
+                android:textSize="13sp" />
+
+        </LinearLayout>
             android:layout_width="match_parent"
             android:layout_height="137dp"
             android:layout_marginStart="14dp"

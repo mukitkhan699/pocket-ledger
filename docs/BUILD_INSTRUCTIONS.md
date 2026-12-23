@@ -1,74 +1,97 @@
 # Build Instructions
 
-## Prerequisites
+## Policy: GitHub Actions only
 
-- JDK 17 or newer (JDK 21 is used in the reference environment).
-- Android SDK with platform 34 and build-tools 34.0.0.
-- Gradle 8.7 (the project includes a wrapper; a system Gradle also works).
-- Internet access on the first build to download dependencies.
+**Never run Android Gradle tasks locally.** All compilation, unit tests, database migration
+tests, APK generation, signing and release verification must run through GitHub Actions.
+Local work is limited to source editing, static inspection and Git operations.
 
-Set `sdk.dir` in `local.properties`:
+The committed Gradle Wrapper (Gradle 8.7) is required by GitHub Actions; do not remove
+`gradlew`, `gradlew.bat`, `gradle/wrapper/gradle-wrapper.jar`, or
+`gradle/wrapper/gradle-wrapper.properties`. Do not install system Gradle or download Gradle
+distributions locally.
 
-```properties
-sdk.dir=/path/to/android-sdk
-```
+## Prerequisites for source work
 
-Optional Supabase configuration (see [SUPABASE_SETUP.md](SUPABASE_SETUP.md)) can also go in
-`local.properties`, `gradle.properties`, or environment variables:
+- A text editor / Git / optional GitHub CLI (`gh`).
+- No local JDK, Android SDK or Gradle installation is needed or used for builds.
+
+## Supabase configuration
+
+Cloud auth/sync is optional. Add GitHub repository secrets (or workspace `local.properties`
+for reference only; it is gitignored and never used on CI):
 
 ```properties
 SUPABASE_URL=https://YOUR_PROJECT.supabase.co
 SUPABASE_ANON_KEY=YOUR_ANON_KEY
 ```
 
-Without these values the app runs in local-only mode and never contacts the network.
+Without these values, Supabase auth/sync runs in local-only mode and does not contact
+Supabase. The Explore news feed still uses HTTPS requests for RSS feeds and articles when
+online.
 
-## Build
+## Run CI and builds in GitHub Actions
 
-```bash
-cd pocket-ledger
-./gradlew assembleDebug
-```
-
-Reference environment (Kali aarch64, Gradle 8.7 installed outside the wrapper):
+Continuous integration (`.github/workflows/android-ci.yml`) runs on every push and pull
+request, and can be dispatched manually:
 
 ```bash
-ANDROID_HOME=/home/kali/android-sdk \
-JAVA_HOME=/usr/lib/jvm/java-21-openjdk-arm64 \
-/home/kali/gradle-8.7/bin/gradle assembleDebug \
-  -Pandroid.aapt2FromMavenOverride=/home/kali/android-sdk/build-tools/34.0.0/aapt2
+gh workflow run android-ci.yml --ref main
+gh run list --workflow android-ci.yml
+gh run watch
 ```
 
-The `aapt2FromMavenOverride` flag is only needed when the Maven `aapt2` binary cannot run on the
-host architecture (for example aarch64 without emulation).
+It validates the Gradle Wrapper, resolves dependencies, runs the Python SQLite migration
+test and `testDebugUnitTest`, builds the debug APK, and uploads the debug APK plus test
+reports.
 
-Output: `app/build/outputs/apk/debug/app-debug.apk` (debug builds use the
-`com.pocketledger.debug` application ID).
-
-## Install and run
+Production release (`.github/workflows/android-release.yml`) runs on manual dispatch or a
+`v*` tag:
 
 ```bash
-adb install -r app/build/outputs/apk/debug/app-debug.apk
-adb shell am start -n com.pocketledger.debug/com.pocketledger.activities.SplashActivity
+gh workflow run android-release.yml --ref main
+gh run list --workflow android-release.yml
+gh run watch
 ```
 
-On Android 13+ the app requests notification permission so meal-generation notices can appear.
+It runs the migration test and unit tests, builds the release APK, verifies package ID
+`com.pocketledger`, version `1.0.0` (versionCode `1`), minSdk 26 / targetSdk 34 and
+non-debuggable status with `aapt2`, verifies the signature state with `apksigner`, generates
+a SHA-256 checksum, and uploads the APK/checksum and test reports as artifacts.
 
-## Tests and checks
+## Download artifacts
 
 ```bash
-./gradlew testDebugUnitTest
-./gradlew lintDebug
+gh run download --name pocket-ledger-debug-apk
+gh run download --name pocket-ledger-release-signed
+gh run download --name unit-test-reports
 ```
 
-Instrumentation tests require a connected emulator/device:
+If the release signing secrets are missing, the upload is named
+`pocket-ledger-release-UNSIGNED` and includes an explicit warning. Do not distribute an
+unsigned APK as a signed release.
 
-```bash
-./gradlew connectedDebugAndroidTest
+## Release signing secrets
+
+Signing credentials are read only from GitHub repository secrets:
+
+```text
+ANDROID_KEYSTORE_BASE64
+ANDROID_KEYSTORE_PASSWORD
+ANDROID_KEY_ALIAS
+ANDROID_KEY_PASSWORD
 ```
 
-## Release build
+The workflow decodes the keystore into `$RUNNER_TEMP` with mode `600`, validates it with
+`keytool`, passes the values only to the Gradle process environment, verifies signed output
+with `apksigner`, and removes the temporary keystore in an `always()` step. Never commit or
+print credentials.
 
-Release signing is intentionally not configured. Add a signing config in `app/build.gradle`
-before producing a release APK. `minifyEnabled` and `shrinkResources` are disabled by default so
-the first release build is predictable.
+## Verification scripts
+
+- `scripts/test_db_migration.py` — run by GitHub Actions to apply the exact SQLite v1→v2
+  migration and fresh-schema SQL from `DatabaseHelper.java` against in-memory SQLite.
+- `scripts/verify_release_apk.sh` — run by the release workflow to verify package/version,
+  SDK levels, non-debuggable status, and signed/unsigned state with `aapt2` and `apksigner`.
+
+These scripts are CI-only. Do not run local Gradle tasks.

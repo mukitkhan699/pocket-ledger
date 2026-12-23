@@ -34,8 +34,6 @@ public final class BackupManager {
     private static final List<String> EXPORT_TABLES = Arrays.asList(
             Constants.TABLE_PROFILES,
             Constants.TABLE_CATEGORIES,
-            Constants.TABLE_MEAL_SETTINGS,
-            Constants.TABLE_MEAL_ENTRIES,
             Constants.TABLE_TRANSACTIONS,
             Constants.TABLE_LOANS,
             Constants.TABLE_LOAN_REPAYMENTS,
@@ -44,9 +42,7 @@ public final class BackupManager {
     private static final List<String> RESTORE_TABLES = Arrays.asList(
             Constants.TABLE_PROFILES,
             Constants.TABLE_CATEGORIES,
-            Constants.TABLE_MEAL_SETTINGS,
             Constants.TABLE_USER_SETTINGS,
-            Constants.TABLE_MEAL_ENTRIES,
             Constants.TABLE_TRANSACTIONS,
             Constants.TABLE_LOANS,
             Constants.TABLE_LOAN_REPAYMENTS);
@@ -80,9 +76,9 @@ public final class BackupManager {
     public static String exportTransactionsCsv(Context context, String userId) {
         SQLiteDatabase db = DatabaseHelper.get(context).getReadableDatabase();
         StringBuilder builder = new StringBuilder();
-        builder.append("id,occurred_at,date_local,type,category,description,notes,amount_bdt,meal_entry_id\n");
+        builder.append("id,occurred_at,date_local,type,category,description,notes,amount_bdt\n");
         String sql = "SELECT t.id, t.occurred_at, t.type, t.description, t.notes, t.amount_minor, " +
-                "t.meal_entry_id, c.name AS category_name " +
+                "c.name AS category_name " +
                 "FROM transactions t LEFT JOIN categories c ON c.id=t.category_id " +
                 "WHERE t.user_id=? AND t.deleted=0 ORDER BY t.occurred_at DESC";
         try (Cursor c = db.rawQuery(sql, new String[]{userId})) {
@@ -91,11 +87,10 @@ public final class BackupManager {
                 builder.append(csv(c.getString(1))).append(',');
                 builder.append(csv(DateUtils.localDate(c.getString(1)))).append(',');
                 builder.append(csv(c.getString(2))).append(',');
-                builder.append(csv(c.getString(7))).append(',');
+                builder.append(csv(c.getString(6))).append(',');
                 builder.append(csv(c.getString(3))).append(',');
                 builder.append(csv(c.getString(4))).append(',');
-                builder.append(Money.decimal(c.getLong(5))).append(',');
-                builder.append(csv(c.getString(6)));
+                builder.append(Money.decimal(c.getLong(5)));
                 builder.append('\n');
             }
         }
@@ -115,89 +110,92 @@ public final class BackupManager {
         Map<String, Set<String>> columns = new HashMap<>();
         String now = DateUtils.nowIso();
         int imported = 0;
-        for (String table : RESTORE_TABLES) {
-            JSONArray rows = tables.optJSONArray(table);
-            if (rows == null) {
-                continue;
-            }
-            Set<String> tableColumns = columns.get(table);
-            if (tableColumns == null) {
-                tableColumns = tableColumns(db, table);
-                columns.put(table, tableColumns);
-            }
-            if (tableColumns.isEmpty()) {
-                continue;
-            }
-            boolean singleton = Constants.TABLE_PROFILES.equals(table)
-                    || Constants.TABLE_MEAL_SETTINGS.equals(table)
-                    || Constants.TABLE_USER_SETTINGS.equals(table);
-            for (int i = 0; i < rows.length(); i++) {
-                JSONObject row = rows.optJSONObject(i);
-                if (row == null) {
+        db.beginTransaction();
+        try {
+            for (String table : RESTORE_TABLES) {
+                JSONArray rows = tables.optJSONArray(table);
+                if (rows == null) {
                     continue;
                 }
-                ContentValues values = new ContentValues();
-                Iterator<String> keys = row.keys();
-                while (keys.hasNext()) {
-                    String key = keys.next();
-                    if (!tableColumns.contains(key)) {
+                Set<String> tableColumns = columns.get(table);
+                if (tableColumns == null) {
+                    tableColumns = tableColumns(db, table);
+                    columns.put(table, tableColumns);
+                }
+                if (tableColumns.isEmpty()) {
+                    continue;
+                }
+                boolean singleton = Constants.TABLE_PROFILES.equals(table)
+                        || Constants.TABLE_USER_SETTINGS.equals(table);
+                for (int i = 0; i < rows.length(); i++) {
+                    JSONObject row = rows.optJSONObject(i);
+                    if (row == null) {
                         continue;
                     }
-                    Object value = row.get(key);
-                    if (value == null || value == JSONObject.NULL) {
-                        values.putNull(key);
-                    } else if (value instanceof Boolean) {
-                        values.put(key, (Boolean) value ? 1 : 0);
-                    } else if (value instanceof Number) {
-                        values.put(key, ((Number) value).longValue());
-                    } else {
-                        values.put(key, String.valueOf(value));
-                    }
-                }
-                if (tableColumns.contains("user_id")) {
-                    values.put("user_id", userId);
-                }
-                if (Constants.TABLE_PROFILES.equals(table)) {
-                    values.put("id", userId);
-                }
-                if (tableColumns.contains("created_at") && !values.containsKey("created_at")) {
-                    values.put("created_at", now);
-                }
-                if (tableColumns.contains("updated_at") && !values.containsKey("updated_at")) {
-                    values.put("updated_at", now);
-                }
-                String keyColumn = singleton ? "user_id" : "id";
-                String keyValue = singleton ? userId : values.getAsString("id");
-                if (keyValue == null || keyValue.isEmpty()) {
-                    continue;
-                }
-                if (singleton && !values.containsKey("id")) {
-                    if (Constants.TABLE_MEAL_SETTINGS.equals(table)) {
-                        values.put("id", Ids.deterministic("meal-settings:" + userId));
-                    } else if (Constants.TABLE_USER_SETTINGS.equals(table)) {
-                        values.put("id", Ids.deterministic("user-settings:" + userId));
-                    }
-                }
-                try {
-                    int updated = db.update(table, values, keyColumn + "=?",
-                            new String[]{keyValue});
-                    if (updated == 0) {
-                        long inserted = db.insertWithOnConflict(table, null, values,
-                                SQLiteDatabase.CONFLICT_IGNORE);
-                        if (inserted == -1) {
+                    ContentValues values = new ContentValues();
+                    Iterator<String> keys = row.keys();
+                    while (keys.hasNext()) {
+                        String key = keys.next();
+                        if (!tableColumns.contains(key)) {
                             continue;
                         }
-                    }
-                    imported++;
-                    if (enqueue) {
-                        String recordId = values.getAsString("id");
-                        if (recordId != null) {
-                            settingsDao.enqueue(userId, table, recordId);
+                        Object value = row.get(key);
+                        if (value == null || value == JSONObject.NULL) {
+                            values.putNull(key);
+                        } else if (value instanceof Boolean) {
+                            values.put(key, (Boolean) value ? 1 : 0);
+                        } else if (value instanceof Number) {
+                            values.put(key, ((Number) value).longValue());
+                        } else {
+                            values.put(key, String.valueOf(value));
                         }
                     }
-                } catch (SQLiteConstraintException ignored) {
+                    if (tableColumns.contains("user_id")) {
+                        values.put("user_id", userId);
+                    }
+                    if (Constants.TABLE_PROFILES.equals(table)) {
+                        values.put("id", userId);
+                    }
+                    if (tableColumns.contains("created_at") && !values.containsKey("created_at")) {
+                        values.put("created_at", now);
+                    }
+                    if (tableColumns.contains("updated_at") && !values.containsKey("updated_at")) {
+                        values.put("updated_at", now);
+                    }
+                    String keyColumn = singleton ? "user_id" : "id";
+                    String keyValue = singleton ? userId : values.getAsString("id");
+                    if (keyValue == null || keyValue.isEmpty()) {
+                        continue;
+                    }
+                    if (singleton && !values.containsKey("id")
+                            && Constants.TABLE_USER_SETTINGS.equals(table)) {
+                        values.put("id", Ids.deterministic(
+                                "user-settings:" + userId));
+                    }
+                    try {
+                        int updated = db.update(table, values, keyColumn + "=?",
+                                new String[]{keyValue});
+                        if (updated == 0) {
+                            long inserted = db.insertWithOnConflict(table, null, values,
+                                    SQLiteDatabase.CONFLICT_IGNORE);
+                            if (inserted == -1) {
+                                continue;
+                            }
+                        }
+                        imported++;
+                        if (enqueue) {
+                            String recordId = values.getAsString("id");
+                            if (recordId != null) {
+                                settingsDao.enqueue(userId, table, recordId);
+                            }
+                        }
+                    } catch (SQLiteConstraintException ignored) {
+                    }
                 }
             }
+            db.setTransactionSuccessful();
+        } finally {
+            db.endTransaction();
         }
         return imported;
     }

@@ -19,12 +19,4 @@ public final class Ids {
     public static String categoryId(String userId, String name) {
         return deterministic("category:" + userId + ":" + name.toLowerCase());
     }
-
-    public static String mealId(String userId, String date, String mealType) {
-        return deterministic("meal:" + userId + ":" + date + ":" + mealType);
-    }
-
-    public static String mealTransactionId(String mealEntryId) {
-        return deterministic("meal-transaction:" + mealEntryId);
-    }
 }

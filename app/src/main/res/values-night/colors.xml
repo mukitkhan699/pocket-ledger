@@ -1,25 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Main background -->
-    <color name="background">#090B0F</color>
+    <color name="background">#090A0D</color>
     <!-- Surface/card background -->
-    <color name="surface">#101015</color>
+    <color name="surface">#191A22</color>
     <!-- Secondary surface -->
-    <color name="surface_elevated">#191A22</color>
+    <color name="surface_elevated">#20212A</color>
     <!-- Surface alt -->
-    <color name="surface_alt">#191A22</color>
+    <color name="surface_alt">#20212A</color>
     <!-- Border -->
-    <color name="border">#252832</color>
+    <color name="border">#292B35</color>
     <!-- Divider -->
     <color name="divider">#252832</color>
     <!-- Primary text -->
-    <color name="text_primary">#F5F5F7</color>
+    <color name="text_primary">#F5F6F8</color>
     <!-- Secondary text -->
-    <color name="text_secondary">#9AA3B2</color>
+    <color name="text_secondary">#969BA9</color>
     <!-- Disabled/tertiary text -->
-    <color name="text_tertiary">#626A78</color>
+    <color name="text_tertiary">#8E97A8</color>
     <!-- Primary green -->
     <color name="primary_green">#20B486</color>
+    <color name="on_primary">#04140F</color>
     <!-- Primary green dark -->
     <color name="primary_green_dark">#103B32</color>
     <!-- Income -->
@@ -32,16 +33,11 @@
     <color name="investment">#9B78EF</color>
     <!-- Warning -->
     <color name="warning">#F2A65A</color>
-    <!-- Planned -->
-    <color name="planned">#626A78</color>
-    <!-- Consumed -->
-    <color name="consumed">#20B486</color>
-    <!-- Skipped -->
-    <color name="skipped">#626A78</color>
     <!-- Accent (kept for compatibility) -->
     <color name="accent">#20B486</color>
     <color name="accent_dark">#103B32</color>
     <color name="accent_soft">#163B2E</color>
+    <color name="on_accent_soft">#FFFFFF</color>
     <!-- Balance text -->
     <color name="balance_text">#F5F5F7</color>
     <color name="balance_text_muted">#9AA3B2</color>
@@ -64,11 +60,15 @@
     <color name="chip_text">#F5F5F7</color>
     <color name="chip_bg">#191A22</color>
     <color name="chip_stroke">#252832</color>
+    <!-- Chip selected state -->
+    <color name="chip_selected_bg">#16B88A</color>
+    <color name="chip_selected_text">#FFFFFF</color>
+    <color name="chip_unselected_bg">#191A22</color>
+    <color name="chip_unselected_text">#F5F6F8</color>
     <!-- Segmented colors -->
     <color name="segmented_bg">#191A22</color>
     <color name="segmented_text">#9AA3B2</color>
     <!-- Navigation -->
     <color name="nav_background">#101015</color>
-    <color name="nav_item">#9AA3B2</color>
 
 </resources>

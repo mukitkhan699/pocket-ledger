@@ -23,15 +23,13 @@ public class IdsTest {
         UUID.fromString(Ids.newId());
         UUID.fromString(Ids.deterministic("seed"));
         UUID.fromString(Ids.categoryId("user-1", "Food"));
-        UUID.fromString(Ids.mealId("user-1", "2026-11-04", "LUNCH"));
-        UUID.fromString(Ids.mealTransactionId("meal-1"));
     }
 
     @Test
     public void domainIdsNormaliseTheirSeed() {
         assertEquals(Ids.categoryId("user-1", "Food"), Ids.categoryId("user-1", "food"));
         assertNotEquals(Ids.categoryId("user-1", "Food"), Ids.categoryId("user-2", "Food"));
-        assertTrue(Ids.mealId("u", "2026-11-04", "LUNCH")
+        assertTrue(Ids.newId()
                 .matches("[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"));
     }
 }

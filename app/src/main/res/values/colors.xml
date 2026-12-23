@@ -1,59 +1,55 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Main background -->
-    <color name="background">#F8F9FA</color>
+    <color name="background">#F5F7F8</color>
     <!-- Surface/card background -->
     <color name="surface">#FFFFFF</color>
     <!-- Secondary surface -->
-    <color name="surface_elevated">#F0F2F5</color>
+    <color name="surface_elevated">#F0F3F4</color>
     <!-- Surface alt -->
-    <color name="surface_alt">#E8EBF0</color>
+    <color name="surface_alt">#EEF1F3</color>
     <!-- Border -->
-    <color name="border">#D1D5DB</color>
+    <color name="border">#E6E9EC</color>
     <!-- Divider -->
     <color name="divider">#E5E7EB</color>
     <!-- Primary text -->
-    <color name="text_primary">#111827</color>
+    <color name="text_primary">#171A1E</color>
     <!-- Secondary text -->
-    <color name="text_secondary">#6B7280</color>
+    <color name="text_secondary">#5B6573</color>
     <!-- Disabled/tertiary text -->
-    <color name="text_tertiary">#9CA3AF</color>
+    <color name="text_tertiary">#5F6A78</color>
     <!-- Primary green -->
-    <color name="primary_green">#20B486</color>
+    <color name="primary_green">#0B7A5A</color>
+    <color name="on_primary">#FFFFFF</color>
     <!-- Primary green dark -->
     <color name="primary_green_dark">#103B32</color>
     <!-- Income -->
-    <color name="income">#20B486</color>
+    <color name="income">#0B7A5A</color>
     <!-- Expense -->
-    <color name="expense">#F16F68</color>
+    <color name="expense">#B8322A</color>
     <!-- Savings -->
-    <color name="savings">#4F8CFF</color>
+    <color name="savings">#2563EB</color>
     <!-- Investment -->
-    <color name="investment">#9B78EF</color>
+    <color name="investment">#6D28D9</color>
     <!-- Warning -->
-    <color name="warning">#F2A65A</color>
-    <!-- Planned -->
-    <color name="planned">#9CA3AF</color>
-    <!-- Consumed -->
-    <color name="consumed">#20B486</color>
-    <!-- Skipped -->
-    <color name="skipped">#9CA3AF</color>
+    <color name="warning">#B45309</color>
     <!-- Accent (kept for compatibility) -->
-    <color name="accent">#20B486</color>
+    <color name="accent">#0B7A5A</color>
     <color name="accent_dark">#103B32</color>
     <color name="accent_soft">#D1FAE5</color>
+    <color name="on_accent_soft">#0A5C45</color>
     <!-- Balance text -->
     <color name="balance_text">#111827</color>
-    <color name="balance_text_muted">#6B7280</color>
+    <color name="balance_text_muted">#5B6573</color>
     <!-- Scrim -->
     <color name="scrim">#66000000</color>
     <!-- Chart grid -->
     <color name="chart_grid">#E5E7EB</color>
     <!-- Chart bars -->
-    <color name="chart_bar">#20B486</color>
+    <color name="chart_bar">#0B7A5A</color>
     <color name="chart_bar_alt">#103B32</color>
-    <color name="chart_income">#20B486</color>
-    <color name="chart_expense">#F16F68</color>
+    <color name="chart_income">#0B7A5A</color>
+    <color name="chart_expense">#B8322A</color>
     <!-- Launcher bg -->
     <color name="launcher_bg">#F8F9FA</color>
     <!-- White / Black / Transparent -->
@@ -64,11 +60,32 @@
     <color name="chip_text">#111827</color>
     <color name="chip_bg">#F0F2F5</color>
     <color name="chip_stroke">#D1D5DB</color>
+    <!-- Chip selected state -->
+    <color name="chip_selected_bg">#0B7A5A</color>
+    <color name="chip_selected_text">#FFFFFF</color>
+    <color name="chip_unselected_bg">#F0F2F5</color>
+    <color name="chip_unselected_text">#111827</color>
     <!-- Segmented colors -->
     <color name="segmented_bg">#F0F2F5</color>
-    <color name="segmented_text">#6B7280</color>
+    <color name="segmented_text">#5B6573</color>
     <!-- Navigation -->
     <color name="nav_background">#FFFFFF</color>
-    <color name="nav_item">#9CA3AF</color>
+
+    <!-- Explore screen (intentionally dark in every theme) -->
+    <color name="explore_background">#0A0B0E</color>
+    <color name="explore_surface">#171920</color>
+    <color name="explore_surface_elevated">#1B2027</color>
+    <color name="explore_divider">#20232B</color>
+    <color name="explore_text_primary">#FFFFFF</color>
+    <color name="explore_text_secondary">#9297A3</color>
+    <color name="explore_text_tertiary">#8A90A0</color>
+    <color name="explore_accent">#19C995</color>
+
+    <!-- Bottom navigation -->
+    <color name="nav_bar_background">#090A0E</color>
+    <color name="nav_bar_divider">#1B1D23</color>
+    <color name="nav_bar_active">#19C995</color>
+    <color name="nav_bar_inactive">#777B86</color>
+    <color name="nav_bar_active_bg">#192B27</color>
 
 </resources>

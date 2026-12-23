@@ -117,7 +117,6 @@
         android:layout_marginTop="@dimen/space_12"
         android:padding="@dimen/space_6"
         android:text="@string/clear_filters"
-        android:textColor="@color/accent"
-        android:textSize="13sp"
-        android:textStyle="bold" />
+        android:textAppearance="@style/TextAppearance.PocketLedger.Label"
+        android:textColor="@color/primary_green" />
 </LinearLayout>

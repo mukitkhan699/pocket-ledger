@@ -40,9 +40,7 @@ public class SyncManager {
     private static final String[] PULL_ORDER = new String[]{
             Constants.TABLE_PROFILES,
             Constants.TABLE_CATEGORIES,
-            Constants.TABLE_MEAL_SETTINGS,
             Constants.TABLE_USER_SETTINGS,
-            Constants.TABLE_MEAL_ENTRIES,
             Constants.TABLE_TRANSACTIONS,
             Constants.TABLE_LOANS,
             Constants.TABLE_LOAN_REPAYMENTS

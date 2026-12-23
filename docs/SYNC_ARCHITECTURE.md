@@ -24,9 +24,6 @@ during normal use, so other devices can learn about the deletion.
 | Entity | Seed |
 | --- | --- |
 | Category | `category:<userId>:<lowercase name>` |
-| Meal entry | `meal:<userId>:<date>:<mealType>` |
-| Meal-linked transaction | `meal-transaction:<mealEntryId>` |
-| Meal settings | `meal-settings:<userId>` |
 | User settings | `user-settings:<userId>` |
 | Queue entry | `queue:<table>:<recordId>` |
 
@@ -49,7 +46,7 @@ Deterministic IDs make retries and cross-device creation idempotent.
 
 Pull runs before push, in dependency order:
 
-`profiles → categories → meal_settings → user_settings → meal_entries → transactions → loans → loan_repayments`
+`profiles → categories → user_settings → transactions → loans → loan_repayments`
 
 For each table:
 
@@ -70,16 +67,15 @@ For each table:
 ## Conflict policy
 
 - **Server newer wins.** The local payload and server payload are stored in `sync_conflicts`.
-- The UI exposes the conflict count and log under **Manage → Conflicts**.
+- The UI exposes the conflict count and log under **Settings → Sync conflicts**.
 - Push conflicts are also logged when a queued local row is older than the server row.
 
 ## Workers and lifecycle
 
 - `SyncWorker`: periodic 15-minute sync, only when a non-local session exists and auto-sync is on.
   Retries on network/server failures.
-- `MealGenerationWorker`: daily at 00:05 Asia/Dhaka. Creates the next day's planned meals and posts
-  a notification when notifications are enabled.
-- `WorkerScheduler` schedules both with WorkManager and can cancel sync on logout.
+- `WorkerScheduler` schedules sync with WorkManager and can cancel sync on logout.
+- `NewsScheduler` separately schedules background Explore feed refresh work.
 - Sync status is broadcast in-process (`ACTION_SYNC_STATUS`) and auth expiry in
   (`ACTION_AUTH_EXPIRED`) using `setPackage` to avoid leaking outside the app.
 

@@ -6,6 +6,7 @@ import android.view.View;
 import android.view.inputmethod.InputMethodManager;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.pocketledger.R;
 import com.google.android.material.snackbar.Snackbar;
 
 public final class UiUtils {
@@ -42,7 +43,7 @@ public final class UiUtils {
         new MaterialAlertDialogBuilder(context)
                 .setTitle(title)
                 .setMessage(message)
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.cancel, null)
                 .setPositiveButton(positive, (dialog, which) -> onConfirm.run())
                 .show();
     }

@@ -1,0 +1,1535 @@
+[
+  {
+    "id": "PL-0055",
+    "name": "Ajker Patrika",
+    "feed_url": "https://www.ajkerpatrika.com/feed",
+    "language": "bn",
+    "category": "General"
+  },
+  {
+    "id": "PL-0062",
+    "name": "Arthosuchak",
+    "feed_url": "https://www.arthosuchak.com/feed/",
+    "language": "bn",
+    "category": "Markets"
+  },
+  {
+    "id": "PL-0038",
+    "name": "BD24Live",
+    "feed_url": "https://www.bd24live.com/bangla/feed",
+    "language": "bn",
+    "category": "General"
+  },
+  {
+    "id": "PL-0037",
+    "name": "BD24Live",
+    "feed_url": "https://www.bd24live.com/feed/",
+    "language": "bn",
+    "category": "General"
+  },
+  {
+    "id": "PL-0035",
+    "name": "Bangla Tribune",
+    "feed_url": "https://www.banglatribune.com/feed/",
+    "language": "bn",
+    "category": "General"
+  },
+  {
+    "id": "PL-0399",
+    "name": "BanglaVision News (BV News24)",
+    "feed_url": "https://www.bvnews24.com/rss/rss.xml",
+    "language": "bn",
+    "category": "General"
+  },
+  {
+    "id": "PL-0023",
+    "name": "Bangladesh Diplomat",
+    "feed_url": "https://bangladeshdiplomat.com/feed/",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0044",
+    "name": "Bangladesh Journal",
+    "feed_url": "https://www.bd-journal.com/feed/latest-rss.xml",
+    "language": "bn",
+    "category": "General"
+  },
+  {
+    "id": "PL-0391",
+    "name": "Barta24",
+    "feed_url": "https://barta24.com/rss/rss.xml",
+    "language": "bn",
+    "category": "General"
+  },
+  {
+    "id": "PL-0417",
+    "name": "Bhola News",
+    "feed_url": "https://bholanews.com/feed",
+    "language": "bn",
+    "category": "Regional"
+  },
+  {
+    "id": "PL-0059",
+    "name": "Business News Bangladesh",
+    "feed_url": "https://businessnews-bd.net/feed/",
+    "language": "en",
+    "category": "Business"
+  },
+  {
+    "id": "PL-0413",
+    "name": "Coxsbazar News",
+    "feed_url": "https://www.coxsbazarnews.com/feed",
+    "language": "bn",
+    "category": "Regional"
+  },
+  {
+    "id": "PL-0052",
+    "name": "Daily Azadi",
+    "feed_url": "https://dainikazadi.net/feed/",
+    "language": "bn",
+    "category": "Regional"
+  },
+  {
+    "id": "PL-0393",
+    "name": "Daily Bangladesh",
+    "feed_url": "https://daily-bangladesh.com/rss",
+    "language": "bn",
+    "category": "General"
+  },
+  {
+    "id": "PL-0412",
+    "name": "Daily Sylhet",
+    "feed_url": "https://dailysylhet.com/feed/",
+    "language": "bn",
+    "category": "Regional"
+  },
+  {
+    "id": "PL-0414",
+    "name": "Dainik Jahan (Mymensingh)",
+    "feed_url": "https://www.dainikjahan.com/feed/",
+    "language": "bn",
+    "category": "Regional"
+  },
+  {
+    "id": "PL-0409",
+    "name": "Dainik Purbokone (Chattogram)",
+    "feed_url": "https://dainikpurbokone.net/feed/",
+    "language": "bn",
+    "category": "Regional"
+  },
+  {
+    "id": "PL-0051",
+    "name": "Desh Rupantor",
+    "feed_url": "https://www.deshrupantor.com/feed/",
+    "language": "bn",
+    "category": "General"
+  },
+  {
+    "id": "PL-0070",
+    "name": "Digi Bangla Tech",
+    "feed_url": "https://digibanglatech.news/rss/category/english",
+    "language": "en",
+    "category": "Technology"
+  },
+  {
+    "id": "PL-0069",
+    "name": "Digi Bangla Tech",
+    "feed_url": "https://digibanglatech.news/rss/latest-posts",
+    "language": "bn",
+    "category": "Technology"
+  },
+  {
+    "id": "PL-0076",
+    "name": "Ekattor TV",
+    "feed_url": "https://ekattor.tv/feed/",
+    "language": "bn",
+    "category": "General"
+  },
+  {
+    "id": "PL-0026",
+    "name": "Energy Bangla",
+    "feed_url": "https://energybangla.com/feed/",
+    "language": "bn",
+    "category": "Business"
+  },
+  {
+    "id": "PL-0079",
+    "name": "Independent TV",
+    "feed_url": "https://www.itvbd.com/feed/",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0077",
+    "name": "Jamuna Television",
+    "feed_url": "https://jamunanewsbd.com/feed/",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0416",
+    "name": "Meherpur Pratidin (Rajshahi)",
+    "feed_url": "https://www.meherpurpratidin.com/feed/",
+    "language": "bn",
+    "category": "Regional"
+  },
+  {
+    "id": "PL-0411",
+    "name": "Mymensingh Pratidin",
+    "feed_url": "https://mymensinghpratidin.com/feed/",
+    "language": "bn",
+    "category": "Regional"
+  },
+  {
+    "id": "PL-0395",
+    "name": "NTV",
+    "feed_url": "https://www.ntvbd.com/rss.xml",
+    "language": "bn",
+    "category": "General"
+  },
+  {
+    "id": "PL-0415",
+    "name": "Narayanganj Times",
+    "feed_url": "https://www.narayanganjtimes.com/rss/rss.xml",
+    "language": "bn",
+    "category": "Regional"
+  },
+  {
+    "id": "PL-0031",
+    "name": "Prothom Alo",
+    "feed_url": "https://www.prothomalo.com/stories.rss",
+    "language": "bn",
+    "category": "General"
+  },
+  {
+    "id": "PL-0394",
+    "name": "Share Biz",
+    "feed_url": "https://www.sharebiz.net/rss/rss.xml",
+    "language": "bn",
+    "category": "Markets"
+  },
+  {
+    "id": "PL-0410",
+    "name": "Sylhet Mirror",
+    "feed_url": "https://sylhetmirror.com/feed/",
+    "language": "bn",
+    "category": "Regional"
+  },
+  {
+    "id": "PL-0073",
+    "name": "Tech and Teen",
+    "feed_url": "https://www.techandteen.com/feed/",
+    "language": "bn",
+    "category": "Technology"
+  },
+  {
+    "id": "PL-0064",
+    "name": "Textile Today",
+    "feed_url": "https://www.textiletoday.com.bd/feed",
+    "language": "en",
+    "category": "Business"
+  },
+  {
+    "id": "PL-0065",
+    "name": "The Business Post",
+    "feed_url": "https://thebusinesspost.com/feed/",
+    "language": "en",
+    "category": "Business"
+  },
+  {
+    "id": "PL-0390",
+    "name": "The Daily Star",
+    "feed_url": "https://www.thedailystar.net/taxonomy/term/283513/rss.xml",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0001",
+    "name": "The Daily Star",
+    "feed_url": "https://www.thedailystar.net/taxonomy/term/1/rss.xml",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0005",
+    "name": "bdnews24",
+    "feed_url": "https://prod-qt-images.s3.amazonaws.com/production/bdnews24-english/feed.xml",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0253",
+    "name": "Africanews",
+    "feed_url": "https://www.africanews.com/feed/rss",
+    "language": "en",
+    "category": "World"
+  },
+  {
+    "id": "PL-0353",
+    "name": "Africanews (French)",
+    "feed_url": "https://fr.africanews.com/feed/rss",
+    "language": "fr",
+    "category": "World"
+  },
+  {
+    "id": "PL-0254",
+    "name": "AllAfrica",
+    "feed_url": "https://allafrica.com/tools/headlines/rdf/latest/headlines.rdf",
+    "language": "en",
+    "category": "World"
+  },
+  {
+    "id": "PL-0404",
+    "name": "Daily Maverick",
+    "feed_url": "https://www.dailymaverick.co.za/dmrss/",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0407",
+    "name": "Daily Monitor (Uganda)",
+    "feed_url": "https://www.monitor.co.ug/rss.xml",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0264",
+    "name": "Egypt Independent",
+    "feed_url": "https://www.egyptindependent.com/feed/",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0405",
+    "name": "Mail & Guardian",
+    "feed_url": "https://mg.co.za/rss/rss.xml",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0260",
+    "name": "Punch (Nigeria)",
+    "feed_url": "https://rss.punchng.com/v1/category/latest_news",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0262",
+    "name": "The EastAfrican",
+    "feed_url": "https://www.theeastafrican.co.ke/rss.xml",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0268",
+    "name": "The Namibian",
+    "feed_url": "https://www.namibian.com.na/feed/",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0162",
+    "name": "Asahi Shimbun",
+    "feed_url": "https://rss.asahi.com/rss/asahi/newsheadlines.rdf",
+    "language": "ja",
+    "category": "General"
+  },
+  {
+    "id": "PL-0159",
+    "name": "Japan Today",
+    "feed_url": "https://japantoday.com/feed/atom",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0166",
+    "name": "Korea Herald",
+    "feed_url": "https://www.koreaherald.com/rss/kh_National",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0156",
+    "name": "South China Morning Post",
+    "feed_url": "https://www.scmp.com/rss/91/feed/",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0171",
+    "name": "Taipei Times",
+    "feed_url": "https://www.taipeitimes.com/xml/index.rss",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0157",
+    "name": "The Japan Times",
+    "feed_url": "https://www.japantimes.co.jp/feed/",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0174",
+    "name": "The Liberty Times (Taiwan)",
+    "feed_url": "https://news.ltn.com.tw/rss/all.xml",
+    "language": "zh",
+    "category": "General"
+  },
+  {
+    "id": "PL-0165",
+    "name": "Yonhap News Agency",
+    "feed_url": "https://en.yna.co.kr/RSS/news.xml",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0331",
+    "name": "ANSA",
+    "feed_url": "https://www.ansa.it/sito/ansait_rss.xml",
+    "language": "it",
+    "category": "World"
+  },
+  {
+    "id": "PL-0206",
+    "name": "BBC Bangla",
+    "feed_url": "https://feeds.bbci.co.uk/bengali/rss.xml",
+    "language": "bn",
+    "category": "General"
+  },
+  {
+    "id": "PL-0379",
+    "name": "BBC Mundo",
+    "feed_url": "https://feeds.bbci.co.uk/mundo/rss.xml",
+    "language": "es",
+    "category": "World"
+  },
+  {
+    "id": "PL-0205",
+    "name": "BBC News",
+    "feed_url": "https://feeds.bbci.co.uk/news/business/companies/rss.xml",
+    "language": "en",
+    "category": "Business"
+  },
+  {
+    "id": "PL-0198",
+    "name": "BBC News",
+    "feed_url": "https://feeds.bbci.co.uk/news/business/rss.xml",
+    "language": "en",
+    "category": "Business"
+  },
+  {
+    "id": "PL-0426",
+    "name": "BBC News",
+    "feed_url": "https://feeds.bbci.co.uk/news/education/rss.xml",
+    "language": "en",
+    "category": "Education"
+  },
+  {
+    "id": "PL-0196",
+    "name": "BBC News",
+    "feed_url": "https://feeds.bbci.co.uk/news/rss.xml",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0200",
+    "name": "BBC News",
+    "feed_url": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml",
+    "language": "en",
+    "category": "Science"
+  },
+  {
+    "id": "PL-0199",
+    "name": "BBC News",
+    "feed_url": "https://feeds.bbci.co.uk/news/technology/rss.xml",
+    "language": "en",
+    "category": "Technology"
+  },
+  {
+    "id": "PL-0202",
+    "name": "BBC News",
+    "feed_url": "https://feeds.bbci.co.uk/news/world/africa/rss.xml",
+    "language": "en",
+    "category": "World"
+  },
+  {
+    "id": "PL-0201",
+    "name": "BBC News",
+    "feed_url": "https://feeds.bbci.co.uk/news/world/asia/rss.xml",
+    "language": "en",
+    "category": "World"
+  },
+  {
+    "id": "PL-0203",
+    "name": "BBC News",
+    "feed_url": "https://feeds.bbci.co.uk/news/world/latin_america/rss.xml",
+    "language": "en",
+    "category": "World"
+  },
+  {
+    "id": "PL-0204",
+    "name": "BBC News",
+    "feed_url": "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml",
+    "language": "en",
+    "category": "World"
+  },
+  {
+    "id": "PL-0197",
+    "name": "BBC News",
+    "feed_url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+    "language": "en",
+    "category": "World"
+  },
+  {
+    "id": "PL-0224",
+    "name": "BBC News 中文",
+    "feed_url": "https://feeds.bbci.co.uk/zhongwen/trad/rss.xml",
+    "language": "zh",
+    "category": "General"
+  },
+  {
+    "id": "PL-0321",
+    "name": "BBC Sport",
+    "feed_url": "https://feeds.bbci.co.uk/sport/rss.xml",
+    "language": "en",
+    "category": "Sports"
+  },
+  {
+    "id": "PL-0420",
+    "name": "Climate Home News",
+    "feed_url": "https://www.climatechangenews.com/feed/",
+    "language": "en",
+    "category": "Climate"
+  },
+  {
+    "id": "PL-0324",
+    "name": "Culture.com / BBC Culture",
+    "feed_url": "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml",
+    "language": "en",
+    "category": "Culture"
+  },
+  {
+    "id": "PL-0215",
+    "name": "Der Spiegel International",
+    "feed_url": "https://www.spiegel.de/international/index.rss",
+    "language": "en",
+    "category": "World"
+  },
+  {
+    "id": "PL-0383",
+    "name": "Der Standard",
+    "feed_url": "https://www.derstandard.at/rss",
+    "language": "de",
+    "category": "General"
+  },
+  {
+    "id": "PL-0207",
+    "name": "Deutsche Welle",
+    "feed_url": "https://rss.dw.com/rdf/rss-en-all",
+    "language": "en",
+    "category": "World"
+  },
+  {
+    "id": "PL-0378",
+    "name": "Deutsche Welle (Spanish)",
+    "feed_url": "https://rss.dw.com/rdf/rss-sp-top",
+    "language": "es",
+    "category": "World"
+  },
+  {
+    "id": "PL-0216",
+    "name": "Die Zeit",
+    "feed_url": "https://newsfeed.zeit.de/index",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0221",
+    "name": "EUobserver",
+    "feed_url": "https://euobserver.com/feed/",
+    "language": "en",
+    "category": "Politics"
+  },
+  {
+    "id": "PL-0373",
+    "name": "El Confidencial",
+    "feed_url": "https://rss.elconfidencial.com/espana/",
+    "language": "es",
+    "category": "General"
+  },
+  {
+    "id": "PL-0214",
+    "name": "El Pais (English)",
+    "feed_url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada",
+    "language": "en",
+    "category": "World"
+  },
+  {
+    "id": "PL-0403",
+    "name": "Euractiv",
+    "feed_url": "https://www.rapporteur.com/feed/",
+    "language": "en",
+    "category": "Politics"
+  },
+  {
+    "id": "PL-0211",
+    "name": "Euronews",
+    "feed_url": "https://www.euronews.com/rss?level=theme&name=news",
+    "language": "en",
+    "category": "World"
+  },
+  {
+    "id": "PL-0377",
+    "name": "Expansión",
+    "feed_url": "https://www.expansion.com/rss/portada.xml",
+    "language": "es",
+    "category": "Business"
+  },
+  {
+    "id": "PL-0209",
+    "name": "France 24",
+    "feed_url": "https://www.france24.com/en/rss",
+    "language": "en",
+    "category": "World"
+  },
+  {
+    "id": "PL-0210",
+    "name": "France 24 (Arabic)",
+    "feed_url": "https://www.france24.com/ar/rss",
+    "language": "ar",
+    "category": "World"
+  },
+  {
+    "id": "PL-0376",
+    "name": "HuffPost España",
+    "feed_url": "https://www.huffingtonpost.es/feeds/index.xml",
+    "language": "es",
+    "category": "General"
+  },
+  {
+    "id": "PL-0222",
+    "name": "NOS (Netherlands)",
+    "feed_url": "https://feeds.nos.nl/nosnieuwsbuitenland",
+    "language": "nl",
+    "category": "World"
+  },
+  {
+    "id": "PL-0309",
+    "name": "Nature",
+    "feed_url": "https://www.nature.com/nature.rss",
+    "language": "en",
+    "category": "Science"
+  },
+  {
+    "id": "PL-0307",
+    "name": "Phys.org",
+    "feed_url": "https://phys.org/rss-feed/",
+    "language": "en",
+    "category": "Science"
+  },
+  {
+    "id": "PL-0384",
+    "name": "Politico España",
+    "feed_url": "https://politico.es/feed/",
+    "language": "es",
+    "category": "Politics"
+  },
+  {
+    "id": "PL-0218",
+    "name": "Politico Europe",
+    "feed_url": "https://www.politico.eu/feed/",
+    "language": "en",
+    "category": "Politics"
+  },
+  {
+    "id": "PL-0212",
+    "name": "RFI (English)",
+    "feed_url": "https://www.rfi.fr/en/rss",
+    "language": "en",
+    "category": "World"
+  },
+  {
+    "id": "PL-0323",
+    "name": "Sky Sports",
+    "feed_url": "https://feeds.skynews.com/feeds/rss/sports.xml",
+    "language": "en",
+    "category": "Sports"
+  },
+  {
+    "id": "PL-0217",
+    "name": "Sueddeutsche Zeitung",
+    "feed_url": "https://rss.sueddeutsche.de/alles",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0434",
+    "name": "TASS",
+    "feed_url": "https://tass.com/rss/all.xml",
+    "language": "ru",
+    "category": "World"
+  },
+  {
+    "id": "PL-0317",
+    "name": "The Economist",
+    "feed_url": "https://www.economist.com/finance-and-economics/rss.xml",
+    "language": "en",
+    "category": "Economy"
+  },
+  {
+    "id": "PL-0318",
+    "name": "The Economist",
+    "feed_url": "https://www.economist.com/the-world-this-week/rss.xml",
+    "language": "en",
+    "category": "World"
+  },
+  {
+    "id": "PL-0192",
+    "name": "The Guardian",
+    "feed_url": "https://www.theguardian.com/us/business/rss",
+    "language": "en",
+    "category": "Business"
+  },
+  {
+    "id": "PL-0191",
+    "name": "The Guardian",
+    "feed_url": "https://www.theguardian.com/uk/rss",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0432",
+    "name": "The Guardian",
+    "feed_url": "https://www.theguardian.com/us/money/rss",
+    "language": "en",
+    "category": "Money"
+  },
+  {
+    "id": "PL-0194",
+    "name": "The Guardian",
+    "feed_url": "https://www.theguardian.com/science/rss",
+    "language": "en",
+    "category": "Science"
+  },
+  {
+    "id": "PL-0193",
+    "name": "The Guardian",
+    "feed_url": "https://www.theguardian.com/us/technology/rss",
+    "language": "en",
+    "category": "Technology"
+  },
+  {
+    "id": "PL-0190",
+    "name": "The Guardian",
+    "feed_url": "https://www.theguardian.com/world/rss",
+    "language": "en",
+    "category": "World"
+  },
+  {
+    "id": "PL-0220",
+    "name": "The Local (Sweden)",
+    "feed_url": "https://feeds.thelocal.com/rss/se",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0223",
+    "name": "Vatican News",
+    "feed_url": "https://www.vaticannews.va/en.rss.xml",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0374",
+    "name": "elDiario.es",
+    "feed_url": "https://www.eldiario.es/rss/",
+    "language": "es",
+    "category": "General"
+  },
+  {
+    "id": "PL-0270",
+    "name": "Buenos Aires Herald",
+    "feed_url": "https://buenosairesherald.com/feed",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0271",
+    "name": "Buenos Aires Times",
+    "feed_url": "https://www.batimes.com.ar/feed",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0360",
+    "name": "Clarín",
+    "feed_url": "https://www.clarin.com/rss/economia/",
+    "language": "es",
+    "category": "Economy"
+  },
+  {
+    "id": "PL-0272",
+    "name": "Clarín",
+    "feed_url": "https://www.clarin.com/rss/lo-ultimo",
+    "language": "es",
+    "category": "General"
+  },
+  {
+    "id": "PL-0358",
+    "name": "Clarín",
+    "feed_url": "https://www.clarin.com/rss/politica/",
+    "language": "es",
+    "category": "Politics"
+  },
+  {
+    "id": "PL-0362",
+    "name": "Clarín",
+    "feed_url": "https://www.clarin.com/rss/deportes/",
+    "language": "es",
+    "category": "Sports"
+  },
+  {
+    "id": "PL-0361",
+    "name": "Clarín",
+    "feed_url": "https://www.clarin.com/rss/tecnologia/",
+    "language": "es",
+    "category": "Technology"
+  },
+  {
+    "id": "PL-0359",
+    "name": "Clarín",
+    "feed_url": "https://www.clarin.com/rss/mundo/",
+    "language": "es",
+    "category": "World"
+  },
+  {
+    "id": "PL-0279",
+    "name": "Colombia Reports",
+    "feed_url": "https://colombiareports.com/feed/",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0371",
+    "name": "El País (Economía)",
+    "feed_url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/economia/portada",
+    "language": "es",
+    "category": "Economy"
+  },
+  {
+    "id": "PL-0370",
+    "name": "El País (Internacional)",
+    "feed_url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/america/portada",
+    "language": "es",
+    "category": "World"
+  },
+  {
+    "id": "PL-0369",
+    "name": "El País (LatAm edition)",
+    "feed_url": "https://elpais.com/arc/outboundfeeds/rss/tags_slug/latinoamerica-a/?outputType=xml",
+    "language": "es",
+    "category": "World"
+  },
+  {
+    "id": "PL-0372",
+    "name": "El País (Tecnología)",
+    "feed_url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/tecnologia/portada",
+    "language": "es",
+    "category": "Technology"
+  },
+  {
+    "id": "PL-0274",
+    "name": "Folha de S.Paulo",
+    "feed_url": "https://feeds.folha.uol.com.br/mundo/rss091.xml",
+    "language": "pt",
+    "category": "World"
+  },
+  {
+    "id": "PL-0275",
+    "name": "G1",
+    "feed_url": "https://g1.globo.com/rss/g1/",
+    "language": "pt",
+    "category": "General"
+  },
+  {
+    "id": "PL-0364",
+    "name": "Infobae",
+    "feed_url": "https://www.infobae.com/arc/outboundfeeds/rss/",
+    "language": "es",
+    "category": "General"
+  },
+  {
+    "id": "PL-0363",
+    "name": "La Nación (Argentina)",
+    "feed_url": "https://www.lanacion.com.ar/arc/outboundfeeds/rss/?outputType=xml",
+    "language": "es",
+    "category": "General"
+  },
+  {
+    "id": "PL-0278",
+    "name": "Latin America Reports",
+    "feed_url": "https://latinamericareports.com/feed/",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0269",
+    "name": "MercoPress",
+    "feed_url": "https://en.mercopress.com/rss",
+    "language": "en",
+    "category": "Business"
+  },
+  {
+    "id": "PL-0365",
+    "name": "O Globo",
+    "feed_url": "https://oglobo.globo.com/rss/oglobo",
+    "language": "pt",
+    "category": "General"
+  },
+  {
+    "id": "PL-0343",
+    "name": "Al Bawaba",
+    "feed_url": "https://www.albawaba.com/rss/all",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0178",
+    "name": "Al Jazeera Arabic",
+    "feed_url": "https://www.aljazeera.net/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f779/73d0e1b4-532f-45ef-b135-bfdff8b8cab9",
+    "language": "ar",
+    "category": "World"
+  },
+  {
+    "id": "PL-0177",
+    "name": "Al Jazeera English",
+    "feed_url": "https://www.aljazeera.com/xml/rss/all.xml",
+    "language": "en",
+    "category": "World"
+  },
+  {
+    "id": "PL-0187",
+    "name": "Al-Monitor",
+    "feed_url": "https://www.al-monitor.com/rss",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0186",
+    "name": "Anadolu Agency",
+    "feed_url": "https://www.aa.com.tr/en/rss/default?cat=guncel",
+    "language": "en",
+    "category": "World"
+  },
+  {
+    "id": "PL-0346",
+    "name": "Daily News Egypt",
+    "feed_url": "https://dailynewsegypt.com/feed/",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0402",
+    "name": "Gulf News",
+    "feed_url": "https://gulfnews.com/stories.rss",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0341",
+    "name": "Gulf Times",
+    "feed_url": "https://www.gulf-times.com/rssFeed/6",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0340",
+    "name": "Gulf Times",
+    "feed_url": "https://www.gulf-times.com/rssFeed/8",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0339",
+    "name": "Gulf Times",
+    "feed_url": "https://www.gulf-times.com/rssFeed/9",
+    "language": "en",
+    "category": "World"
+  },
+  {
+    "id": "PL-0189",
+    "name": "Tehran Times",
+    "feed_url": "https://www.tehrantimes.com/rss",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0241",
+    "name": "ABC News",
+    "feed_url": "https://abcnews.com/abcnews/topstories",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0242",
+    "name": "ABC News",
+    "feed_url": "https://abcnews.com/abcnews/internationalheadlines",
+    "language": "en",
+    "category": "World"
+  },
+  {
+    "id": "PL-0296",
+    "name": "Ars Technica",
+    "feed_url": "https://arstechnica.com/ai/feed/",
+    "language": "en",
+    "category": "Technology"
+  },
+  {
+    "id": "PL-0295",
+    "name": "Ars Technica",
+    "feed_url": "https://feeds.arstechnica.com/arstechnica/index",
+    "language": "en",
+    "category": "Technology"
+  },
+  {
+    "id": "PL-0245",
+    "name": "Axios",
+    "feed_url": "https://api.axios.com/feed/",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0425",
+    "name": "Business Insider (US)",
+    "feed_url": "https://feeds.businessinsider.com/custom/all",
+    "language": "en",
+    "category": "Money"
+  },
+  {
+    "id": "PL-0240",
+    "name": "CBS News",
+    "feed_url": "https://www.cbsnews.com/latest/rss/main",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0422",
+    "name": "CNBC",
+    "feed_url": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+    "language": "en",
+    "category": "Money"
+  },
+  {
+    "id": "PL-0418",
+    "name": "Cointelegraph",
+    "feed_url": "https://cointelegraph.com/feed",
+    "language": "en",
+    "category": "Crypto"
+  },
+  {
+    "id": "PL-0315",
+    "name": "Cointelegraph",
+    "feed_url": "https://cointelegraph.com/rss",
+    "language": "en",
+    "category": "Crypto"
+  },
+  {
+    "id": "PL-0419",
+    "name": "Decrypt",
+    "feed_url": "https://decrypt.co/feed",
+    "language": "en",
+    "category": "Crypto"
+  },
+  {
+    "id": "PL-0303",
+    "name": "Engadget",
+    "feed_url": "https://www.engadget.com/rss.xml",
+    "language": "en",
+    "category": "Technology"
+  },
+  {
+    "id": "PL-0319",
+    "name": "Foreign Affairs",
+    "feed_url": "https://www.foreignaffairs.com/rss.xml",
+    "language": "en",
+    "category": "World"
+  },
+  {
+    "id": "PL-0423",
+    "name": "Fortune",
+    "feed_url": "https://fortune.com/feed/fortune-feeds/?id=3230629",
+    "language": "en",
+    "category": "Money"
+  },
+  {
+    "id": "PL-0305",
+    "name": "Hacker News",
+    "feed_url": "https://hnrss.org/frontpage",
+    "language": "en",
+    "category": "Technology"
+  },
+  {
+    "id": "PL-0428",
+    "name": "Inside Higher Ed",
+    "feed_url": "https://www.insidehighered.com/rss.xml",
+    "language": "en",
+    "category": "Education"
+  },
+  {
+    "id": "PL-0247",
+    "name": "Los Angeles Times",
+    "feed_url": "https://www.latimes.com/business/rss2.0.xml",
+    "language": "en",
+    "category": "Business"
+  },
+  {
+    "id": "PL-0246",
+    "name": "Los Angeles Times",
+    "feed_url": "https://www.latimes.com/world-nation/rss2.0.xml",
+    "language": "en",
+    "category": "World"
+  },
+  {
+    "id": "PL-0302",
+    "name": "MIT Technology Review",
+    "feed_url": "https://www.technologyreview.com/topic/climate-change/feed",
+    "language": "en",
+    "category": "Climate"
+  },
+  {
+    "id": "PL-0300",
+    "name": "MIT Technology Review",
+    "feed_url": "https://www.technologyreview.com/feed",
+    "language": "en",
+    "category": "Technology"
+  },
+  {
+    "id": "PL-0301",
+    "name": "MIT Technology Review",
+    "feed_url": "https://www.technologyreview.com/topic/artificial-intelligence/feed",
+    "language": "en",
+    "category": "Technology"
+  },
+  {
+    "id": "PL-0313",
+    "name": "NASA",
+    "feed_url": "https://www.nasa.gov/news-release/feed/",
+    "language": "en",
+    "category": "Science"
+  },
+  {
+    "id": "PL-0238",
+    "name": "NBC News",
+    "feed_url": "https://feeds.nbcnews.com/nbcnews/public/news",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0239",
+    "name": "NBC News",
+    "feed_url": "https://feeds.nbcnews.com/nbcnews/public/world",
+    "language": "en",
+    "category": "World"
+  },
+  {
+    "id": "PL-0235",
+    "name": "NPR",
+    "feed_url": "https://feeds.npr.org/1006/rss.xml",
+    "language": "en",
+    "category": "Business"
+  },
+  {
+    "id": "PL-0233",
+    "name": "NPR",
+    "feed_url": "https://feeds.npr.org/1001/rss.xml",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0237",
+    "name": "NPR",
+    "feed_url": "https://feeds.npr.org/1128/rss.xml",
+    "language": "en",
+    "category": "Science"
+  },
+  {
+    "id": "PL-0236",
+    "name": "NPR",
+    "feed_url": "https://feeds.npr.org/1019/rss.xml",
+    "language": "en",
+    "category": "Technology"
+  },
+  {
+    "id": "PL-0234",
+    "name": "NPR",
+    "feed_url": "https://feeds.npr.org/1004/rss.xml",
+    "language": "en",
+    "category": "World"
+  },
+  {
+    "id": "PL-0243",
+    "name": "Politico",
+    "feed_url": "https://rss.politico.com/politics-news.xml",
+    "language": "en",
+    "category": "Politics"
+  },
+  {
+    "id": "PL-0251",
+    "name": "ProPublica",
+    "feed_url": "https://www.propublica.org/feeds/propublica/main",
+    "language": "en",
+    "category": "Politics"
+  },
+  {
+    "id": "PL-0312",
+    "name": "STAT News",
+    "feed_url": "https://www.statnews.com/feed/",
+    "language": "en",
+    "category": "Health"
+  },
+  {
+    "id": "PL-0310",
+    "name": "Science Magazine",
+    "feed_url": "https://www.science.org/rss/news_current.xml",
+    "language": "en",
+    "category": "Science"
+  },
+  {
+    "id": "PL-0308",
+    "name": "ScienceDaily",
+    "feed_url": "https://www.sciencedaily.com/rss/all.xml",
+    "language": "en",
+    "category": "Science"
+  },
+  {
+    "id": "PL-0430",
+    "name": "Sportico",
+    "feed_url": "https://www.sportico.com/feed/",
+    "language": "en",
+    "category": "Sports"
+  },
+  {
+    "id": "PL-0294",
+    "name": "TechCrunch",
+    "feed_url": "https://techcrunch.com/category/startups/feed/",
+    "language": "en",
+    "category": "Startups"
+  },
+  {
+    "id": "PL-0292",
+    "name": "TechCrunch",
+    "feed_url": "https://techcrunch.com/feed/",
+    "language": "en",
+    "category": "Startups"
+  },
+  {
+    "id": "PL-0293",
+    "name": "TechCrunch",
+    "feed_url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+    "language": "en",
+    "category": "Technology"
+  },
+  {
+    "id": "PL-0244",
+    "name": "The Hill",
+    "feed_url": "https://thehill.com/feed/?feed=partnerfeed-news-feed&format=rss",
+    "language": "en",
+    "category": "Politics"
+  },
+  {
+    "id": "PL-0228",
+    "name": "The New York Times",
+    "feed_url": "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml",
+    "language": "en",
+    "category": "Business"
+  },
+  {
+    "id": "PL-0226",
+    "name": "The New York Times",
+    "feed_url": "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0231",
+    "name": "The New York Times",
+    "feed_url": "https://rss.nytimes.com/services/xml/rss/nyt/Health.xml",
+    "language": "en",
+    "category": "Health"
+  },
+  {
+    "id": "PL-0230",
+    "name": "The New York Times",
+    "feed_url": "https://rss.nytimes.com/services/xml/rss/nyt/Science.xml",
+    "language": "en",
+    "category": "Science"
+  },
+  {
+    "id": "PL-0229",
+    "name": "The New York Times",
+    "feed_url": "https://rss.nytimes.com/services/xml/rss/nyt/Technology.xml",
+    "language": "en",
+    "category": "Technology"
+  },
+  {
+    "id": "PL-0227",
+    "name": "The New York Times",
+    "feed_url": "https://rss.nytimes.com/services/xml/rss/nyt/World.xml",
+    "language": "en",
+    "category": "World"
+  },
+  {
+    "id": "PL-0291",
+    "name": "The Verge",
+    "feed_url": "https://www.theverge.com/rss/science/index.xml",
+    "language": "en",
+    "category": "Science"
+  },
+  {
+    "id": "PL-0290",
+    "name": "The Verge",
+    "feed_url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+    "language": "en",
+    "category": "Technology"
+  },
+  {
+    "id": "PL-0289",
+    "name": "The Verge",
+    "feed_url": "https://www.theverge.com/rss/index.xml",
+    "language": "en",
+    "category": "Technology"
+  },
+  {
+    "id": "PL-0248",
+    "name": "The Washington Post",
+    "feed_url": "https://feeds.washingtonpost.com/rss/world",
+    "language": "en",
+    "category": "World"
+  },
+  {
+    "id": "PL-0299",
+    "name": "WIRED",
+    "feed_url": "https://www.wired.com/feed/category/science/latest/rss",
+    "language": "en",
+    "category": "Science"
+  },
+  {
+    "id": "PL-0297",
+    "name": "WIRED",
+    "feed_url": "https://www.wired.com/feed/rss",
+    "language": "en",
+    "category": "Technology"
+  },
+  {
+    "id": "PL-0298",
+    "name": "WIRED",
+    "feed_url": "https://www.wired.com/feed/tag/ai/latest/rss",
+    "language": "en",
+    "category": "Technology"
+  },
+  {
+    "id": "PL-0306",
+    "name": "ZDNet",
+    "feed_url": "https://www.zdnet.com/rss/news/",
+    "language": "en",
+    "category": "Technology"
+  },
+  {
+    "id": "PL-0281",
+    "name": "ABC News (Australia)",
+    "feed_url": "https://www.abc.net.au/news/feed/51120/rss.xml",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0286",
+    "name": "Stuff (New Zealand)",
+    "feed_url": "https://www.stuff.co.nz/rss",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0283",
+    "name": "The Age",
+    "feed_url": "https://www.theage.com.au/rss/feed.xml",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0429",
+    "name": "The Conversation",
+    "feed_url": "https://theconversation.com/topics/depression-669/articles.atom",
+    "language": "en",
+    "category": "Education"
+  },
+  {
+    "id": "PL-0252",
+    "name": "The Conversation",
+    "feed_url": "https://theconversation.com/articles.atom",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0325",
+    "name": "The Conversation (US/Global)",
+    "feed_url": "https://theconversation.com/global/articles.atom",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0115",
+    "name": "Amar Ujala",
+    "feed_url": "https://www.amarujala.com/rss/breaking-news.xml",
+    "language": "hi",
+    "category": "General"
+  },
+  {
+    "id": "PL-0107",
+    "name": "DNA India",
+    "feed_url": "https://www.dnaindia.com/feeds/india.xml",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0112",
+    "name": "Free Press Journal",
+    "feed_url": "https://www.freepressjournal.in/stories.rss",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0097",
+    "name": "NDTV",
+    "feed_url": "https://feeds.feedburner.com/ndtvnews-top-stories",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0098",
+    "name": "NDTV Profit",
+    "feed_url": "https://feeds.feedburner.com/ndtvprofit-latest",
+    "language": "en",
+    "category": "Business"
+  },
+  {
+    "id": "PL-0109",
+    "name": "News18",
+    "feed_url": "https://www.news18.com/commonfeeds/v1/eng/rss/world.xml?Access-Control-Allow-Origin=*&Access-Control-Allow-Methods=GET&Access-Control-Allow-Headers=Content-Type&Access-Control-Max-Age=3600&User-Agent=Mozilla%2F5.0%20(X11%3B%20Ubuntu%3B%20Linux%20x86_64%3B%20rv%3A52.0)%20Gecko%2F20100101%20Firefox%2F52.0",
+    "language": "en",
+    "category": "World"
+  },
+  {
+    "id": "PL-0128",
+    "name": "Onlinekhabar",
+    "feed_url": "https://www.onlinekhabar.com/feed",
+    "language": "ne",
+    "category": "General"
+  },
+  {
+    "id": "PL-0099",
+    "name": "Scroll.in",
+    "feed_url": "https://feeds.feedburner.com/ScrollinArticles.rss",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0094",
+    "name": "The Economic Times",
+    "feed_url": "https://economictimes.indiatimes.com/rssfeedsdefault.cms",
+    "language": "en",
+    "category": "Business"
+  },
+  {
+    "id": "PL-0118",
+    "name": "The Express Tribune",
+    "feed_url": "https://tribune.com.pk/feed/home",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0090",
+    "name": "The Hindu",
+    "feed_url": "https://www.thehindu.com/feeder/default.rss",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0091",
+    "name": "The Hindu BusinessLine",
+    "feed_url": "https://www.thehindubusinessline.com/feeder/default.rss",
+    "language": "en",
+    "category": "Business"
+  },
+  {
+    "id": "PL-0119",
+    "name": "The Nation (Pakistan)",
+    "feed_url": "https://www.nation.com.pk/rss/top-stories",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0093",
+    "name": "Times of India",
+    "feed_url": "https://timesofindia.indiatimes.com/rssfeedstopstories.cms",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0120",
+    "name": "UrduPoint",
+    "feed_url": "https://www.urdupoint.com/rss/urdupoint.rss",
+    "language": "ur",
+    "category": "General"
+  },
+  {
+    "id": "PL-0142",
+    "name": "Antara News",
+    "feed_url": "https://www.antaranews.com/rss/terkini.xml",
+    "language": "id",
+    "category": "General"
+  },
+  {
+    "id": "PL-0147",
+    "name": "BusinessWorld (Philippines)",
+    "feed_url": "https://bworldonline.com/feed/",
+    "language": "en",
+    "category": "Business"
+  },
+  {
+    "id": "PL-0134",
+    "name": "CNA (Channel NewsAsia)",
+    "feed_url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0148",
+    "name": "GMA News Online",
+    "feed_url": "https://data.gmanews.tv/gno/rss/news/feed.xml",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0136",
+    "name": "Malay Mail",
+    "feed_url": "https://www.malaymail.com/feed/rss",
+    "language": "en",
+    "category": "General"
+  },
+  {
+    "id": "PL-0132",
+    "name": "The Straits Times",
+    "feed_url": "https://www.straitstimes.com/news/world/rss.xml",
+    "language": "en",
+    "category": "World"
+  },
+  {
+    "id": "PL-0152",
+    "name": "VnExpress",
+    "feed_url": "https://e.vnexpress.net/rss/news.rss",
+    "language": "vi",
+    "category": "General"
+  }
+]

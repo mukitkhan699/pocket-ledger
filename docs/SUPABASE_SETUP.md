@@ -15,13 +15,15 @@ row-level security (RLS) restricts every table to the signed-in user.
 
 ## 2. Apply the schema
 
-Open **SQL Editor**, paste the contents of
-[`supabase/migrations/0001_init.sql`](../supabase/migrations/0001_init.sql), and run it.
+Open **SQL Editor** and run, in order:
 
-The migration creates:
+1. [`supabase/migrations/0001_init.sql`](../supabase/migrations/0001_init.sql)
+2. [`supabase/migrations/0002_remove_meals.sql`](../supabase/migrations/0002_remove_meals.sql)
 
-- `profiles`, `categories`, `meal_settings`, `meal_entries`, `transactions`, `loans`,
-  `loan_repayments`, `user_settings`
+If your project was already initialized with `0001_init.sql`, only run `0002_remove_meals.sql`.
+The result creates/keeps:
+
+- `profiles`, `categories`, `transactions`, `loans`, `loan_repayments`, `user_settings`
 - indexes used by the sync cursor and per-user lookups
 - `updated_at` triggers (the server clock is authoritative)
 - RLS policies where `auth.uid() = user_id`
@@ -58,13 +60,8 @@ SUPABASE_ANON_KEY=YOUR_ANON_KEY
 ```
 
 They are read at build time into `BuildConfig.SUPABASE_URL` and `BuildConfig.SUPABASE_ANON_KEY`.
-Environment variables and Gradle properties with the same names are also supported.
-
-Rebuild after changing them:
-
-```bash
-./gradlew assembleDebug
-```
+For GitHub Actions builds, add `SUPABASE_URL` and `SUPABASE_ANON_KEY` as GitHub repository
+secrets, then trigger the CI or release workflow. Do not commit `local.properties` or keys.
 
 ## 5. Verify RLS
 
@@ -74,7 +71,7 @@ user ID, then syncs the remaining tables. In the Supabase table editor:
 - each row's `user_id` should equal the signed-in user's ID
 - a second test user must not be able to read the first user's rows
 
-RLS is enabled on all eight tables. If a query returns `permission denied`, confirm the migration
+RLS is enabled on all six tables. If a query returns `permission denied`, confirm the migration
 completed and that the request carries the user's access token.
 
 ## 6. Realtime (optional)
@@ -82,7 +79,7 @@ completed and that the request carries the user's access token.
 The client currently uses periodic WorkManager sync and manual pull-to-refresh/sync actions.
 Realtime is not required. To enable it later:
 
-1. **Database → Replication** and add the eight tables to the `supabase_realtime` publication.
+1. **Database → Replication** and add the six tables to the `supabase_realtime` publication.
 2. Add a `SupabaseRealtimeClient` that subscribes to postgres changes and calls
    `SyncManager.syncBlocking()` (or the async variant) after a change.
 
@@ -94,5 +91,5 @@ Realtime is not required. To enable it later:
 | `401` after login | Email not confirmed, or session expired and refresh failed |
 | `permission denied for table ...` | Migration/grants not applied |
 | `new row violates row-level security policy` | `user_id` does not match `auth.uid()` |
-| Duplicate category/meal rows | A unique partial index rejected a second active row |
-| Conflicts keep appearing | Two devices edited the same row; the newer server row wins and the local payload is logged under Manage → Conflicts |
+| Duplicate active categories | A unique partial index rejected a second active row |
+| Conflicts keep appearing | Two devices edited the same row; the newer server row wins and the local payload is logged under Settings → Sync conflicts |

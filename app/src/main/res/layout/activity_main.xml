@@ -18,7 +18,15 @@
         android:layout_height="@dimen/bottom_nav_height"
         android:layout_gravity="bottom"
         android:background="@drawable/bg_bottom_nav"
+        android:elevation="0dp"
+        app:itemActiveIndicatorStyle="@style/Widget.PocketLedger.BottomNav.Indicator"
+        app:itemHorizontalTranslationEnabled="false"
+        app:itemIconSize="@dimen/nav_item_icon_size"
         app:itemIconTint="@color/nav_item"
+        app:itemPaddingBottom="8dp"
+        app:itemPaddingTop="8dp"
+        app:itemTextAppearanceActive="@style/TextAppearance.PocketLedger.NavLabel.Active"
+        app:itemTextAppearanceInactive="@style/TextAppearance.PocketLedger.NavLabel"
         app:itemTextColor="@color/nav_item"
         app:labelVisibilityMode="labeled"
         app:menu="@menu/menu_bottom_nav" />
@@ -35,6 +43,6 @@
         app:backgroundTint="@color/primary_green"
         app:borderWidth="0dp"
         app:fabCustomSize="@dimen/fab_size"
-        app:tint="@color/white" />
+        app:tint="@color/on_primary" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

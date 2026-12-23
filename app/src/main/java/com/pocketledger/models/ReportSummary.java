@@ -11,8 +11,6 @@ public class ReportSummary {
     public long averageDailyMinor;
     public String highestDayDate;
     public long highestDayMinor;
-    public long totalMealConsumedMinor;
-    public long totalMealPlannedMinor;
     public final List<CategoryTotal> categoryTotals = new ArrayList<>();
     public final List<DayTotal> dailyTotals = new ArrayList<>();
     public final List<MonthTotal> monthlyTotals = new ArrayList<>();

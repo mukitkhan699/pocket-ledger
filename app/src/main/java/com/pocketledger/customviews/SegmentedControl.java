@@ -53,7 +53,7 @@ public class SegmentedControl extends LinearLayout {
             button.setTypeface(Typeface.DEFAULT_BOLD);
             button.setClickable(true);
             button.setFocusable(true);
-            LayoutParams params = new LayoutParams(0, UiUtils.dp(getContext(), 38), 1f);
+            LayoutParams params = new LayoutParams(0, UiUtils.dp(getContext(), 42), 1f);
             params.setMargins(UiUtils.dp(getContext(), 1), 0, UiUtils.dp(getContext(), 1), 0);
             button.setLayoutParams(params);
             button.setOnClickListener(v -> select(index, true));

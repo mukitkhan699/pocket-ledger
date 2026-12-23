@@ -333,25 +333,6 @@
                             android:textAppearance="@style/TextAppearance.PocketLedger.Amount" />
                     </LinearLayout>
 
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/consumed_total"
-                            android:textAppearance="@style/TextAppearance.PocketLedger.Caption" />
-
-                        <TextView
-                            android:id="@+id/reportMeals"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/space_2"
-                            android:textAppearance="@style/TextAppearance.PocketLedger.Amount" />
-                    </LinearLayout>
                 </LinearLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>

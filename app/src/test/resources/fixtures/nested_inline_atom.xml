@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+    <title>Nested Atom Feed</title>
+    <entry>
+        <title>Atom nested</title>
+        <link rel="alternate" type="text/html" href="https://example.com/atom-article" />
+        <id>tag:example.com,2026:nested</id>
+        <updated>2026-11-16T10:00:00Z</updated>
+        <content type="xhtml">
+            <div xmlns="http://www.w3.org/1999/xhtml">
+                <p>Atom <link href="https://evil.example/inline">inline link</link> content</p>
+            </div>
+        </content>
+    </entry>
+</feed>

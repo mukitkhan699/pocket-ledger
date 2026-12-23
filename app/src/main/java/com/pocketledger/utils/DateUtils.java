@@ -3,7 +3,6 @@ package com.pocketledger.utils;
 import java.time.DayOfWeek;
 import java.time.Instant;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.YearMonth;
 import java.time.ZoneId;
@@ -175,8 +174,4 @@ public final class DateUtils {
         return month.lengthOfMonth();
     }
 
-    public static String nextMealGenerationDelayLabel() {
-        LocalDateTime next = LocalDateTime.now(ZONE).toLocalDate().plusDays(1).atTime(0, 5);
-        return DATE_TIME_FORMAT.format(next.atZone(ZONE));
-    }
 }

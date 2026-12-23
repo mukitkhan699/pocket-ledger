@@ -29,6 +29,12 @@ public class DashboardRepository {
         return load(userId, null, null);
     }
 
+    public long periodNet(String userId, String fromIso, String toIso) {
+        long income = transactionDao.sumByType(userId, Constants.TYPE_INCOME, fromIso, toIso);
+        long expense = transactionDao.sumByType(userId, Constants.TYPE_EXPENSE, fromIso, toIso);
+        return income - expense;
+    }
+
     public DashboardSummary load(String userId, String fromIso, String toIso) {
         DashboardSummary summary = new DashboardSummary();
 

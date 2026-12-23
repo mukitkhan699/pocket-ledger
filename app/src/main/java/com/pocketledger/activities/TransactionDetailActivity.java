@@ -78,7 +78,6 @@ public class TransactionDetailActivity extends AppCompatActivity {
         TextView date = findViewById(R.id.detailDate);
         TextView description = findViewById(R.id.detailDescription);
         TextView notes = findViewById(R.id.detailNotes);
-        View mealBadge = findViewById(R.id.detailMealBadge);
 
         amount.setText(Money.signed(tx.amountMinor, tx.isIncome()));
         amount.setTextColor(getColor(tx.isIncome() ? R.color.income : R.color.expense));
@@ -93,7 +92,6 @@ public class TransactionDetailActivity extends AppCompatActivity {
             notes.setText(tx.notes);
             notes.setVisibility(View.VISIBLE);
         }
-        mealBadge.setVisibility(tx.mealEntryId == null ? View.GONE : View.VISIBLE);
     }
 
     private void confirmDelete() {

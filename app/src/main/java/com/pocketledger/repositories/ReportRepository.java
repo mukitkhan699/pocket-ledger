@@ -2,7 +2,6 @@ package com.pocketledger.repositories;
 
 import android.content.Context;
 
-import com.pocketledger.database.MealDao;
 import com.pocketledger.database.TransactionDao;
 import com.pocketledger.models.ReportSummary;
 import com.pocketledger.models.Transaction;
@@ -21,11 +20,9 @@ import java.util.TreeMap;
 public class ReportRepository {
 
     private final TransactionDao transactionDao;
-    private final MealDao mealDao;
 
     public ReportRepository(Context context) {
         this.transactionDao = new TransactionDao(context);
-        this.mealDao = new MealDao(context);
     }
 
     public LocalDate[] range(String period, LocalDate anchor) {
@@ -85,10 +82,6 @@ public class ReportRepository {
 
         summary.categoryTotals.addAll(transactionDao.sumByCategory(userId,
                 DateUtils.startOfDayIso(start), DateUtils.endOfDayIso(end)));
-        summary.totalMealConsumedMinor = mealDao.sumState(userId, start.toString(), end.toString(),
-                Constants.STATE_CONSUMED);
-        summary.totalMealPlannedMinor = mealDao.sumState(userId, start.toString(), end.toString(),
-                Constants.STATE_PLANNED);
 
         buildChart(userId, period, anchor, summary);
         buildMonthlyComparison(userId, anchor, summary);

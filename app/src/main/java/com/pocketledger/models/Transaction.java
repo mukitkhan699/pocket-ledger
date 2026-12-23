@@ -14,7 +14,6 @@ public class Transaction {
     public String notes;
     public long amountMinor;
     public String occurredAt;
-    public String mealEntryId;
     public String createdAt;
     public String updatedAt;
     public boolean deleted;
@@ -36,7 +35,6 @@ public class Transaction {
         t.notes = getNullable(c, "notes");
         t.amountMinor = c.getLong(c.getColumnIndexOrThrow("amount_minor"));
         t.occurredAt = c.getString(c.getColumnIndexOrThrow("occurred_at"));
-        t.mealEntryId = getNullable(c, "meal_entry_id");
         t.createdAt = c.getString(c.getColumnIndexOrThrow("created_at"));
         t.updatedAt = c.getString(c.getColumnIndexOrThrow("updated_at"));
         t.deleted = c.getInt(c.getColumnIndexOrThrow("deleted")) == 1;

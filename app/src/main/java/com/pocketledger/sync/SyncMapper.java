@@ -35,19 +35,6 @@ public final class SyncMapper {
                 o.put("is_default", integer(c, "is_default") != 0);
                 o.put("is_food", integer(c, "is_food") != 0);
                 break;
-            case Constants.TABLE_MEAL_SETTINGS:
-                o.put("morning_price", Money.decimal(integer(c, "morning_minor")));
-                o.put("lunch_price", Money.decimal(integer(c, "lunch_minor")));
-                o.put("dinner_price", Money.decimal(integer(c, "dinner_minor")));
-                o.put("auto_generate", integer(c, "auto_generate") != 0);
-                break;
-            case Constants.TABLE_MEAL_ENTRIES:
-                o.put("meal_date", string(c, "meal_date"));
-                o.put("meal_type", string(c, "meal_type"));
-                o.put("amount", Money.decimal(integer(c, "amount_minor")));
-                o.put("state", string(c, "state"));
-                putString(o, "notes", string(c, "notes"));
-                break;
             case Constants.TABLE_TRANSACTIONS:
                 o.put("type", string(c, "type"));
                 putString(o, "category_id", string(c, "category_id"));
@@ -55,7 +42,6 @@ public final class SyncMapper {
                 putString(o, "notes", string(c, "notes"));
                 o.put("amount", Money.decimal(integer(c, "amount_minor")));
                 o.put("occurred_at", string(c, "occurred_at"));
-                putString(o, "meal_entry_id", string(c, "meal_entry_id"));
                 break;
             case Constants.TABLE_LOANS:
                 o.put("direction", string(c, "direction"));
@@ -72,7 +58,6 @@ public final class SyncMapper {
                 break;
             case Constants.TABLE_USER_SETTINGS:
                 o.put("theme", string(c, "theme"));
-                o.put("notifications_enabled", integer(c, "notifications_enabled") != 0);
                 o.put("auto_sync_enabled", integer(c, "auto_sync_enabled") != 0);
                 putString(o, "last_sync_at", string(c, "last_sync_at"));
                 break;
@@ -103,19 +88,6 @@ public final class SyncMapper {
                 v.put("is_default", o.optBoolean("is_default", false) ? 1 : 0);
                 v.put("is_food", o.optBoolean("is_food", false) ? 1 : 0);
                 break;
-            case Constants.TABLE_MEAL_SETTINGS:
-                v.put("morning_minor", amount(o, "morning_price"));
-                v.put("lunch_minor", amount(o, "lunch_price"));
-                v.put("dinner_minor", amount(o, "dinner_price"));
-                v.put("auto_generate", o.optBoolean("auto_generate", true) ? 1 : 0);
-                break;
-            case Constants.TABLE_MEAL_ENTRIES:
-                v.put("meal_date", text(o, "meal_date", DateUtils.todayDate()));
-                v.put("meal_type", text(o, "meal_type", Constants.MEAL_MORNING));
-                v.put("amount_minor", amount(o, "amount"));
-                v.put("state", text(o, "state", Constants.STATE_PLANNED));
-                putString(v, "notes", nullable(o, "notes"));
-                break;
             case Constants.TABLE_TRANSACTIONS:
                 v.put("type", text(o, "type", Constants.TYPE_EXPENSE));
                 putString(v, "category_id", nullable(o, "category_id"));
@@ -123,7 +95,6 @@ public final class SyncMapper {
                 putString(v, "notes", nullable(o, "notes"));
                 v.put("amount_minor", amount(o, "amount"));
                 v.put("occurred_at", text(o, "occurred_at", DateUtils.nowIso()));
-                putString(v, "meal_entry_id", nullable(o, "meal_entry_id"));
                 break;
             case Constants.TABLE_LOANS:
                 v.put("direction", text(o, "direction", Constants.LOAN_BORROWED));
@@ -140,7 +111,6 @@ public final class SyncMapper {
                 break;
             case Constants.TABLE_USER_SETTINGS:
                 v.put("theme", text(o, "theme", Constants.THEME_DARK));
-                v.put("notifications_enabled", o.optBoolean("notifications_enabled", true) ? 1 : 0);
                 v.put("auto_sync_enabled", o.optBoolean("auto_sync_enabled", true) ? 1 : 0);
                 putString(v, "last_sync_at", nullable(o, "last_sync_at"));
                 break;

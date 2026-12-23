@@ -36,14 +36,28 @@ jobs:
           java-version: '17'
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install Android SDK platform 34 and build-tools 34.0.0
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager --install "platforms;android-34" "build-tools;34.0.0"
+          sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          if [ ! -d "$sdk_root" ]; then
+            echo "::error title=Android SDK missing::Expected SDK at $sdk_root"
+            exit 1
+          fi
+          echo "ANDROID_HOME=$sdk_root" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$sdk_root" >> "$GITHUB_ENV"
+          sdkmanager="$(command -v sdkmanager || true)"
+          if [ -z "$sdkmanager" ]; then
+            sdkmanager="$(find "$sdk_root/cmdline-tools" -maxdepth 3 -type f -name sdkmanager 2>/dev/null | sort | tail -n 1)"
+          fi
+          if [ -z "$sdkmanager" ]; then
+            echo "::error title=sdkmanager missing::Could not locate sdkmanager under $sdk_root"
+            exit 1
+          fi
+          yes | "$sdkmanager" --licenses >/dev/null || true
+          "$sdkmanager" --install "platforms;android-34" "build-tools;34.0.0"
+          echo "$sdk_root/platform-tools" >> "$GITHUB_PATH"
+          echo "$sdk_root/build-tools/34.0.0" >> "$GITHUB_PATH"
 
-      - name: Set up Gradle
+      - name: Set up Gradle with caching
         uses: gradle/actions/setup-gradle@v4
 
       - name: Validate Gradle wrapper
@@ -60,6 +74,11 @@ jobs:
           set -o pipefail
           ./gradlew :app:dependencies --configuration debugRuntimeClasspath 2>&1 | tee gradle-dependencies-debug.log
           ./gradlew :app:dependencies --configuration releaseRuntimeClasspath 2>&1 | tee gradle-dependencies-release.log
+
+      - name: Run database migration tests
+        run: |
+          set -o pipefail
+          python3 scripts/test_db_migration.py 2>&1 | tee migration-test.log
 
       - name: Run unit tests
         run: |
@@ -87,6 +106,7 @@ jobs:
           path: |
             app/build/reports/tests/
             app/build/test-results/
+            migration-test.log
           if-no-files-found: ignore
           retention-days: 14
 
@@ -97,6 +117,7 @@ jobs:
           name: ci-failure-logs
           path: |
             gradle-*.log
+            migration-test.log
             app/build/outputs/logs/
             app/build/reports/
           if-no-files-found: ignore

@@ -1,6 +1,7 @@
 package com.pocketledger.fragments;
 
 import android.app.DatePickerDialog;
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
@@ -9,16 +10,21 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
+import android.widget.Button;
 import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.chip.Chip;
+import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.MaterialAutoCompleteTextView;
 import com.pocketledger.R;
@@ -31,6 +37,7 @@ import com.pocketledger.repositories.CategoryRepository;
 import com.pocketledger.repositories.TransactionRepository;
 import com.pocketledger.utils.AppExecutors;
 import com.pocketledger.utils.DateUtils;
+import com.pocketledger.utils.Money;
 import com.pocketledger.utils.SessionManager;
 import com.pocketledger.utils.UiUtils;
 
@@ -42,15 +49,33 @@ public class TransactionsFragment extends Fragment {
 
     private EditText searchInput;
     private TextView filterSummary;
+    private TextView txSubtitle;
     private RecyclerView list;
     private View empty;
+    private View emptyStateContent;
+    private TextView emptyTitle;
+    private TextView emptyHint;
+    private Button emptyResetButton;
     private TransactionAdapter adapter;
+    private Chip chipAll;
+    private Chip chipIncome;
+    private Chip chipExpense;
+    private LinearLayout chipContainer;
+    private LinearLayout summaryContainer;
+    private MaterialCardView cardIn;
+    private MaterialCardView cardOut;
+    private MaterialCardView cardNet;
+    private TextView amountIn;
+    private TextView amountOut;
+    private TextView amountNet;
     private String type;
     private String categoryId;
     private String categoryName;
     private String sort = "newest";
     private LocalDate fromDate;
     private LocalDate toDate;
+    private long totalIncomeMinor;
+    private long totalExpenseMinor;
 
     @Nullable
     @Override
@@ -59,8 +84,29 @@ public class TransactionsFragment extends Fragment {
         View view = inflater.inflate(R.layout.fragment_transactions, container, false);
         searchInput = view.findViewById(R.id.searchInput);
         filterSummary = view.findViewById(R.id.filterSummary);
+        txSubtitle = view.findViewById(R.id.txSubtitle);
         list = view.findViewById(R.id.transactionsList);
         empty = view.findViewById(R.id.transactionsEmpty);
+        emptyStateContent = view.findViewById(R.id.emptyStateContent);
+        emptyTitle = view.findViewById(R.id.emptyTitle);
+        emptyHint = view.findViewById(R.id.emptyHint);
+        emptyResetButton = view.findViewById(R.id.emptyResetButton);
+
+        chipAll = view.findViewById(R.id.chipAll);
+        chipIncome = view.findViewById(R.id.chipIncome);
+        chipExpense = view.findViewById(R.id.chipExpense);
+        chipContainer = view.findViewById(R.id.chipContainer);
+
+        summaryContainer = view.findViewById(R.id.summaryContainer);
+        cardIn = view.findViewById(R.id.cardIn);
+        cardOut = view.findViewById(R.id.cardOut);
+        cardNet = view.findViewById(R.id.cardNet);
+        amountIn = view.findViewById(R.id.amountIn);
+        amountOut = view.findViewById(R.id.amountOut);
+        amountNet = view.findViewById(R.id.amountNet);
+
+        applyResponsiveLayout(view);
+
         adapter = new TransactionAdapter(new TransactionAdapter.Listener() {
             @Override
             public void onClick(Transaction transaction) {
@@ -91,12 +137,43 @@ public class TransactionsFragment extends Fragment {
             }
         });
         view.findViewById(R.id.filterButton).setOnClickListener(v -> openFilter());
+
+        chipAll.setOnClickListener(v -> {
+            type = null;
+            updateChipSelection();
+            load();
+        });
+        chipIncome.setOnClickListener(v -> {
+            type = "income";
+            updateChipSelection();
+            load();
+        });
+        chipExpense.setOnClickListener(v -> {
+            type = "expense";
+            updateChipSelection();
+            load();
+        });
+
+        emptyResetButton.setOnClickListener(v -> {
+            searchInput.setText("");
+            type = null;
+            categoryId = null;
+            categoryName = null;
+            sort = "newest";
+            fromDate = null;
+            toDate = null;
+            updateChipSelection();
+            load();
+        });
+
+        updateChipSelection();
         return view;
     }
 
     @Override
     public void onResume() {
         super.onResume();
+        updateChipSelection();
         load();
     }
 
@@ -109,8 +186,9 @@ public class TransactionsFragment extends Fragment {
         String fromIso = fromDate == null ? null : DateUtils.startOfDayIso(fromDate);
         String toIso = toDate == null ? null : DateUtils.endOfDayIso(toDate);
         updateFilterSummary();
+        final Context appContext = requireContext().getApplicationContext();
         AppExecutors.io().execute(() -> {
-            List<Transaction> transactions = new TransactionRepository(requireContext())
+            List<Transaction> transactions = new TransactionRepository(appContext)
                     .query(session.userId, search, categoryId, type, fromIso, toIso, sort);
             AppExecutors.main(() -> {
                 if (!isAdded()) {
@@ -120,6 +198,29 @@ public class TransactionsFragment extends Fragment {
                 boolean isEmpty = transactions.isEmpty();
                 list.setVisibility(isEmpty ? View.GONE : View.VISIBLE);
                 empty.setVisibility(isEmpty ? View.VISIBLE : View.GONE);
+
+                // Compute summary totals from the already-loaded query result
+                long income = 0L;
+                long expense = 0L;
+                for (Transaction t : transactions) {
+                    if (t.isIncome()) {
+                        income += t.amountMinor;
+                    } else {
+                        expense += t.amountMinor;
+                    }
+                }
+                totalIncomeMinor = income;
+                totalExpenseMinor = expense;
+
+                // Update subtitle with count
+                int count = transactions.size();
+                txSubtitle.setText(getString(R.string.tx_subtitle, count));
+
+                // Update summary cards
+                updateSummaryCards();
+
+                // Update empty state
+                updateEmptyState(isEmpty);
             });
         });
     }
@@ -150,8 +251,9 @@ public class TransactionsFragment extends Fragment {
         if (session == null) {
             return;
         }
+        final Context appContext = requireContext().getApplicationContext();
         AppExecutors.io().execute(() -> {
-            List<Category> categories = new CategoryRepository(requireContext()).list(session.userId, null);
+            List<Category> categories = new CategoryRepository(appContext).list(session.userId, null);
             AppExecutors.main(() -> {
                 if (isAdded()) {
                     showFilterDialog(categories);
@@ -238,6 +340,7 @@ public class TransactionsFragment extends Fragment {
                     sort = chosenSort[0];
                     fromDate = chosenFrom[0];
                     toDate = chosenTo[0];
+                    updateChipSelection();
                     dialog.dismiss();
                     load();
                 }));
@@ -249,6 +352,7 @@ public class TransactionsFragment extends Fragment {
             sort = "newest";
             fromDate = null;
             toDate = null;
+            updateChipSelection();
             dialog.dismiss();
             load();
         });
@@ -267,15 +371,115 @@ public class TransactionsFragment extends Fragment {
         picker.show();
     }
 
+    private void updateChipSelection() {
+        boolean allSelected = type == null;
+        boolean incomeSelected = "income".equals(type);
+        boolean expenseSelected = "expense".equals(type);
+
+        int selectedBg = ContextCompat.getColor(requireContext(), R.color.chip_selected_bg);
+        int selectedText = ContextCompat.getColor(requireContext(), R.color.chip_selected_text);
+        int unselectedBg = ContextCompat.getColor(requireContext(), R.color.chip_unselected_bg);
+        int unselectedText = ContextCompat.getColor(requireContext(), R.color.chip_unselected_text);
+
+        chipAll.setChipBackgroundColor(
+                allSelected ? android.content.res.ColorStateList.valueOf(selectedBg)
+                        : android.content.res.ColorStateList.valueOf(unselectedBg));
+        chipAll.setTextColor(
+                allSelected ? android.content.res.ColorStateList.valueOf(selectedText)
+                        : android.content.res.ColorStateList.valueOf(unselectedText));
+
+        chipIncome.setChipBackgroundColor(
+                incomeSelected ? android.content.res.ColorStateList.valueOf(selectedBg)
+                        : android.content.res.ColorStateList.valueOf(unselectedBg));
+        chipIncome.setTextColor(
+                incomeSelected ? android.content.res.ColorStateList.valueOf(selectedText)
+                        : android.content.res.ColorStateList.valueOf(unselectedText));
+
+        chipExpense.setChipBackgroundColor(
+                expenseSelected ? android.content.res.ColorStateList.valueOf(selectedBg)
+                        : android.content.res.ColorStateList.valueOf(unselectedBg));
+        chipExpense.setTextColor(
+                expenseSelected ? android.content.res.ColorStateList.valueOf(selectedText)
+                        : android.content.res.ColorStateList.valueOf(unselectedText));
+    }
+
+    private void applyResponsiveLayout(View view) {
+        int widthDp = getResources().getConfiguration().screenWidthDp;
+        if (widthDp <= 0) {
+            float density = getResources().getDisplayMetrics().density;
+            widthDp = (int) (getResources().getDisplayMetrics().widthPixels / density);
+        }
+
+        if (summaryContainer != null) {
+            summaryContainer.setOrientation(widthDp < 360 ? LinearLayout.VERTICAL : LinearLayout.HORIZONTAL);
+            int margin = widthDp < 360 ? dp(8) : dp(6);
+            for (int i = 0; i < summaryContainer.getChildCount(); i++) {
+                View child = summaryContainer.getChildAt(i);
+                android.view.ViewGroup.MarginLayoutParams params =
+                        (android.view.ViewGroup.MarginLayoutParams) child.getLayoutParams();
+                if (widthDp < 360) {
+                    params.topMargin = margin;
+                    params.bottomMargin = margin;
+                    params.leftMargin = 0;
+                    params.rightMargin = 0;
+                } else {
+                    params.topMargin = 0;
+                    params.bottomMargin = 0;
+                    params.leftMargin = i == 0 ? 0 : margin;
+                    params.rightMargin = i == summaryContainer.getChildCount() - 1 ? 0 : margin;
+                }
+                child.setLayoutParams(params);
+            }
+        }
+    }
+
+    private int dp(int value) {
+        return Math.round(value * getResources().getDisplayMetrics().density);
+    }
+
+    private void updateSummaryCards() {
+        if (amountIn == null || amountOut == null || amountNet == null) {
+            return;
+        }
+        amountIn.setText(Money.format(totalIncomeMinor));
+        amountOut.setText(Money.format(totalExpenseMinor));
+        long net = totalIncomeMinor - totalExpenseMinor;
+        amountNet.setText(Money.signed(net, net >= 0));
+        amountNet.setTextColor(ContextCompat.getColor(requireContext(),
+                net >= 0 ? R.color.income : R.color.expense));
+
+        boolean hasData = totalIncomeMinor != 0 || totalExpenseMinor != 0;
+        summaryContainer.setVisibility(hasData ? View.VISIBLE : View.GONE);
+    }
+
+    private void updateEmptyState(boolean isEmpty) {
+        if (isEmpty) {
+            boolean hasFilters = type != null || categoryId != null || fromDate != null || toDate != null
+                    || (searchInput.getText() != null
+                    && !searchInput.getText().toString().trim().isEmpty());
+
+            if (hasFilters) {
+                emptyTitle.setText(R.string.no_transactions_match);
+                emptyHint.setText(R.string.no_transactions_match_hint);
+                emptyResetButton.setVisibility(View.VISIBLE);
+            } else {
+                emptyTitle.setText(R.string.no_transactions);
+                emptyHint.setText(R.string.no_transactions_hint);
+                emptyResetButton.setVisibility(View.GONE);
+            }
+        }
+    }
+
     private void confirmDelete(Transaction transaction) {
         Session session = SessionManager.get(requireContext()).getSession();
         if (session == null) {
             return;
         }
+        final Context appContext = requireContext().getApplicationContext();
         UiUtils.confirm(requireContext(), getString(R.string.confirm_delete),
                 getString(R.string.confirm_delete_message), getString(R.string.yes_delete),
                 () -> AppExecutors.io().execute(() -> {
-                    new TransactionRepository(requireContext()).delete(session.userId, transaction.id);
+                    new TransactionRepository(appContext).delete(session.userId, transaction.id);
                     AppExecutors.main(() -> {
                         if (isAdded()) {
                             load();

@@ -31,7 +31,6 @@ public class TransactionDao {
         values.put("notes", transaction.notes);
         values.put("amount_minor", transaction.amountMinor);
         values.put("occurred_at", transaction.occurredAt);
-        values.put("meal_entry_id", transaction.mealEntryId);
         values.put("created_at", transaction.createdAt);
         values.put("updated_at", transaction.updatedAt);
         values.put("deleted", transaction.deleted ? 1 : 0);
@@ -44,16 +43,6 @@ public class TransactionDao {
     public Transaction findById(String userId, String id) {
         SQLiteDatabase db = helper.getReadableDatabase();
         try (Cursor c = db.rawQuery(baseSelect() + " AND t.id=?", new String[]{userId, id})) {
-            if (c.moveToFirst()) {
-                return Transaction.fromCursor(c);
-            }
-        }
-        return null;
-    }
-
-    public Transaction findByMealEntryId(String userId, String mealEntryId) {
-        SQLiteDatabase db = helper.getReadableDatabase();
-        try (Cursor c = db.rawQuery(baseSelect() + " AND t.meal_entry_id=?", new String[]{userId, mealEntryId})) {
             if (c.moveToFirst()) {
                 return Transaction.fromCursor(c);
             }
@@ -143,7 +132,7 @@ public class TransactionDao {
         String sql = "SELECT COALESCE(SUM(t.amount_minor),0) FROM transactions t " +
                 "LEFT JOIN categories c ON c.id=t.category_id " +
                 "WHERE t.user_id=? AND t.deleted=0 AND t.type='expense' " +
-                "AND (t.meal_entry_id IS NOT NULL OR c.is_food=1)";
+                "AND c.is_food=1";
         List<String> args = new ArrayList<>();
         args.add(userId);
         if (fromIso != null) {

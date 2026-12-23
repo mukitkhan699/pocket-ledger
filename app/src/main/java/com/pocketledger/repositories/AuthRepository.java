@@ -6,7 +6,6 @@ import com.pocketledger.database.CategoryDao;
 import com.pocketledger.database.ProfileDao;
 import com.pocketledger.database.SettingsDao;
 import com.pocketledger.models.Category;
-import com.pocketledger.models.MealSettings;
 import com.pocketledger.models.Profile;
 import com.pocketledger.models.Session;
 import com.pocketledger.models.UserSettings;
@@ -158,13 +157,11 @@ public class AuthRepository {
         int categoryCount = categoryDao.countActive(userId);
         categoryDao.seedDefaults(userId);
 
-        MealSettings mealSettings = settingsDao.getMealSettings(userId);
         UserSettings userSettings = settingsDao.getUserSettings(userId);
         Prefs.setTheme(context, userSettings.theme);
 
         if (enqueue && !session.localOnly) {
             settingsDao.enqueue(userId, Constants.TABLE_PROFILES, userId);
-            settingsDao.enqueue(userId, Constants.TABLE_MEAL_SETTINGS, mealSettings.id);
             settingsDao.enqueue(userId, Constants.TABLE_USER_SETTINGS, userSettings.id);
             if (categoryCount == 0) {
                 for (Category category : categoryDao.list(userId, null)) {

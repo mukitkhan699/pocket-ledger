@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+    <channel>
+        <title>Escaped HTML Feed</title>
+        <link>https://example.com</link>
+        <item>
+            <title>Escaped HTML &amp; story</title>
+            <description>&lt;p&gt;Escaped &amp;lt;b&amp;gt;markup&amp;lt;/b&amp;gt; &amp;amp; more&lt;/p&gt;</description>
+            <link>https://example.com/escaped</link>
+            <guid isPermaLink="false">escaped-1</guid>
+            <pubDate>Mon, 16 Nov 2026 13:40:27 GMT</pubDate>
+        </item>
+    </channel>
+</rss>

@@ -5,7 +5,6 @@ import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 
-import com.pocketledger.models.MealSettings;
 import com.pocketledger.models.SyncConflict;
 import com.pocketledger.models.SyncQueueItem;
 import com.pocketledger.models.UserSettings;
@@ -35,7 +34,6 @@ public class SettingsDao {
         settings.id = Ids.deterministic("user-settings:" + userId);
         settings.userId = userId;
         settings.theme = Constants.THEME_DARK;
-        settings.notificationsEnabled = true;
         settings.autoSyncEnabled = true;
         settings.createdAt = DateUtils.nowIso();
         settings.updatedAt = settings.createdAt;
@@ -49,48 +47,12 @@ public class SettingsDao {
         values.put("id", settings.id);
         values.put("user_id", settings.userId);
         values.put("theme", settings.theme);
-        values.put("notifications_enabled", settings.notificationsEnabled ? 1 : 0);
         values.put("auto_sync_enabled", settings.autoSyncEnabled ? 1 : 0);
         values.put("last_sync_at", settings.lastSyncAt);
         values.put("created_at", settings.createdAt);
         values.put("updated_at", settings.updatedAt);
         values.put("deleted", settings.deleted ? 1 : 0);
         db.insertWithOnConflict("user_settings", null, values, SQLiteDatabase.CONFLICT_REPLACE);
-    }
-
-    public MealSettings getMealSettings(String userId) {
-        SQLiteDatabase db = helper.getReadableDatabase();
-        try (Cursor c = db.rawQuery("SELECT * FROM meal_settings WHERE user_id=? AND deleted=0", new String[]{userId})) {
-            if (c.moveToFirst()) {
-                return MealSettings.fromCursor(c);
-            }
-        }
-        MealSettings settings = new MealSettings();
-        settings.id = Ids.deterministic("meal-settings:" + userId);
-        settings.userId = userId;
-        settings.morningMinor = Constants.DEFAULT_MORNING_MINOR;
-        settings.lunchMinor = Constants.DEFAULT_LUNCH_MINOR;
-        settings.dinnerMinor = Constants.DEFAULT_DINNER_MINOR;
-        settings.autoGenerate = true;
-        settings.createdAt = DateUtils.nowIso();
-        settings.updatedAt = settings.createdAt;
-        saveMealSettings(settings);
-        return settings;
-    }
-
-    public void saveMealSettings(MealSettings settings) {
-        SQLiteDatabase db = helper.getWritableDatabase();
-        ContentValues values = new ContentValues();
-        values.put("id", settings.id);
-        values.put("user_id", settings.userId);
-        values.put("morning_minor", settings.morningMinor);
-        values.put("lunch_minor", settings.lunchMinor);
-        values.put("dinner_minor", settings.dinnerMinor);
-        values.put("auto_generate", settings.autoGenerate ? 1 : 0);
-        values.put("created_at", settings.createdAt);
-        values.put("updated_at", settings.updatedAt);
-        values.put("deleted", settings.deleted ? 1 : 0);
-        db.insertWithOnConflict("meal_settings", null, values, SQLiteDatabase.CONFLICT_REPLACE);
     }
 
     public String getLastPulledAt(String userId, String tableName) {

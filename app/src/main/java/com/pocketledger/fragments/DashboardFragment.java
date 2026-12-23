@@ -1,6 +1,7 @@
 package com.pocketledger.fragments;
 
 import android.app.DatePickerDialog;
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -16,6 +17,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.Lifecycle;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -26,7 +28,6 @@ import com.pocketledger.R;
 import com.pocketledger.activities.CategoriesActivity;
 import com.pocketledger.activities.EditTransactionActivity;
 import com.pocketledger.activities.MainActivity;
-import com.pocketledger.activities.MealsActivity;
 import com.pocketledger.activities.TransactionDetailActivity;
 import com.pocketledger.adapters.CategoryBreakdownAdapter;
 import com.pocketledger.adapters.DateFilterAdapter;
@@ -35,14 +36,11 @@ import com.pocketledger.customviews.BarChartView;
 import com.pocketledger.customviews.SegmentedControl;
 import com.pocketledger.models.CategoryBreakdownItem;
 import com.pocketledger.models.DashboardSummary;
-import com.pocketledger.models.MealEntry;
-import com.pocketledger.models.MealSettings;
 import com.pocketledger.models.ReportSummary;
 import com.pocketledger.models.Session;
 import com.pocketledger.models.Transaction;
 import com.pocketledger.network.NetworkMonitor;
 import com.pocketledger.repositories.DashboardRepository;
-import com.pocketledger.repositories.MealRepository;
 import com.pocketledger.repositories.ReportRepository;
 import com.pocketledger.repositories.TransactionRepository;
 import com.pocketledger.sync.SyncManager;
@@ -65,13 +63,17 @@ public class DashboardFragment extends Fragment {
     // Header elements
     private TextView greetingText;
     private TextView userName;
+    private TextView headerDate;
     private TextView avatar;
-    private ImageButton notificationIcon;
+    private ImageButton settingsIcon;
+    private ImageButton balanceToggleIcon;
 
     // Date filter
     private DateFilterAdapter dateFilterAdapter;
     private RecyclerView dateFilterRecyclerView;
     private TextView dateFilterLabel;
+    private TextView statisticsPeriodLabel;
+    private TextView incomeExpensePeriodLabel;
 
     // Segmented control
     private SegmentedControl dashboardSegmentControl;
@@ -119,12 +121,16 @@ public class DashboardFragment extends Fragment {
     // Quick add button
     private MaterialButton quickAddButton;
 
-    private boolean balanceHidden;
+    private boolean balanceHidden = false;
     private long totalBalanceMinor;
     private String currentSegment = "summary";
     private String currentDateFilter = "This month";
     private LocalDate customStartDate;
     private LocalDate customEndDate;
+
+    // Incremented for every refresh and invalidated in onDestroyView so stale
+    // background results can never touch a destroyed or recreated view.
+    private int refreshGeneration = 0;
 
     @Nullable
     @Override
@@ -135,8 +141,10 @@ public class DashboardFragment extends Fragment {
         // Header elements
         greetingText = view.findViewById(R.id.greetingText);
         userName = view.findViewById(R.id.userName);
+        headerDate = view.findViewById(R.id.headerDate);
         avatar = view.findViewById(R.id.avatar);
-        notificationIcon = view.findViewById(R.id.notificationIcon);
+        settingsIcon = view.findViewById(R.id.settingsIcon);
+        balanceToggleIcon = view.findViewById(R.id.balanceToggleIcon);
 
         // Date filter
         dateFilterRecyclerView = view.findViewById(R.id.dateFilterRecyclerView);
@@ -155,6 +163,8 @@ public class DashboardFragment extends Fragment {
         dateFilterRecyclerView.setAdapter(dateFilterAdapter);
 
         dateFilterLabel = view.findViewById(R.id.dateFilterLabel);
+        statisticsPeriodLabel = view.findViewById(R.id.statisticsPeriodLabel);
+        incomeExpensePeriodLabel = view.findViewById(R.id.incomeExpensePeriodLabel);
 
         // Segmented control
         dashboardSegmentControl = view.findViewById(R.id.dashboardSegmentControl);
@@ -214,11 +224,29 @@ public class DashboardFragment extends Fragment {
         applyResponsiveLayout(view);
 
         // Set up listeners
-        notificationIcon.setOnClickListener(v -> {
-            // Navigate to notifications/settings
+        settingsIcon.setOnClickListener(v -> {
             if (requireActivity() instanceof MainActivity) {
                 ((MainActivity) requireActivity()).showTab(R.id.nav_settings);
             }
+        });
+
+        balanceToggleIcon.setOnClickListener(v -> {
+            balanceHidden = !balanceHidden;
+            int visibility = balanceHidden ? View.INVISIBLE : View.VISIBLE;
+            netWorthAmount.setVisibility(visibility);
+            totalBalanceCard.setVisibility(visibility);
+            monthlyNetCard.setVisibility(visibility);
+            loanNetCard.setVisibility(visibility);
+            incomeAmount.setVisibility(visibility);
+            expenseAmount.setVisibility(visibility);
+            monthlyNetWorth.setVisibility(visibility);
+            previousMonthNetWorth.setVisibility(visibility);
+            savedAmount.setVisibility(visibility);
+            savingsTarget.setVisibility(visibility);
+            balanceToggleIcon.setImageResource(
+                    balanceHidden ? R.drawable.ic_eye_off : R.drawable.ic_eye);
+            balanceToggleIcon.setContentDescription(getString(
+                    balanceHidden ? R.string.show_balance : R.string.hide_balance));
         });
 
         categoryViewAll.setOnClickListener(v -> {
@@ -304,11 +332,23 @@ public class DashboardFragment extends Fragment {
         refresh();
     }
 
+    @Override
+    public void onDestroyView() {
+        // Invalidate all in-flight work before the view is torn down.
+        refreshGeneration++;
+        super.onDestroyView();
+    }
+
     public void refresh() {
+        if (!isAdded() || getView() == null) {
+            return;
+        }
+
         Session session = SessionManager.get(requireContext()).getSession();
         if (session == null) return;
 
         greetingText.setText(DateUtils.greeting());
+        headerDate.setText(DateUtils.dateForDisplay(DateUtils.today()));
         String name = session.fullName == null || session.fullName.trim().isEmpty()
                 ? "Friend" : session.fullName.trim();
         userName.setText(name);
@@ -326,27 +366,52 @@ public class DashboardFragment extends Fragment {
     }
 
     private void refreshData() {
+        if (!isAdded() || getView() == null) {
+            return;
+        }
+
+        // Capture everything needed by the background task on the main thread.
+        // The application context is safe to retain after the Fragment detaches.
+        final Context appContext = requireContext().getApplicationContext();
+        final int generation = ++refreshGeneration;
+        final String filter = currentDateFilter;
+        final String segment = currentSegment;
+        final String[] dateRange = getDateRangeForFilter(filter);
+        final String fromIso = dateRange[0];
+        final String toIso = dateRange[1];
+        final LocalDate anchor = getAnchorDateForFilter(filter, dateRange);
+        final String period = getPeriodForFilter(filter);
+        final String filterLabel = getDateFilterDisplayLabel(filter);
+        final String periodLabel = getPeriodLabelForFilter(filter);
+
+        dateFilterLabel.setText(filterLabel);
+        statisticsPeriodLabel.setText(periodLabel);
+        incomeExpensePeriodLabel.setText(filterLabel);
+        incomeMonthLabel.setText(filterLabel);
+        expenseMonthLabel.setText(filterLabel);
+
         AppExecutors.io().execute(() -> {
-            Session session = SessionManager.get(requireContext()).getSession();
+            Session session = SessionManager.get(appContext).getSession();
             if (session == null) return;
 
-            String[] dateRange = getDateRangeForFilter(currentDateFilter);
-            String fromIso = dateRange[0];
-            String toIso = dateRange[1];
-
-            DashboardSummary summary = new DashboardRepository(requireContext()).load(session.userId, fromIso, toIso);
+            DashboardRepository repository = new DashboardRepository(appContext);
+            DashboardSummary summary = repository.load(session.userId, fromIso, toIso);
+            LocalDate previousMonth = DateUtils.today().minusMonths(1);
+            long previousMonthNet = repository.periodNet(session.userId,
+                    DateUtils.startOfDayIso(DateUtils.startOfMonth(previousMonth)),
+                    DateUtils.endOfDayIso(DateUtils.endOfMonth(previousMonth)));
 
             // Load trend data for Trends tab
             ReportSummary trendSummary = null;
-            if ("trends".equals(currentSegment)) {
-                LocalDate anchor = getAnchorDateForFilter(currentDateFilter, dateRange);
-                trendSummary = new ReportRepository(requireContext()).build(session.userId, getPeriodForFilter(currentDateFilter), anchor);
+            if ("trends".equals(segment)) {
+                trendSummary = new ReportRepository(appContext).build(session.userId, period, anchor);
             }
 
             final ReportSummary finalTrendSummary = trendSummary;
+            final long finalPreviousMonthNet = previousMonthNet;
 
             AppExecutors.main(() -> {
-                if (!isAdded()) return;
+                if (!isRefreshActive(generation)) return;
 
                 // Update Net Worth card
                 totalBalanceMinor = summary.totalBalanceMinor;
@@ -364,29 +429,64 @@ public class DashboardFragment extends Fragment {
                 incomeAmount.setText(Money.format(summary.incomeMinor));
                 expenseAmount.setText(Money.format(summary.expenseMinor));
 
-                // Update date filter label
-                dateFilterLabel.setText(currentDateFilter);
-
                 // Load recent transactions (filtered by date range)
-                loadRecentTransactions(session.userId, fromIso, toIso);
+                loadRecentTransactions(appContext, generation, session.userId, fromIso, toIso);
 
                 // Handle segment-specific content
-                switch (currentSegment) {
+                switch (segment) {
                     case "summary":
-                        showSummaryContent(summary, periodNet);
+                        showSummaryContent(summary, periodNet, finalPreviousMonthNet);
                         break;
                     case "trends":
                         showTrendsContent(finalTrendSummary, fromIso, toIso);
                         break;
                     case "categories":
-                        showCategoriesContent(session.userId, fromIso, toIso);
+                        showCategoriesContent(appContext, generation, session.userId, fromIso, toIso);
                         break;
                 }
 
-                // Update savings summary
-                updateSavingsSummary();
+                // Update savings summary with the data already loaded above
+                updateSavingsSummary(summary);
             });
         });
+    }
+
+    private boolean isRefreshActive(int generation) {
+        if (generation != refreshGeneration || !isAdded() || getView() == null) {
+            return false;
+        }
+        return getViewLifecycleOwner().getLifecycle().getCurrentState()
+                .isAtLeast(Lifecycle.State.STARTED);
+    }
+
+    private String getDateFilterDisplayLabel(String filter) {
+        if ("Custom".equals(filter) && customStartDate != null && customEndDate != null) {
+            return "Custom: " + DateUtils.dateForDisplay(customStartDate)
+                    + " – " + DateUtils.dateForDisplay(customEndDate);
+        }
+        return filter;
+    }
+
+    private String getPeriodLabelForFilter(String filter) {
+        LocalDate today = DateUtils.today();
+        switch (filter) {
+            case "This month":
+                return DateUtils.monthLabel(YearMonth.from(today));
+            case "Last month":
+                return DateUtils.monthLabel(YearMonth.from(today.minusMonths(1)));
+            case "This year":
+                return String.valueOf(today.getYear());
+            case "Last year":
+                return String.valueOf(today.getYear() - 1);
+            case "Custom":
+                if (customStartDate != null && customEndDate != null) {
+                    return DateUtils.dateForDisplay(customStartDate)
+                            + " – " + DateUtils.dateForDisplay(customEndDate);
+                }
+                return DateUtils.monthLabel(YearMonth.from(today));
+            default:
+                return DateUtils.monthLabel(YearMonth.from(today));
+        }
     }
 
     private String[] getDateRangeForFilter(String filter) {
@@ -433,7 +533,8 @@ public class DashboardFragment extends Fragment {
         };
     }
 
-    private void showSummaryContent(DashboardSummary summary, long periodNet) {
+    private void showSummaryContent(DashboardSummary summary, long periodNet,
+                                    long previousMonthNet) {
         // Show income/expense cards and charts
         incomeChartContainer.setVisibility(View.VISIBLE);
         expenseChartContainer.setVisibility(View.VISIBLE);
@@ -445,7 +546,7 @@ public class DashboardFragment extends Fragment {
 
         // Update monthly net worth
         monthlyNetWorth.setText(Money.format(periodNet));
-        previousMonthNetWorth.setText(Money.format(periodNet));
+        previousMonthNetWorth.setText(Money.format(previousMonthNet));
 
         // Show net worth card details
         netWorthChartContainer.setVisibility(View.VISIBLE);
@@ -482,7 +583,8 @@ public class DashboardFragment extends Fragment {
         }
     }
 
-    private void showCategoriesContent(String userId, String fromIso, String toIso) {
+    private void showCategoriesContent(Context appContext, int generation,
+                                       String userId, String fromIso, String toIso) {
         // Hide summary content
         incomeChartContainer.setVisibility(View.GONE);
         expenseChartContainer.setVisibility(View.GONE);
@@ -501,7 +603,7 @@ public class DashboardFragment extends Fragment {
         if (trendsChartSection != null) trendsChartSection.setVisibility(View.GONE);
 
         // Load category breakdown
-        loadCategoryBreakdown(userId, fromIso, toIso);
+        loadCategoryBreakdown(appContext, generation, userId, fromIso, toIso);
     }
 
     private LocalDate getAnchorDateForFilter(String filter, String[] dateRange) {
@@ -630,13 +732,14 @@ public class DashboardFragment extends Fragment {
         expenseChartContainer.addView(expenseView);
     }
 
-    private void loadRecentTransactions(String userId, String fromIso, String toIso) {
+    private void loadRecentTransactions(Context appContext, int generation,
+                                        String userId, String fromIso, String toIso) {
         AppExecutors.io().execute(() -> {
-            List<Transaction> transactions = new TransactionRepository(requireContext())
+            List<Transaction> transactions = new TransactionRepository(appContext)
                     .query(userId, null, null, null, fromIso, toIso, "newest");
 
             AppExecutors.main(() -> {
-                if (!isAdded()) return;
+                if (!isRefreshActive(generation)) return;
 
                 if (transactions.isEmpty()) {
                     recentTransactionsRecyclerView.setVisibility(View.GONE);
@@ -651,12 +754,14 @@ public class DashboardFragment extends Fragment {
         });
     }
 
-    private void loadCategoryBreakdown(String userId, String fromIso, String toIso) {
+    private void loadCategoryBreakdown(Context appContext, int generation,
+                                       String userId, String fromIso, String toIso) {
         AppExecutors.io().execute(() -> {
-            List<ReportSummary.CategoryTotal> categoryTotals = new TransactionRepository(requireContext()).getCategoryTotals(userId, fromIso, toIso);
+            List<ReportSummary.CategoryTotal> categoryTotals =
+                    new TransactionRepository(appContext).getCategoryTotals(userId, fromIso, toIso);
 
             AppExecutors.main(() -> {
-                if (!isAdded()) return;
+                if (!isRefreshActive(generation)) return;
 
                 List<CategoryBreakdownItem> categories = new ArrayList<>();
                 long total = categoryTotals.stream().mapToLong(c -> c.amountMinor).sum();
@@ -679,32 +784,19 @@ public class DashboardFragment extends Fragment {
         });
     }
 
-    private void updateSavingsSummary() {
-        AppExecutors.io().execute(() -> {
-            Session session = SessionManager.get(requireContext()).getSession();
-            if (session == null) return;
-
-            String[] dateRange = getDateRangeForFilter(currentDateFilter);
-            String fromIso = dateRange[0];
-            String toIso = dateRange[1];
-
-            DashboardSummary summary = new DashboardRepository(requireContext()).load(session.userId, fromIso, toIso);
-            long periodNet = summary.monthIncomeMinor - summary.monthExpenseMinor;
-
-            AppExecutors.main(() -> {
-                if (!isAdded()) return;
-                savedAmount.setText(Money.format(periodNet));
-                savingsTarget.setText(Money.format(summary.monthIncomeMinor));
-                if (summary.monthIncomeMinor > 0) {
-                    int progress = (int) ((periodNet * 100L) / summary.monthIncomeMinor);
-                    savingsProgress.setProgress(Math.max(0, Math.min(100, progress)));
-                    savingsProgressText.setText(progress + "% of income saved");
-                } else {
-                    savingsProgress.setProgress(0);
-                    savingsProgressText.setText("No income in period");
-                }
-            });
-        });
+    private void updateSavingsSummary(DashboardSummary summary) {
+        long periodNet = summary.monthIncomeMinor - summary.monthExpenseMinor;
+        savedAmount.setText(Money.format(periodNet));
+        savingsTarget.setText(Money.format(summary.monthIncomeMinor));
+        if (summary.monthIncomeMinor > 0) {
+            long rawProgress = (periodNet * 100L) / summary.monthIncomeMinor;
+            int progress = (int) Math.max(0, Math.min(100, rawProgress));
+            savingsProgress.setProgress(progress);
+            savingsProgressText.setText(progress + "% of income saved");
+        } else {
+            savingsProgress.setProgress(0);
+            savingsProgressText.setText("No income in period");
+        }
     }
 
     private void showCustomDatePicker() {
@@ -717,6 +809,7 @@ public class DashboardFragment extends Fragment {
                 customStartDate != null ? customStartDate.getMonthValue() - 1 : DateUtils.today().getMonthValue() - 1,
                 customStartDate != null ? customStartDate.getDayOfMonth() : DateUtils.today().getDayOfMonth());
         startPicker.setTitle("Select Start Date");
+        startPicker.setOnCancelListener(dialog -> dateFilterAdapter.setSelectedFilter(currentDateFilter));
         startPicker.show();
     }
 
@@ -729,7 +822,6 @@ public class DashboardFragment extends Fragment {
                         customEndDate = customStartDate;
                     }
                     currentDateFilter = "Custom";
-                    dateFilterLabel.setText("Custom: " + DateUtils.dateForDisplay(customStartDate) + " – " + DateUtils.dateForDisplay(customEndDate));
                     refreshData();
                 },
                 customEndDate != null ? customEndDate.getYear() : DateUtils.today().getYear(),
@@ -738,6 +830,7 @@ public class DashboardFragment extends Fragment {
         endPicker.setTitle("Select End Date");
         long minDateMillis = minEndDate.atStartOfDay(DateUtils.ZONE).toInstant().toEpochMilli();
         endPicker.getDatePicker().setMinDate(minDateMillis);
+        endPicker.setOnCancelListener(dialog -> dateFilterAdapter.setSelectedFilter(currentDateFilter));
         endPicker.show();
     }
 }

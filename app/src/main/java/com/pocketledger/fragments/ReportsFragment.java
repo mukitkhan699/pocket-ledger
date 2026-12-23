@@ -40,7 +40,6 @@ public class ReportsFragment extends Fragment {
     private TextView reportAverage;
     private TextView reportFood;
     private TextView reportHighest;
-    private TextView reportMeals;
     private TextView reportEmpty;
     private TextView categoryEmpty;
     private LinearLayout categoryContainer;
@@ -62,7 +61,6 @@ public class ReportsFragment extends Fragment {
         reportAverage = view.findViewById(R.id.reportAverage);
         reportFood = view.findViewById(R.id.reportFood);
         reportHighest = view.findViewById(R.id.reportHighest);
-        reportMeals = view.findViewById(R.id.reportMeals);
         reportEmpty = view.findViewById(R.id.reportEmpty);
         categoryEmpty = view.findViewById(R.id.categoryEmpty);
         categoryContainer = view.findViewById(R.id.categoryContainer);
@@ -149,7 +147,6 @@ public class ReportsFragment extends Fragment {
             reportHighest.setText(DateUtils.dateForDisplay(summary.highestDayDate)
                     + " · " + Money.format(summary.highestDayMinor));
         }
-        reportMeals.setText(Money.format(summary.totalMealConsumedMinor));
 
         List<Long> chartValues = new ArrayList<>();
         List<String> chartLabels = new ArrayList<>();

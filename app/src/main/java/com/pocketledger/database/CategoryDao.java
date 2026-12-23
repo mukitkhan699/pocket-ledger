@@ -26,9 +26,7 @@ public class CategoryDao {
         String now = DateUtils.nowIso();
         db.beginTransaction();
         try {
-            insertDefault(db, userId, "Morning Food", Constants.TYPE_EXPENSE, "sunrise", "#F5A623", true, now);
-            insertDefault(db, userId, "Lunch", Constants.TYPE_EXPENSE, "food", "#16C784", true, now);
-            insertDefault(db, userId, "Dinner", Constants.TYPE_EXPENSE, "moon", "#4A9DFF", true, now);
+            insertDefault(db, userId, "Food", Constants.TYPE_EXPENSE, "food", "#16C784", true, now);
             insertDefault(db, userId, "Transportation", Constants.TYPE_EXPENSE, "transport", "#22D3EE", false, now);
             insertDefault(db, userId, "Shopping", Constants.TYPE_EXPENSE, "shopping", "#A78BFA", false, now);
             insertDefault(db, userId, "Mobile Recharge", Constants.TYPE_EXPENSE, "phone", "#F472B6", false, now);

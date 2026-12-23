@@ -3,21 +3,39 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/background"
     android:orientation="vertical"
     android:padding="@dimen/screen_padding">
 
+    <!-- Header: title + subtitle + filter -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/space_14"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
-        <TextView
+        <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="@string/nav_transactions"
-            android:textAppearance="@style/TextAppearance.PocketLedger.Title" />
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/nav_transactions"
+                android:textAppearance="@style/TextAppearance.PocketLedger.Title"
+                android:textColor="@color/text_primary" />
+
+            <TextView
+                android:id="@+id/txSubtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_2"
+                android:textAppearance="@style/TextAppearance.PocketLedger.Caption"
+                android:textColor="@color/text_secondary" />
+        </LinearLayout>
 
         <ImageButton
             android:id="@+id/filterButton"
@@ -30,11 +48,12 @@
             app:tint="@color/text_primary" />
     </LinearLayout>
 
+    <!-- Search field -->
     <EditText
         android:id="@+id/searchInput"
         android:layout_width="match_parent"
         android:layout_height="48dp"
-        android:layout_marginTop="@dimen/space_14"
+        android:layout_marginBottom="@dimen/space_14"
         android:background="@drawable/bg_search"
         android:drawableStart="@drawable/ic_search"
         android:drawablePadding="@dimen/space_10"
@@ -47,14 +66,155 @@
         android:textColorHint="@color/text_tertiary"
         android:textSize="14sp" />
 
+    <!-- Quick filter chips: All / Income / Expense -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/space_14"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/chipContainer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipAll"
+                style="@style/Widget.PocketLedger.Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/all_types" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipIncome"
+                style="@style/Widget.PocketLedger.Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/type_income" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipExpense"
+                style="@style/Widget.PocketLedger.Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/type_expense" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <!-- Summary cards: In / Out / Net -->
+    <LinearLayout
+        android:id="@+id/summaryContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/space_14"
+        android:orientation="horizontal">
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardIn"
+            style="@style/Widget.PocketLedger.Card.Inset"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/space_6"
+            android:layout_weight="1"
+            android:backgroundTint="@color/surface_elevated">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/space_12">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="In"
+                    android:textAppearance="@style/TextAppearance.PocketLedger.Label" />
+
+                <TextView
+                    android:id="@+id/amountIn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_4"
+                    android:textAppearance="@style/TextAppearance.PocketLedger.Amount"
+                    android:textColor="@color/income" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardOut"
+            style="@style/Widget.PocketLedger.Card.Inset"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_6"
+            android:layout_marginEnd="@dimen/space_6"
+            android:layout_weight="1"
+            android:backgroundTint="@color/surface_elevated">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/space_12">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Out"
+                    android:textAppearance="@style/TextAppearance.PocketLedger.Label" />
+
+                <TextView
+                    android:id="@+id/amountOut"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_4"
+                    android:textAppearance="@style/TextAppearance.PocketLedger.Amount"
+                    android:textColor="@color/expense" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardNet"
+            style="@style/Widget.PocketLedger.Card.Inset"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_6"
+            android:layout_weight="1"
+            android:backgroundTint="@color/surface_elevated">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/space_12">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/net"
+                    android:textAppearance="@style/TextAppearance.PocketLedger.Label" />
+
+                <TextView
+                    android:id="@+id/amountNet"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_4"
+                    android:textAppearance="@style/TextAppearance.PocketLedger.Amount"
+                    android:textColor="@color/balance_text" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+
+    <!-- Active filter summary -->
     <TextView
         android:id="@+id/filterSummary"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/space_8"
+        android:layout_marginBottom="@dimen/space_10"
         android:textAppearance="@style/TextAppearance.PocketLedger.Caption"
         android:visibility="gone" />
 
+    <!-- Transaction list -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/transactionsList"
         android:layout_width="match_parent"
@@ -64,6 +224,7 @@
         android:clipToPadding="false"
         android:paddingBottom="@dimen/fab_bottom_offset" />
 
+    <!-- Empty state -->
     <LinearLayout
         android:id="@+id/transactionsEmpty"
         android:layout_width="match_parent"
@@ -73,25 +234,49 @@
         android:orientation="vertical"
         android:visibility="gone">
 
-        <ImageView
-            android:layout_width="54dp"
-            android:layout_height="54dp"
-            android:contentDescription="@string/no_transactions"
-            android:src="@drawable/ic_history"
-            app:tint="@color/text_tertiary" />
-
-        <TextView
+        <LinearLayout
+            android:id="@+id/emptyStateContent"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_12"
-            android:text="@string/no_transactions"
-            android:textAppearance="@style/TextAppearance.PocketLedger.Section" />
+            android:gravity="center"
+            android:orientation="vertical">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_4"
-            android:text="@string/no_transactions_hint"
-            android:textAppearance="@style/TextAppearance.PocketLedger.Caption" />
+            <ImageView
+                android:layout_width="54dp"
+                android:layout_height="54dp"
+                android:contentDescription="@string/no_transactions"
+                android:src="@drawable/ic_history"
+                app:tint="@color/text_tertiary" />
+
+            <TextView
+                android:id="@+id/emptyTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_12"
+                android:text="@string/no_transactions"
+                android:textAppearance="@style/TextAppearance.PocketLedger.Section" />
+
+            <TextView
+                android:id="@+id/emptyHint"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_4"
+                android:text="@string/no_transactions_hint"
+                android:textAppearance="@style/TextAppearance.PocketLedger.Caption"
+                android:gravity="center" />
+
+            <Button
+                android:id="@+id/emptyResetButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_16"
+                android:background="?attr/selectableItemBackground"
+                android:paddingHorizontal="@dimen/space_16"
+                android:paddingVertical="@dimen/space_8"
+                android:text="@string/reset_filters"
+                android:textAppearance="@style/TextAppearance.PocketLedger.Label"
+                android:textColor="@color/primary_green"
+                android:visibility="gone" />
+        </LinearLayout>
     </LinearLayout>
 </LinearLayout>

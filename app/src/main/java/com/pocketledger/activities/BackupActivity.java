@@ -30,6 +30,7 @@ public class BackupActivity extends AppCompatActivity {
 
     private static final DateTimeFormatter FILE_STAMP =
             DateTimeFormatter.ofPattern("yyyyMMdd-HHmm");
+    private static final int MAX_RESTORE_BYTES = 10 * 1024 * 1024;
 
     private TextView lastBackup;
     private final ActivityResultLauncher<String> createJson =
@@ -86,18 +87,23 @@ public class BackupActivity extends AppCompatActivity {
             finish();
             return;
         }
+        final android.content.Context appContext = getApplicationContext();
         AppExecutors.io().execute(() -> {
             try {
-                String json = BackupManager.exportJson(this, session.userId);
+                String json = BackupManager.exportJson(appContext, session.userId);
                 write(uri, json.getBytes(StandardCharsets.UTF_8));
                 AppExecutors.main(() -> {
+                    if (isFinishing() || isDestroyed()) return;
                     Prefs.setLastBackupAt(this, DateUtils.nowIso());
                     updateLastBackup();
                     Toast.makeText(this, R.string.export_complete, Toast.LENGTH_LONG).show();
                 });
             } catch (Exception e) {
-                AppExecutors.main(() -> Toast.makeText(this, R.string.export_failed,
-                        Toast.LENGTH_LONG).show());
+                AppExecutors.main(() -> {
+                    if (!isFinishing() && !isDestroyed()) {
+                        Toast.makeText(this, R.string.export_failed, Toast.LENGTH_LONG).show();
+                    }
+                });
             }
         });
     }
@@ -108,15 +114,22 @@ public class BackupActivity extends AppCompatActivity {
             finish();
             return;
         }
+        final android.content.Context appContext = getApplicationContext();
         AppExecutors.io().execute(() -> {
             try {
-                String csv = BackupManager.exportTransactionsCsv(this, session.userId);
+                String csv = BackupManager.exportTransactionsCsv(appContext, session.userId);
                 write(uri, csv.getBytes(StandardCharsets.UTF_8));
-                AppExecutors.main(() -> Toast.makeText(this, R.string.export_complete,
-                        Toast.LENGTH_LONG).show());
+                AppExecutors.main(() -> {
+                    if (!isFinishing() && !isDestroyed()) {
+                        Toast.makeText(this, R.string.export_complete, Toast.LENGTH_LONG).show();
+                    }
+                });
             } catch (Exception e) {
-                AppExecutors.main(() -> Toast.makeText(this, R.string.export_failed,
-                        Toast.LENGTH_LONG).show());
+                AppExecutors.main(() -> {
+                    if (!isFinishing() && !isDestroyed()) {
+                        Toast.makeText(this, R.string.export_failed, Toast.LENGTH_LONG).show();
+                    }
+                });
             }
         });
     }
@@ -146,18 +159,25 @@ public class BackupActivity extends AppCompatActivity {
             finish();
             return;
         }
+        final android.content.Context appContext = getApplicationContext();
         AppExecutors.io().execute(() -> {
             try {
                 String json = read(uri);
-                int imported = BackupManager.restoreJson(this, session.userId, json);
+                int imported = BackupManager.restoreJson(appContext, session.userId, json);
                 if (imported > 0) {
-                    WorkerScheduler.requestImmediateSync(this);
+                    WorkerScheduler.requestImmediateSync(appContext);
                 }
-                AppExecutors.main(() -> Toast.makeText(this, R.string.restore_complete,
-                        Toast.LENGTH_LONG).show());
+                AppExecutors.main(() -> {
+                    if (!isFinishing() && !isDestroyed()) {
+                        Toast.makeText(this, R.string.restore_complete, Toast.LENGTH_LONG).show();
+                    }
+                });
             } catch (Exception e) {
-                AppExecutors.main(() -> Toast.makeText(this, R.string.restore_failed,
-                        Toast.LENGTH_LONG).show());
+                AppExecutors.main(() -> {
+                    if (!isFinishing() && !isDestroyed()) {
+                        Toast.makeText(this, R.string.restore_failed, Toast.LENGTH_LONG).show();
+                    }
+                });
             }
         });
     }
@@ -170,7 +190,12 @@ public class BackupActivity extends AppCompatActivity {
             ByteArrayOutputStream output = new ByteArrayOutputStream();
             byte[] buffer = new byte[8192];
             int read;
+            int total = 0;
             while ((read = input.read(buffer)) != -1) {
+                total += read;
+                if (total > MAX_RESTORE_BYTES) {
+                    throw new IllegalStateException("Backup file is too large.");
+                }
                 output.write(buffer, 0, read);
             }
             return output.toString(StandardCharsets.UTF_8.name());

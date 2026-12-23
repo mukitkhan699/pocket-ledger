@@ -2,6 +2,8 @@ package com.pocketledger.utils;
 
 import android.content.Context;
 
+import com.pocketledger.R;
+
 import androidx.appcompat.app.AppCompatDelegate;
 
 public final class ThemeUtils {
@@ -23,14 +25,13 @@ public final class ThemeUtils {
         }
     }
 
-    public static String label(String theme) {
-        switch (theme) {
-            case Constants.THEME_LIGHT:
-                return "Light";
-            case Constants.THEME_SYSTEM:
-                return "System";
-            default:
-                return "Dark";
+    public static String label(Context context, String theme) {
+        if (Constants.THEME_LIGHT.equals(theme)) {
+            return context.getString(R.string.theme_light);
         }
+        if (Constants.THEME_SYSTEM.equals(theme)) {
+            return context.getString(R.string.theme_system);
+        }
+        return context.getString(R.string.theme_dark);
     }
 }

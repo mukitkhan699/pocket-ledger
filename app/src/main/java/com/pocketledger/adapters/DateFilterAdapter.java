@@ -32,6 +32,18 @@ public class DateFilterAdapter extends RecyclerView.Adapter<DateFilterAdapter.Da
         return dates[selectedPosition];
     }
 
+    public void setSelectedFilter(String filter) {
+        for (int i = 0; i < dates.length; i++) {
+            if (dates[i].equals(filter)) {
+                if (selectedPosition != i) {
+                    selectedPosition = i;
+                    notifyDataSetChanged();
+                }
+                return;
+            }
+        }
+    }
+
     @NonNull
     @Override
     public DateFilterViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
@@ -46,12 +58,16 @@ public class DateFilterAdapter extends RecyclerView.Adapter<DateFilterAdapter.Da
         holder.chip.setChecked(position == selectedPosition);
         holder.chip.setOnClickListener(v -> {
             int adapterPosition = holder.getAdapterPosition();
-            if (adapterPosition != RecyclerView.NO_POSITION && adapterPosition != selectedPosition) {
+            if (adapterPosition == RecyclerView.NO_POSITION) {
+                return;
+            }
+            boolean changed = adapterPosition != selectedPosition;
+            if (changed) {
                 selectedPosition = adapterPosition;
                 notifyDataSetChanged();
-                if (listener != null) {
-                    listener.onDateFilterSelected(adapterPosition, dates[adapterPosition]);
-                }
+            }
+            if ((changed || "Custom".equals(dates[adapterPosition])) && listener != null) {
+                listener.onDateFilterSelected(adapterPosition, dates[adapterPosition]);
             }
         });
     }

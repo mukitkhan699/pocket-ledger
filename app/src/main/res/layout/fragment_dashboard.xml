@@ -7,7 +7,7 @@
     android:background="@color/background"
     android:orientation="vertical">
 
-    <!-- Header with Logo, Title, Notification Icon -->
+    <!-- Header: avatar, greeting, name, date, settings -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -16,59 +16,62 @@
         android:gravity="center_vertical"
         android:layout_marginTop="@dimen/space_4">
 
+        <TextView
+            android:id="@+id/avatar"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@drawable/bg_icon_circle_accent"
+            android:gravity="center"
+            android:textColor="@color/on_accent_soft"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_10"
             android:layout_weight="1"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
+            android:orientation="vertical">
 
             <TextView
-                android:id="@+id/avatar"
-                android:layout_width="32dp"
-                android:layout_height="32dp"
-                android:background="@drawable/bg_icon_circle"
-                android:gravity="center"
-                android:textColor="@color/primary_green"
-                android:textSize="14sp"
-                android:textStyle="bold" />
-
-            <LinearLayout
-                android:layout_width="0dp"
+                android:id="@+id/greetingText"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/space_8"
-                android:layout_weight="1"
-                android:orientation="vertical">
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Good morning"
+                android:textAppearance="@style/TextAppearance.PocketLedger.Caption"
+                android:textColor="@color/text_secondary" />
 
-                <TextView
-                    android:id="@+id/greetingText"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:ellipsize="end"
-                    android:maxLines="1"
-                    android:text="Good morning"
-                    android:textAppearance="@style/TextAppearance.PocketLedger.Caption"
-                    android:textColor="@color/text_secondary" />
+            <TextView
+                android:id="@+id/userName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Friend"
+                android:textAppearance="@style/TextAppearance.PocketLedger.BodyMedium"
+                android:textColor="@color/text_primary" />
 
-                <TextView
-                    android:id="@+id/userName"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:ellipsize="end"
-                    android:maxLines="1"
-                    android:text="Friend"
-                    android:textAppearance="@style/TextAppearance.PocketLedger.BodyMedium"
-                    android:textColor="@color/text_primary" />
-            </LinearLayout>
+            <TextView
+                android:id="@+id/headerDate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_2"
+                android:textAppearance="@style/TextAppearance.PocketLedger.Caption"
+                android:textColor="@color/text_tertiary"
+                tools:text="23 Dec 2026" />
         </LinearLayout>
 
         <ImageButton
-            android:id="@+id/notificationIcon"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:id="@+id/settingsIcon"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="@drawable/bg_toolbar_icon"
-            android:src="@drawable/ic_notifications"
-            android:contentDescription="@string/notifications"
+            android:contentDescription="@string/settings"
+            android:padding="12dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_settings"
             app:tint="@color/text_primary" />
     </LinearLayout>
 
@@ -118,13 +121,12 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_20" />
 
-            <!-- Net Worth Card -->
+            <!-- Balance Hero Card -->
             <com.google.android.material.card.MaterialCardView
                 style="@style/Widget.PocketLedger.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_20"
-                android:backgroundTint="@color/surface_elevated">
+                android:layout_marginTop="@dimen/space_20">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -142,18 +144,20 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="Net worth"
-                            android:textAppearance="@style/TextAppearance.PocketLedger.Section" />
-
-                        <TextView
-                            android:id="@+id/netWorthChange"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="@dimen/space_8"
-                            android:ellipsize="end"
-                            android:maxLines="1"
+                            android:text="Total balance"
                             android:textAppearance="@style/TextAppearance.PocketLedger.Caption"
                             android:textColor="@color/text_secondary" />
+
+                        <ImageButton
+                            android:id="@+id/balanceToggleIcon"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:background="@drawable/bg_toolbar_icon"
+                            android:contentDescription="@string/hide_balance"
+                            android:padding="12dp"
+                            android:scaleType="centerInside"
+                            android:src="@drawable/ic_eye"
+                            app:tint="@color/text_primary" />
                     </LinearLayout>
 
                     <TextView
@@ -161,12 +165,12 @@
                         style="@style/Widget.PocketLedger.AmountText.Large"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/space_12"
+                        android:layout_marginTop="@dimen/space_8"
                         android:textAppearance="@style/TextAppearance.PocketLedger.AmountLarge"
                         android:textColor="@color/balance_text"
                         android:text="৳0.00" />
 
-                    <!-- Line Chart View -->
+                    <!-- Trend chart container -->
                     <com.google.android.material.card.MaterialCardView
                         android:layout_width="match_parent"
                         android:layout_height="@dimen/dashboard_chart_height"
@@ -200,7 +204,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="This month"
+                                android:text="Monthly net"
                                 android:textAppearance="@style/TextAppearance.PocketLedger.Caption"
                                 android:textColor="@color/text_secondary" />
 
@@ -216,7 +220,7 @@
 
                         <View
                             android:layout_width="1dp"
-                            android:layout_height="40dp"
+                            android:layout_height="32dp"
                             android:background="@color/divider" />
 
                         <LinearLayout
@@ -244,323 +248,394 @@
                                 android:textColor="@color/text_primary" />
                         </LinearLayout>
                     </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_12"
+                        android:orientation="horizontal"
+                        android:gravity="center">
+
+                        <TextView
+                            android:id="@+id/netWorthChange"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/space_8"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:textAppearance="@style/TextAppearance.PocketLedger.Caption"
+                            android:textColor="@color/text_secondary" />
+                    </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Metric Cards (responsive 2/3 column grid) -->
-            <android.widget.GridLayout
-                android:id="@+id/metricGrid"
+            <!-- Financial Statistics -->
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_20"
-                android:columnCount="2"
-                android:useDefaultMargins="false">
+                android:orientation="vertical"
+                android:layout_marginTop="@dimen/space_20">
 
-                <!-- Total Balance Card -->
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/metricBalanceCard"
-                    style="@style/Widget.PocketLedger.Card.Inset"
-                    android:layout_width="0dp"
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_columnWeight="1"
-                    android:backgroundTint="@color/surface_elevated">
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
-                    <LinearLayout
-                        android:layout_width="match_parent"
+                    <TextView
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="@dimen/dashboard_metric_padding">
+                        android:layout_weight="1"
+                        android:text="Financial statistics"
+                        android:textAppearance="@style/TextAppearance.PocketLedger.Section" />
 
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal">
-
-                            <ImageView
-                                android:layout_width="28dp"
-                                android:layout_height="28dp"
-                                android:src="@drawable/ic_account_balance"
-                                android:contentDescription="Total Balance"
-                                app:tint="@color/primary_green" />
-
-                            <TextView
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="@dimen/space_8"
-                                android:layout_weight="1"
-                                android:ellipsize="end"
-                                android:maxLines="1"
-                                android:text="Total Balance"
-                                android:textAppearance="@style/TextAppearance.PocketLedger.BodyMedium" />
-                        </LinearLayout>
-
-                        <TextView
-                            android:id="@+id/totalBalanceCard"
-                            style="@style/Widget.PocketLedger.AmountText.Large"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/space_12"
-                            android:text="৳0.00"
-                            android:textAppearance="@style/TextAppearance.PocketLedger.AmountLarge"
-                            android:textColor="@color/balance_text" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-                <!-- Monthly Net Card -->
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/metricMonthlyCard"
-                    style="@style/Widget.PocketLedger.Card.Inset"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_columnWeight="1"
-                    android:backgroundTint="@color/surface_elevated">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
+                    <TextView
+                        android:id="@+id/statisticsPeriodLabel"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="@dimen/dashboard_metric_padding">
+                        android:textAppearance="@style/TextAppearance.PocketLedger.Caption"
+                        android:textColor="@color/text_secondary"
+                        tools:text="November 2026" />
+                </LinearLayout>
 
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal">
-
-                            <ImageView
-                                android:layout_width="28dp"
-                                android:layout_height="28dp"
-                                android:src="@drawable/ic_trending_up"
-                                android:contentDescription="Monthly Net"
-                                app:tint="@color/savings" />
-
-                            <TextView
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_marginStart="@dimen/space_8"
-                                android:layout_weight="1"
-                                android:ellipsize="end"
-                                android:maxLines="1"
-                                android:text="Monthly Net"
-                                android:textAppearance="@style/TextAppearance.PocketLedger.BodyMedium" />
-                        </LinearLayout>
-
-                        <TextView
-                            android:id="@+id/monthlyNetCard"
-                            style="@style/Widget.PocketLedger.AmountText.Large"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/space_12"
-                            android:text="৳0.00"
-                            android:textAppearance="@style/TextAppearance.PocketLedger.AmountLarge"
-                            android:textColor="@color/balance_text" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-                <!-- Loan Net Card -->
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/metricLoanCard"
-                    style="@style/Widget.PocketLedger.Card.Inset"
-                    android:layout_width="0dp"
+                <android.widget.GridLayout
+                    android:id="@+id/metricGrid"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_columnSpan="2"
-                    android:layout_columnWeight="1"
                     android:layout_marginTop="@dimen/space_12"
-                    android:backgroundTint="@color/surface_elevated">
+                    android:columnCount="2"
+                    android:useDefaultMargins="false">
 
-                    <LinearLayout
-                        android:layout_width="match_parent"
+                    <!-- Total Balance Card -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/metricBalanceCard"
+                        style="@style/Widget.PocketLedger.Card.Inset"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="@dimen/dashboard_metric_padding">
+                        android:layout_columnWeight="1"
+                        android:backgroundTint="@color/surface_elevated">
 
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal">
+                            android:orientation="vertical"
+                            android:padding="@dimen/dashboard_metric_padding">
 
-                            <ImageView
-                                android:layout_width="28dp"
-                                android:layout_height="28dp"
-                                android:src="@drawable/ic_handshake"
-                                android:contentDescription="Loan Net"
-                                app:tint="@color/investment" />
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <ImageView
+                                    android:layout_width="24dp"
+                                    android:layout_height="24dp"
+                                    android:src="@drawable/ic_account_balance"
+                                    android:contentDescription="Total Balance"
+                                    app:tint="@color/primary_green" />
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="@dimen/space_8"
+                                    android:layout_weight="1"
+                                    android:ellipsize="end"
+                                    android:maxLines="1"
+                                    android:text="Total Balance"
+                                    android:textAppearance="@style/TextAppearance.PocketLedger.BodyMedium" />
+                            </LinearLayout>
 
                             <TextView
-                                android:layout_width="0dp"
+                                android:id="@+id/totalBalanceCard"
+                                style="@style/Widget.PocketLedger.AmountText.Large"
+                                android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_marginStart="@dimen/space_8"
-                                android:layout_weight="1"
-                                android:ellipsize="end"
-                                android:maxLines="1"
-                                android:text="Loan Net"
-                                android:textAppearance="@style/TextAppearance.PocketLedger.BodyMedium" />
+                                android:layout_marginTop="@dimen/space_8"
+                                android:text="৳0.00"
+                                android:textAppearance="@style/TextAppearance.PocketLedger.AmountLarge"
+                                android:textColor="@color/balance_text" />
                         </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
 
-                        <TextView
-                            android:id="@+id/loanNetCard"
-                            style="@style/Widget.PocketLedger.AmountText.Large"
+                    <!-- Monthly Net Card -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/metricMonthlyCard"
+                        style="@style/Widget.PocketLedger.Card.Inset"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_columnWeight="1"
+                        android:backgroundTint="@color/surface_elevated">
+
+                        <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/space_12"
-                            android:text="৳0.00"
-                            android:textAppearance="@style/TextAppearance.PocketLedger.AmountLarge"
-                            android:textColor="@color/balance_text" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-            </android.widget.GridLayout>
+                            android:orientation="vertical"
+                            android:padding="@dimen/dashboard_metric_padding">
 
-            <!-- Income/Expense Summary Cards with Charts -->
-            <android.widget.GridLayout
-                android:id="@+id/incomeExpenseGrid"
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <ImageView
+                                    android:layout_width="24dp"
+                                    android:layout_height="24dp"
+                                    android:src="@drawable/ic_trending_up"
+                                    android:contentDescription="Monthly Net"
+                                    app:tint="@color/savings" />
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="@dimen/space_8"
+                                    android:layout_weight="1"
+                                    android:ellipsize="end"
+                                    android:maxLines="1"
+                                    android:text="Monthly Net"
+                                    android:textAppearance="@style/TextAppearance.PocketLedger.BodyMedium" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:id="@+id/monthlyNetCard"
+                                style="@style/Widget.PocketLedger.AmountText.Large"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/space_8"
+                                android:text="৳0.00"
+                                android:textAppearance="@style/TextAppearance.PocketLedger.AmountLarge"
+                                android:textColor="@color/balance_text" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- Loan Net Card -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/metricLoanCard"
+                        style="@style/Widget.PocketLedger.Card.Inset"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_columnSpan="2"
+                        android:layout_columnWeight="1"
+                        android:layout_marginTop="@dimen/space_10"
+                        android:backgroundTint="@color/surface_elevated">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="@dimen/dashboard_metric_padding">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <ImageView
+                                    android:layout_width="24dp"
+                                    android:layout_height="24dp"
+                                    android:src="@drawable/ic_handshake"
+                                    android:contentDescription="Loan Net"
+                                    app:tint="@color/investment" />
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="@dimen/space_8"
+                                    android:layout_weight="1"
+                                    android:ellipsize="end"
+                                    android:maxLines="1"
+                                    android:text="Loan Net"
+                                    android:textAppearance="@style/TextAppearance.PocketLedger.BodyMedium" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:id="@+id/loanNetCard"
+                                style="@style/Widget.PocketLedger.AmountText.Large"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/space_8"
+                                android:text="৳0.00"
+                                android:textAppearance="@style/TextAppearance.PocketLedger.AmountLarge"
+                                android:textColor="@color/balance_text" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+                </android.widget.GridLayout>
+            </LinearLayout>
+
+            <!-- Income/Expense Cards -->
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_20"
-                android:columnCount="2"
-                android:useDefaultMargins="false">
+                android:orientation="vertical"
+                android:layout_marginTop="@dimen/space_20">
 
-                <!-- Income Card -->
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/incomeCard"
-                    style="@style/Widget.PocketLedger.Card.Inset"
-                    android:layout_width="0dp"
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_columnWeight="1"
-                    android:backgroundTint="@color/surface_elevated">
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
-                    <LinearLayout
-                        android:layout_width="match_parent"
+                    <TextView
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="@dimen/dashboard_metric_padding">
+                        android:layout_weight="1"
+                        android:text="Income &amp; Expenses"
+                        android:textAppearance="@style/TextAppearance.PocketLedger.Section" />
+
+                    <TextView
+                        android:id="@+id/incomeExpensePeriodLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.PocketLedger.Caption"
+                        android:textColor="@color/text_secondary" />
+                </LinearLayout>
+
+                <android.widget.GridLayout
+                    android:id="@+id/incomeExpenseGrid"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_12"
+                    android:columnCount="2"
+                    android:useDefaultMargins="false">
+
+                    <!-- Income Card -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/incomeCard"
+                        style="@style/Widget.PocketLedger.Card.Inset"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_columnWeight="1"
+                        android:backgroundTint="@color/surface_elevated">
 
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal">
+                            android:orientation="vertical"
+                            android:padding="@dimen/dashboard_metric_padding">
 
-                            <ImageView
-                                android:layout_width="24dp"
-                                android:layout_height="24dp"
-                                android:src="@drawable/ic_income"
-                                android:contentDescription="Income"
-                                app:tint="@color/income" />
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <ImageView
+                                    android:layout_width="24dp"
+                                    android:layout_height="24dp"
+                                    android:src="@drawable/ic_income"
+                                    android:contentDescription="Income"
+                                    app:tint="@color/income" />
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="@dimen/space_8"
+                                    android:layout_weight="1"
+                                    android:ellipsize="end"
+                                    android:maxLines="1"
+                                    android:text="Income"
+                                    android:textAppearance="@style/TextAppearance.PocketLedger.BodyMedium" />
+                            </LinearLayout>
 
                             <TextView
-                                android:layout_width="0dp"
+                                android:id="@+id/incomeAmount"
+                                style="@style/Widget.PocketLedger.AmountText.Large"
+                                android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_marginStart="@dimen/space_8"
-                                android:layout_weight="1"
+                                android:layout_marginTop="@dimen/space_8"
+                                android:text="৳0.00"
+                                android:textAppearance="@style/TextAppearance.PocketLedger.AmountLarge"
+                                android:textColor="@color/income" />
+
+                            <FrameLayout
+                                android:id="@+id/incomeChartContainer"
+                                android:layout_width="match_parent"
+                                android:layout_height="@dimen/dashboard_mini_chart_height"
+                                android:layout_marginTop="@dimen/space_10" />
+
+                            <TextView
+                                android:id="@+id/incomeMonthLabel"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/space_6"
                                 android:ellipsize="end"
                                 android:maxLines="1"
-                                android:text="Income"
-                                android:textAppearance="@style/TextAppearance.PocketLedger.BodyMedium" />
+                                android:textAppearance="@style/TextAppearance.PocketLedger.Caption"
+                                android:textColor="@color/text_secondary" />
                         </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
 
-                        <TextView
-                            android:id="@+id/incomeAmount"
-                            style="@style/Widget.PocketLedger.AmountText.Large"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/space_12"
-                            android:text="৳0.00"
-                            android:textAppearance="@style/TextAppearance.PocketLedger.AmountLarge"
-                            android:textColor="@color/income" />
-
-                        <!-- Monthly Bar Chart -->
-                        <FrameLayout
-                            android:id="@+id/incomeChartContainer"
-                            android:layout_width="match_parent"
-                            android:layout_height="@dimen/dashboard_mini_chart_height"
-                            android:layout_marginTop="@dimen/space_12" />
-
-                        <TextView
-                            android:id="@+id/incomeMonthLabel"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/space_8"
-                            android:ellipsize="end"
-                            android:maxLines="1"
-                            android:text="This month"
-                            android:textAppearance="@style/TextAppearance.PocketLedger.Caption"
-                            android:textColor="@color/text_secondary" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-                <!-- Expense Card -->
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/expenseCard"
-                    style="@style/Widget.PocketLedger.Card.Inset"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_columnWeight="1"
-                    android:backgroundTint="@color/surface_elevated">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
+                    <!-- Expense Card -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/expenseCard"
+                        style="@style/Widget.PocketLedger.Card.Inset"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="@dimen/dashboard_metric_padding">
+                        android:layout_columnWeight="1"
+                        android:backgroundTint="@color/surface_elevated">
 
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal">
+                            android:orientation="vertical"
+                            android:padding="@dimen/dashboard_metric_padding">
 
-                            <ImageView
-                                android:layout_width="24dp"
-                                android:layout_height="24dp"
-                                android:src="@drawable/ic_expense"
-                                android:contentDescription="Expense"
-                                app:tint="@color/expense" />
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <ImageView
+                                    android:layout_width="24dp"
+                                    android:layout_height="24dp"
+                                    android:src="@drawable/ic_expense"
+                                    android:contentDescription="Expense"
+                                    app:tint="@color/expense" />
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="@dimen/space_8"
+                                    android:layout_weight="1"
+                                    android:ellipsize="end"
+                                    android:maxLines="1"
+                                    android:text="Expense"
+                                    android:textAppearance="@style/TextAppearance.PocketLedger.BodyMedium" />
+                            </LinearLayout>
 
                             <TextView
-                                android:layout_width="0dp"
+                                android:id="@+id/expenseAmount"
+                                style="@style/Widget.PocketLedger.AmountText.Large"
+                                android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_marginStart="@dimen/space_8"
-                                android:layout_weight="1"
+                                android:layout_marginTop="@dimen/space_8"
+                                android:text="৳0.00"
+                                android:textAppearance="@style/TextAppearance.PocketLedger.AmountLarge"
+                                android:textColor="@color/expense" />
+
+                            <FrameLayout
+                                android:id="@+id/expenseChartContainer"
+                                android:layout_width="match_parent"
+                                android:layout_height="@dimen/dashboard_mini_chart_height"
+                                android:layout_marginTop="@dimen/space_10" />
+
+                            <TextView
+                                android:id="@+id/expenseMonthLabel"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/space_6"
                                 android:ellipsize="end"
                                 android:maxLines="1"
-                                android:text="Expense"
-                                android:textAppearance="@style/TextAppearance.PocketLedger.BodyMedium" />
+                                android:textAppearance="@style/TextAppearance.PocketLedger.Caption"
+                                android:textColor="@color/text_secondary" />
                         </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+                </android.widget.GridLayout>
+            </LinearLayout>
 
-                        <TextView
-                            android:id="@+id/expenseAmount"
-                            style="@style/Widget.PocketLedger.AmountText.Large"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/space_12"
-                            android:text="৳0.00"
-                            android:textAppearance="@style/TextAppearance.PocketLedger.AmountLarge"
-                            android:textColor="@color/expense" />
-
-                        <!-- Monthly Bar Chart -->
-                        <FrameLayout
-                            android:id="@+id/expenseChartContainer"
-                            android:layout_width="match_parent"
-                            android:layout_height="@dimen/dashboard_mini_chart_height"
-                            android:layout_marginTop="@dimen/space_12" />
-
-                        <TextView
-                            android:id="@+id/expenseMonthLabel"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/space_8"
-                            android:ellipsize="end"
-                            android:maxLines="1"
-                            android:text="This month"
-                            android:textAppearance="@style/TextAppearance.PocketLedger.Caption"
-                            android:textColor="@color/text_secondary" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-            </android.widget.GridLayout>
-
-            <!-- Trends Chart (shown only for Trends segment) -->
+            <!-- Trends Chart -->
             <LinearLayout
                 android:id="@+id/trendsChartSection"
                 android:layout_width="match_parent"
@@ -728,86 +803,86 @@
                     android:orientation="vertical"
                     android:padding="@dimen/space_16">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Monthly Savings Summary"
-                    android:textAppearance="@style/TextAppearance.PocketLedger.Section" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Monthly Savings Summary"
+                        android:textAppearance="@style/TextAppearance.PocketLedger.Section" />
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/space_12"
-                    android:orientation="horizontal">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_12"
+                        android:orientation="horizontal">
 
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Saved"
-                    android:textAppearance="@style/TextAppearance.PocketLedger.Caption" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Saved"
+                                android:textAppearance="@style/TextAppearance.PocketLedger.Caption" />
 
-                <TextView
-                    android:id="@+id/savedAmount"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/space_4"
-                    android:text="৳0.00"
-                    android:textAppearance="@style/TextAppearance.PocketLedger.Amount"
-                    android:textColor="@color/primary_green" />
+                            <TextView
+                                android:id="@+id/savedAmount"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/space_4"
+                                android:text="৳0.00"
+                                android:textAppearance="@style/TextAppearance.PocketLedger.Amount"
+                                android:textColor="@color/primary_green" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:gravity="end">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Target"
+                                android:textAppearance="@style/TextAppearance.PocketLedger.Caption"
+                                android:textColor="@color/text_secondary" />
+
+                            <TextView
+                                android:id="@+id/savingsTarget"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/space_4"
+                                android:text="৳0.00"
+                                android:textAppearance="@style/TextAppearance.PocketLedger.Amount"
+                                android:textColor="@color/text_primary" />
+                        </LinearLayout>
                     </LinearLayout>
 
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical"
-                    android:gravity="end">
+                    <com.google.android.material.progressindicator.LinearProgressIndicator
+                        android:id="@+id/savingsProgress"
+                        android:layout_width="match_parent"
+                        android:layout_height="6dp"
+                        android:layout_marginTop="@dimen/space_10"
+                        android:progress="0"
+                        android:backgroundTint="@color/surface_alt"
+                        android:progressTint="@color/primary_green" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Target"
-                    android:textAppearance="@style/TextAppearance.PocketLedger.Caption"
-                    android:textColor="@color/text_secondary" />
-
-                <TextView
-                    android:id="@+id/savingsTarget"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/space_4"
-                    android:text="৳5,000.00"
-                    android:textAppearance="@style/TextAppearance.PocketLedger.Amount"
-                    android:textColor="@color/text_primary" />
+                    <TextView
+                        android:id="@+id/savingsProgressText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_6"
+                        android:text="No income in period"
+                        android:textAppearance="@style/TextAppearance.PocketLedger.Caption"
+                        android:textColor="@color/text_secondary" />
                 </LinearLayout>
-            </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
-                <com.google.android.material.progressindicator.LinearProgressIndicator
-                    android:id="@+id/savingsProgress"
-                    android:layout_width="match_parent"
-                    android:layout_height="8dp"
-                    android:layout_marginTop="@dimen/space_12"
-                    android:progress="30"
-                    android:backgroundTint="@color/surface_alt"
-                    android:progressTint="@color/primary_green" />
-
-                <TextView
-                    android:id="@+id/savingsProgressText"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/space_8"
-                    android:text="30% of target"
-                    android:textAppearance="@style/TextAppearance.PocketLedger.Caption"
-                    android:textColor="@color/primary_green" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-            <!-- Quick-add Transaction Button (FAB) -->
+            <!-- Quick-add Transaction Button -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/quickAddButton"
                 style="@style/Widget.PocketLedger.Button.Primary"

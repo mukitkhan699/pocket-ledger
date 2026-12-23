@@ -47,8 +47,6 @@ public final class CategoryIcons {
                 return R.drawable.ic_repayment;
             case "loan":
                 return R.drawable.ic_loan;
-            case "meal":
-                return R.drawable.ic_restaurant_menu;
             default:
                 return R.drawable.ic_other;
         }

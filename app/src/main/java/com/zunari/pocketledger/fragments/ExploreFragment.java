@@ -76,7 +76,7 @@ public class ExploreFragment extends Fragment {
                              @Nullable Bundle savedInstanceState) {
         rootView = inflater.inflate(R.layout.fragment_explore, container, false);
         viewGeneration++;
-        adapter = new InsightAdapter(requireContext(), this::onInsightClick);
+        adapter = new InsightAdapter(this::onInsightClick);
 
         bindViews();
         setupCategoryTabs();

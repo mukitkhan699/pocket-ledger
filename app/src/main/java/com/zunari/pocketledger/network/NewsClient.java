@@ -2,6 +2,7 @@ package com.zunari.pocketledger.network;
 
 import com.zunari.pocketledger.models.Article;
 import com.zunari.pocketledger.utils.ArticleUrls;
+import com.zunari.pocketledger.utils.FeedDateParser;
 
 import org.xml.sax.Attributes;
 import org.xml.sax.InputSource;

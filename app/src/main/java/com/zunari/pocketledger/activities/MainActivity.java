@@ -19,6 +19,7 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.snackbar.Snackbar;
 import com.zunari.pocketledger.R;
 import com.zunari.pocketledger.fragments.DashboardFragment;
+import com.zunari.pocketledger.fragments.ExploreFragment;
 import com.zunari.pocketledger.fragments.SettingsFragment;
 import com.zunari.pocketledger.fragments.ToolsFragment;
 import com.zunari.pocketledger.fragments.TransactionsFragment;
@@ -109,6 +110,9 @@ public class MainActivity extends AppCompatActivity {
         if (itemId == R.id.nav_transactions) {
             fragment = new TransactionsFragment();
             tag = "transactions";
+        } else if (itemId == R.id.nav_explore) {
+            fragment = new ExploreFragment();
+            tag = "explore";
         } else if (itemId == R.id.nav_tools) {
             fragment = new ToolsFragment();
             tag = "tools";
@@ -138,7 +142,8 @@ public class MainActivity extends AppCompatActivity {
         if (fabAddTransaction == null) {
             return;
         }
-        fabAddTransaction.setVisibility(View.VISIBLE);
+        fabAddTransaction.setVisibility(
+                itemId == R.id.nav_explore ? View.GONE : View.VISIBLE);
     }
 
     public void openTransactions() {

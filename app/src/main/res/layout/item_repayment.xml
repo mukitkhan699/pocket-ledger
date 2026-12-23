@@ -1,25 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:paddingVertical="@dimen/list_item_padding">
+    android:paddingStart="14dp"
+    android:paddingTop="12dp"
+    android:paddingEnd="14dp"
+    android:paddingBottom="12dp"
+    android:background="@drawable/bg_pl_wide_row">
 
     <ImageView
-        android:layout_width="@dimen/list_action_size"
-        android:layout_height="@dimen/list_action_size"
-        android:background="@drawable/bg_icon_circle_income"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="@drawable/bg_pl_category_chip"
         android:contentDescription="@string/repayments"
-        android:padding="@dimen/space_8"
+        android:scaleType="centerInside"
         android:src="@drawable/ic_repayment"
-        app:tint="@color/income" />
+        app:tint="#10e89d" />
 
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/space_10"
+        android:layout_marginStart="12dp"
         android:layout_weight="1"
         android:orientation="vertical">
 
@@ -29,35 +32,37 @@
             android:layout_height="wrap_content"
             android:ellipsize="end"
             android:maxLines="1"
-            android:textAppearance="@style/TextAppearance.PocketLedger.BodyMedium" />
+            android:textAppearance="@style/TextAppearance.PocketLedger.TransactionTitle"
+            android:textColor="#f5f7fb" />
 
         <TextView
             android:id="@+id/repaymentNotes"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
             android:ellipsize="end"
             android:maxLines="1"
-            android:textAppearance="@style/TextAppearance.PocketLedger.Caption" />
+            android:textAppearance="@style/TextAppearance.PocketLedger.TransactionSubtitle"
+            android:textColor="#9aa8b8" />
     </LinearLayout>
 
     <TextView
         android:id="@+id/repaymentAmount"
-        style="@style/Widget.PocketLedger.AmountText"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/space_8"
+        android:layout_marginStart="8dp"
         android:maxWidth="@dimen/list_amount_max_width"
         android:textAppearance="@style/TextAppearance.PocketLedger.Amount"
-        android:textColor="@color/income" />
+        android:textColor="#10e89d" />
 
     <ImageButton
         android:id="@+id/repaymentDelete"
-        android:layout_width="@dimen/list_action_size"
-        android:layout_height="@dimen/list_action_size"
-        android:layout_marginStart="@dimen/space_6"
-        android:background="?attr/selectableItemBackgroundBorderless"
+        android:layout_width="39dp"
+        android:layout_height="39dp"
+        android:layout_marginStart="8dp"
+        android:background="@android:color/transparent"
         android:contentDescription="@string/content_description_delete"
-        android:padding="@dimen/space_8"
+        android:padding="@dimen/list_icon_padding"
         android:src="@drawable/ic_delete"
-        app:tint="@color/text_tertiary" />
+        app:tint="#ff646c" />
 </LinearLayout>

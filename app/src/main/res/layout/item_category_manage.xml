@@ -1,26 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:paddingVertical="@dimen/space_10">
+    android:paddingStart="14dp"
+    android:paddingTop="12dp"
+    android:paddingEnd="14dp"
+    android:paddingBottom="12dp"
+    android:background="@drawable/bg_pl_wide_row">
 
     <ImageView
         android:id="@+id/categoryIcon"
-        android:layout_width="@dimen/list_icon_size"
-        android:layout_height="@dimen/list_icon_size"
-        android:background="@drawable/bg_icon_circle"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="@drawable/bg_pl_category_chip"
         android:contentDescription="@string/content_description_category_icon"
-        android:padding="@dimen/list_icon_padding"
-        android:src="@drawable/ic_other"
-        app:tint="@color/text_secondary" />
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_category_bangladesh"
+        app:tint="#10e89d" />
 
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/space_12"
+        android:layout_marginStart="14dp"
         android:layout_weight="1"
         android:orientation="vertical">
 
@@ -30,36 +32,40 @@
             android:layout_height="wrap_content"
             android:ellipsize="end"
             android:maxLines="1"
-            android:textAppearance="@style/TextAppearance.PocketLedger.BodyMedium" />
+            android:textAppearance="@style/TextAppearance.PocketLedger.TransactionTitle"
+            android:textColor="#f5f7fb" />
 
         <TextView
             android:id="@+id/categoryMeta"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_2"
+            android:layout_marginTop="3dp"
             android:ellipsize="end"
             android:maxLines="1"
-            android:textAppearance="@style/TextAppearance.PocketLedger.Caption" />
+            android:textAppearance="@style/TextAppearance.PocketLedger.TransactionSubtitle"
+            android:textColor="#9aa8b8" />
     </LinearLayout>
 
     <ImageButton
         android:id="@+id/categoryEdit"
-        android:layout_width="@dimen/list_action_size"
-        android:layout_height="@dimen/list_action_size"
-        android:background="@drawable/bg_toolbar_icon"
+        android:layout_width="39dp"
+        android:layout_height="39dp"
+        android:background="@android:color/transparent"
         android:contentDescription="@string/content_description_edit"
-        android:padding="@dimen/space_8"
+        android:padding="10dp"
+        android:scaleType="centerInside"
         android:src="@drawable/ic_edit"
-        app:tint="@color/text_primary" />
+        app:tint="#9aa8b6" />
 
     <ImageButton
         android:id="@+id/categoryDelete"
-        android:layout_width="@dimen/list_action_size"
-        android:layout_height="@dimen/list_action_size"
-        android:layout_marginStart="@dimen/space_6"
-        android:background="@drawable/bg_toolbar_icon"
+        android:layout_width="39dp"
+        android:layout_height="39dp"
+        android:layout_marginStart="8dp"
+        android:background="@android:color/transparent"
         android:contentDescription="@string/content_description_delete"
-        android:padding="@dimen/space_8"
+        android:padding="10dp"
+        android:scaleType="centerInside"
         android:src="@drawable/ic_delete"
-        app:tint="@color/expense" />
+        app:tint="#ff646c" />
 </LinearLayout>

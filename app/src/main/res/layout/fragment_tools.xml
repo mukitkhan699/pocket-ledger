@@ -3,109 +3,210 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:clipToPadding="false"
+    android:background="@drawable/bg_pl_app"
     android:fillViewport="true"
-    android:padding="@dimen/screen_padding">
+    android:scrollbars="none">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/tools_title"
-            android:textAppearance="@style/TextAppearance.PocketLedger.Title" />
-
-        <com.google.android.material.card.MaterialCardView
-            style="@style/Widget.PocketLedger.Card"
+        <!-- Header -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_16">
+            android:layout_marginStart="14dp"
+            android:layout_marginEnd="14dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="24dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="47dp"
+                android:layout_height="47dp"
+                android:background="@drawable/bg_pl_avatar"
+                android:contentDescription="@string/content_description_profile"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_nav_tools" />
 
             <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/tools_title"
+                    android:textColor="@color/pl_text"
+                    android:textSize="31sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Manage your categories, loans, and financial tools"
+                    android:textColor="#9aa8b8"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- Tools Grid -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="14dp">
+
+            <!-- Categories Card -->
+            <androidx.cardview.CardView
+                android:id="@+id/categoriesRow"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:paddingVertical="@dimen/space_4">
+                android:layout_marginBottom="14dp"
+                android:background="@drawable/bg_pl_money_income"
+                app:cardCornerRadius="21dp"
+                app:cardElevation="0dp"
+                app:cardPreventCornerOverlap="true">
 
                 <LinearLayout
-                    android:id="@+id/categoriesRow"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="?attr/selectableItemBackground"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    style="@style/Widget.PocketLedger.SettingsRow">
+                    android:padding="16dp">
 
                     <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:background="@drawable/bg_pl_category_chip"
                         android:contentDescription="@string/categories"
-                        android:src="@drawable/ic_filter"
-                        app:tint="@color/accent" />
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_category_bangladesh"
+                        app:tint="#10e89d" />
 
-                    <TextView
+                    <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/space_12"
+                        android:layout_marginStart="14dp"
                         android:layout_weight="1"
-                        android:text="@string/categories"
-                        android:textAppearance="@style/TextAppearance.PocketLedger.Body" />
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/categories"
+                            android:textColor="#f5f7fb"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="Manage income &amp; expense categories"
+                            android:textColor="#9aa8b8"
+                            android:textSize="13sp" />
+                    </LinearLayout>
 
                     <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_width="23dp"
+                        android:layout_height="23dp"
+                        android:layout_marginLeft="auto"
                         android:contentDescription="@string/content_description_more"
+                        android:scaleType="centerInside"
                         android:src="@drawable/ic_chevron_right"
-                        app:tint="@color/text_tertiary" />
+                        app:tint="#9aa8b6" />
                 </LinearLayout>
+            </androidx.cardview.CardView>
 
-                <View style="@style/Widget.PocketLedger.Divider" />
+            <!-- Loans Card -->
+            <androidx.cardview.CardView
+                android:id="@+id/loansRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="14dp"
+                android:background="@drawable/bg_pl_money_expense"
+                app:cardCornerRadius="21dp"
+                app:cardElevation="0dp"
+                app:cardPreventCornerOverlap="true">
 
                 <LinearLayout
-                    android:id="@+id/loansRow"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="?attr/selectableItemBackground"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    style="@style/Widget.PocketLedger.SettingsRow">
+                    android:padding="16dp">
 
                     <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:background="@drawable/bg_pl_category_chip"
                         android:contentDescription="@string/loans"
+                        android:scaleType="centerInside"
                         android:src="@drawable/ic_loan"
-                        app:tint="@color/accent" />
+                        app:tint="#ff646c" />
 
-                    <TextView
+                    <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/space_12"
+                        android:layout_marginStart="14dp"
                         android:layout_weight="1"
-                        android:text="@string/loans"
-                        android:textAppearance="@style/TextAppearance.PocketLedger.Body" />
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/loans"
+                            android:textColor="#f5f7fb"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="Track money you borrow &amp; lend"
+                            android:textColor="#9aa8b8"
+                            android:textSize="13sp" />
+                    </LinearLayout>
 
                     <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_width="23dp"
+                        android:layout_height="23dp"
+                        android:layout_marginLeft="auto"
                         android:contentDescription="@string/content_description_more"
+                        android:scaleType="centerInside"
                         android:src="@drawable/ic_chevron_right"
-                        app:tint="@color/text_tertiary" />
+                        app:tint="#9aa8b6" />
                 </LinearLayout>
+            </androidx.cardview.CardView>
 
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
 
-        <TextView
-            android:layout_width="wrap_content"
+        <!-- Coming Soon placeholder -->
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_24"
-            android:text="@string/tools_coming_soon"
-            android:textAppearance="@style/TextAppearance.PocketLedger.CaptionBold"
-            android:textColor="@color/text_secondary" />
+            android:layout_marginStart="14dp"
+            android:layout_marginEnd="14dp"
+            android:layout_marginBottom="24dp"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/tools_coming_soon"
+                android:textAppearance="@style/TextAppearance.PocketLedger.Caption"
+                android:textColor="#9aa8b8" />
+        </LinearLayout>
 
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

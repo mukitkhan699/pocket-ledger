@@ -53,9 +53,9 @@ public class LoanCalculationsTest {
 
     @Test
     public void moneyParsingAndFormattingRoundTrips() {
-        assertEquals(13750L, Money.parseMinor("1,375.00"));
-        assertEquals("৳1,375.00", Money.decimal(13750L));
-        assertEquals("+৳1,375.00", Money.signed(13750L, true));
+        assertEquals(137500L, Money.parseMinor("1,375.00"));
+        assertEquals("1375.00", Money.decimal(137500L));
+        assertEquals("+৳1,375.00", Money.signed(137500L, true));
         assertEquals("-৳500.00", Money.signed(-50000L, false));
     }
 }

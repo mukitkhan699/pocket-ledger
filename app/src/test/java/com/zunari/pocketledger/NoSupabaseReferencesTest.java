@@ -23,18 +23,19 @@ import java.util.stream.Stream;
  */
 public class NoSupabaseReferencesTest {
 
+    // Unit tests run with the app module as the working directory.
     private static final List<Path> ROOT_FILES = List.of(
-            new java.io.File("app/build.gradle").toPath().toAbsolutePath().normalize(),
-            new java.io.File("BUILD_INSTRUCTIONS.md").toPath().toAbsolutePath().normalize()
+            new java.io.File("build.gradle").toPath().toAbsolutePath().normalize(),
+            new java.io.File("../BUILD_INSTRUCTIONS.md").toPath().toAbsolutePath().normalize()
     );
 
     private static final List<Path> DIRECTORIES = List.of(
-            java.nio.file.Paths.get(".github/workflows"),
-            java.nio.file.Paths.get("scripts"),
-            java.nio.file.Paths.get("app/src/main"),
-            java.nio.file.Paths.get("app/src/test"),
-            java.nio.file.Paths.get("app/src/androidTest"),
-            java.nio.file.Paths.get("docs")
+            java.nio.file.Paths.get("../.github/workflows"),
+            java.nio.file.Paths.get("../scripts"),
+            java.nio.file.Paths.get("src/main"),
+            java.nio.file.Paths.get("src/test"),
+            java.nio.file.Paths.get("src/androidTest"),
+            java.nio.file.Paths.get("../docs")
     );
 
     @Test

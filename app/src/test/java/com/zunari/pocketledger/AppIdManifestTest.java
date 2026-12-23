@@ -18,8 +18,9 @@ import java.util.regex.Pattern;
  */
 public class AppIdManifestTest {
 
-    private static final String BUILD_GRADLE = "app/build.gradle";
-    private static final String MANIFEST = "app/src/main/AndroidManifest.xml";
+    // Unit tests run with the app module as the working directory.
+    private static final String BUILD_GRADLE = "build.gradle";
+    private static final String MANIFEST = "src/main/AndroidManifest.xml";
 
     @Test
     public void applicationIdAndNamespaceAreComZunariPocketledger() throws IOException {

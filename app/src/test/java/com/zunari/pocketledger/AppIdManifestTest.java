@@ -55,7 +55,7 @@ public class AppIdManifestTest {
     }
 
     private static String readFile(String relative) throws IOException {
-        return Files.readString(Path.of(relative));
+        return new String(Files.readAllBytes(Path.of(relative)), java.nio.charset.StandardCharsets.UTF_8);
     }
 
     private static boolean contains(String text, String snippet) {

@@ -41,6 +41,7 @@
     <string name="explore_loading">Loading insights…</string>
     <string name="explore_no_content_secondary">Local insights are stored on this device. Browse a category or search for a topic.</string>
 
+    <string name="tools_title">Tools</string>
     <string name="tools_coming_soon">More tools coming soon</string>
 
     <string name="greeting_morning">Good morning</string>

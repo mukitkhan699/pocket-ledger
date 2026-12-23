@@ -38,7 +38,7 @@
             android:background="@drawable/bg_explore_pill"
             android:gravity="center"
             android:paddingHorizontal="@dimen/space_6"
-            android:paddingVertical="@dimen/space_1"
+            android:paddingVertical="@dimen/space_2"
             android:textColor="@color/explore_accent"
             android:textSize="@dimen/text_micro"
             android:textStyle="bold" />

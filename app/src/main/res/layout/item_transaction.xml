@@ -1,10 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.cardview.CardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    style="@style/Widget.PocketLedger.Card.Inset"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="@dimen/space_8">
+    android:layout_marginStart="14dp"
+    android:layout_marginEnd="14dp"
+    android:layout_marginTop="10dp"
+    android:background="@drawable/bg_pl_story_card"
+    app:cardCornerRadius="20dp"
+    app:cardElevation="0dp"
+    app:cardPreventCornerOverlap="true">
 
     <LinearLayout
         android:id="@+id/txRoot"
@@ -13,22 +18,23 @@
         android:background="?attr/selectableItemBackground"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="@dimen/list_item_padding">
+        android:padding="9dp">
 
         <ImageView
             android:id="@+id/txIcon"
-            android:layout_width="@dimen/list_icon_size"
-            android:layout_height="@dimen/list_icon_size"
-            android:background="@drawable/bg_icon_circle"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_pl_avatar"
             android:contentDescription="@string/content_description_category_icon"
-            android:padding="@dimen/list_icon_padding"
+            android:scaleType="centerInside"
+            android:padding="10dp"
             android:src="@drawable/ic_other"
-            app:tint="@color/text_secondary" />
+            app:tint="#f5f7fb" />
 
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/space_12"
+            android:layout_marginStart="12dp"
             android:layout_weight="1"
             android:orientation="vertical">
 
@@ -38,41 +44,43 @@
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
                 android:maxLines="1"
-                android:textAppearance="@style/TextAppearance.PocketLedger.BodyMedium" />
+                android:textAppearance="@style/TextAppearance.PocketLedger.Body"
+                android:textColor="#f5f7fb" />
 
             <TextView
                 android:id="@+id/txCategory"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_2"
+                android:layout_marginTop="3dp"
                 android:ellipsize="end"
                 android:maxLines="1"
-                android:textAppearance="@style/TextAppearance.PocketLedger.Caption" />
+                android:textAppearance="@style/TextAppearance.PocketLedger.Caption"
+                android:textColor="#9aa8b8" />
         </LinearLayout>
 
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/space_8"
+            android:layout_marginStart="8dp"
             android:gravity="end"
             android:orientation="vertical">
 
             <TextView
                 android:id="@+id/txAmount"
-                style="@style/Widget.PocketLedger.AmountText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:maxWidth="@dimen/list_amount_max_width"
+                android:maxLines="1"
                 android:textAppearance="@style/TextAppearance.PocketLedger.Amount" />
 
             <TextView
                 android:id="@+id/txTime"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_2"
+                android:layout_marginTop="3dp"
                 android:ellipsize="end"
                 android:maxLines="1"
-                android:textAppearance="@style/TextAppearance.PocketLedger.Caption" />
+                android:textAppearance="@style/TextAppearance.PocketLedger.Caption"
+                android:textColor="#9aa8b8" />
         </LinearLayout>
     </LinearLayout>
-</com.google.android.material.card.MaterialCardView>
+</androidx.cardview.CardView>

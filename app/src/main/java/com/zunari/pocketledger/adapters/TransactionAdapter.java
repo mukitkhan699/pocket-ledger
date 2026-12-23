@@ -85,18 +85,22 @@ public class TransactionAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
         if (holder instanceof HeaderHolder) {
             HeaderHolder headerHolder = (HeaderHolder) holder;
             headerHolder.date.setText(DateUtils.dayHeader(LocalDate.parse(row.date)));
+            headerHolder.date.setTextAppearance(R.style.TextAppearance_PocketLedger_TransactionSubtitle);
             headerHolder.total.setText(Money.signed(row.totalMinor, row.totalMinor >= 0));
             headerHolder.total.setTextColor(ContextCompat.getColor(holder.itemView.getContext(),
-                    row.totalMinor >= 0 ? R.color.income : R.color.expense));
+                    row.totalMinor >= 0 ? R.color.pl_green : R.color.pl_red));
+            headerHolder.total.setTextAppearance(R.style.TextAppearance_PocketLedger_TransactionTitle);
         } else if (holder instanceof TransactionHolder) {
             TransactionHolder transactionHolder = (TransactionHolder) holder;
             Transaction transaction = row.transaction;
             transactionHolder.description.setText(transaction.description);
+            transactionHolder.description.setTextAppearance(R.style.TextAppearance_PocketLedger_TransactionTitle);
             transactionHolder.category.setText(transaction.categoryName == null
                     ? "Uncategorised" : transaction.categoryName);
+            transactionHolder.category.setTextAppearance(R.style.TextAppearance_PocketLedger_TransactionSubtitle);
             transactionHolder.amount.setText(Money.signed(transaction.amountMinor, transaction.isIncome()));
             transactionHolder.amount.setTextColor(ContextCompat.getColor(holder.itemView.getContext(),
-                    transaction.isIncome() ? R.color.income : R.color.expense));
+                    transaction.isIncome() ? R.color.pl_green : R.color.pl_red));
             transactionHolder.time.setText(DateUtils.timeForDisplay(transaction.occurredAt));
             transactionHolder.icon.setImageResource(CategoryIcons.drawable(transaction.categoryIcon));
             transactionHolder.icon.setColorFilter(CategoryIcons.color(transaction.categoryColor));

@@ -2,10 +2,11 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:paddingTop="@dimen/space_14"
-    android:paddingBottom="@dimen/space_6">
+    android:paddingStart="14dp"
+    android:paddingTop="14dp"
+    android:paddingEnd="14dp"
+    android:paddingBottom="6dp">
 
     <TextView
         android:id="@+id/headerDate"
@@ -14,15 +15,16 @@
         android:layout_weight="1"
         android:ellipsize="end"
         android:maxLines="1"
-        android:textAppearance="@style/TextAppearance.PocketLedger.CaptionBold"
-        android:textColor="@color/text_secondary" />
+        android:textAppearance="@style/TextAppearance.PocketLedger.Caption"
+        android:textColor="#9aa8b8"
+        android:textStyle="bold" />
 
     <TextView
         android:id="@+id/headerTotal"
-        style="@style/Widget.PocketLedger.AmountText"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/space_8"
-        android:maxWidth="@dimen/list_amount_max_width"
-        android:textAppearance="@style/TextAppearance.PocketLedger.CaptionBold" />
+        android:layout_marginStart="8dp"
+        android:maxWidth="140dp"
+        android:textAppearance="@style/TextAppearance.PocketLedger.Caption"
+        android:textStyle="bold" />
 </LinearLayout>

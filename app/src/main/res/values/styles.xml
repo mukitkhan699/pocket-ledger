@@ -243,4 +243,16 @@
         <item name="android:autoSizeMaxTextSize">34sp</item>
     </style>
 
+    <!-- Transaction item styles (prototype dark theme) -->
+    <style name="TextAppearance.PocketLedger.TransactionTitle" parent="TextAppearance.PocketLedger.Body">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/pl_text</item>
+    </style>
+
+    <style name="TextAppearance.PocketLedger.TransactionSubtitle" parent="TextAppearance.PocketLedger.Caption">
+        <item name="android:textSize">10sp</item>
+        <item name="android:textColor">@color/pl_muted</item>
+    </style>
+
 </resources>

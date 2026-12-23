@@ -49,3 +49,4 @@
             android:textColor="@color/explore_text_tertiary"
             android:textSize="@dimen/text_caption" />
     </LinearLayout>
+</LinearLayout>

@@ -12,7 +12,7 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <!-- ===== Header (matches .header-home, 79px) ===== -->
+        <!-- Header -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="79dp"
@@ -86,19 +86,20 @@
                 android:id="@+id/notificationButton"
                 android:layout_width="45dp"
                 android:layout_height="45dp"
+                android:layout_marginLeft="auto"
                 android:background="@android:color/transparent"
                 android:padding="0dp"
                 android:scaleType="centerInside"
                 android:src="@drawable/ic_pl_bell" />
-
         </LinearLayout>
 
-        <!-- ===== Money Grid (2 columns, 11px gap) ===== -->
+        <!-- Money Grid -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="14dp"
             android:layout_marginEnd="14dp"
+            android:layout_marginTop="0dp"
             android:orientation="vertical">
 
             <LinearLayout
@@ -107,7 +108,6 @@
                 android:orientation="horizontal"
                 android:layout_marginTop="0dp">
 
-                <!-- Income Card -->
                 <androidx.cardview.CardView
                     android:layout_width="0dp"
                     android:layout_height="120dp"
@@ -115,8 +115,8 @@
                     android:layout_marginEnd="0dp"
                     android:layout_marginTop="0dp"
                     android:background="@drawable/bg_pl_money_income"
-                    app:cardCornerRadius="21dp"
                     android:foreground="@drawable/bg_pl_money_income"
+                    app:cardCornerRadius="21dp"
                     app:cardElevation="0dp"
                     app:cardPreventCornerOverlap="true">
 
@@ -186,7 +186,6 @@
                     </LinearLayout>
                 </androidx.cardview.CardView>
 
-                <!-- Expense Card -->
                 <androidx.cardview.CardView
                     android:layout_width="0dp"
                     android:layout_height="120dp"
@@ -267,7 +266,7 @@
             </LinearLayout>
         </LinearLayout>
 
-        <!-- ===== Wide Row: Expense Category Breakdown ===== -->
+        <!-- Wide Row: Expense Category Breakdown -->
         <LinearLayout
             android:id="@+id/itemWideRowCategory"
             android:layout_width="match_parent"
@@ -302,14 +301,14 @@
             <ImageView
                 android:layout_width="17dp"
                 android:layout_height="17dp"
+                android:layout_marginLeft="auto"
                 android:contentDescription="@string/content_description_chevron"
                 android:scaleType="centerInside"
                 android:src="@drawable/ic_chevron_right"
                 android:tint="#9aa8b6" />
-
         </LinearLayout>
 
-        <!-- ===== Wide Row: Recent Transactions ===== -->
+        <!-- Wide Row: Recent Transactions -->
         <LinearLayout
             android:id="@+id/itemWideRowRecent"
             android:layout_width="match_parent"
@@ -345,6 +344,7 @@
                 android:id="@+id/viewAllTransactions"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginLeft="auto"
                 android:text="@string/view_all"
                 android:textColor="#10e89d"
                 android:textSize="12sp" />
@@ -357,10 +357,9 @@
                 android:scaleType="centerInside"
                 android:src="@drawable/ic_chevron_right"
                 android:tint="#9aa8b6" />
-
         </LinearLayout>
 
-        <!-- ===== Recent Transactions List ===== -->
+        <!-- Recent Transactions RecyclerView -->
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recentTransactionsRecyclerView"
             android:layout_width="match_parent"
@@ -372,6 +371,7 @@
             android:overScrollMode="never"
             android:scrollbars="none" />
 
+        <!-- Empty State -->
         <LinearLayout
             android:id="@+id/recentTransactionsEmpty"
             android:layout_width="match_parent"
@@ -397,7 +397,6 @@
                     android:contentDescription="@string/content_description_category_icon"
                     android:scaleType="centerInside"
                     android:src="@drawable/ic_history" />
-
             </LinearLayout>
 
             <TextView
@@ -416,54 +415,9 @@
                 android:text="@string/no_transactions_hint"
                 android:textColor="#9daaba"
                 android:textSize="13sp" />
-
-        </LinearLayout>
-            android:layout_width="match_parent"
-            android:layout_height="137dp"
-            android:layout_marginStart="14dp"
-            android:layout_marginEnd="14dp"
-            android:layout_marginTop="13dp"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:paddingTop="3dp">
-
-            <LinearLayout
-                android:layout_width="72dp"
-                android:layout_height="72dp"
-                android:layout_marginBottom="2dp"
-                android:background="@drawable/bg_pl_empty_graphic"
-                android:gravity="center"
-                android:orientation="vertical">
-
-                <ImageView
-                    android:layout_width="43dp"
-                    android:layout_height="43dp"
-                    android:contentDescription="@string/content_description_category_icon"
-                    android:scaleType="centerInside"
-                    android:src="@drawable/ic_history" />
-
-            </LinearLayout>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/no_transactions"
-                android:textColor="#f5f7fb"
-                android:textSize="17sp"
-                android:textStyle="bold"
-                android:lineHeight="24sp" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="1dp"
-                android:text="@string/no_transactions_hint"
-                android:textColor="#9daaba"
-                android:textSize="13sp" />
-
         </LinearLayout>
 
-        <!-- ===== Savings Card ===== -->
+        <!-- Savings Card -->
         <LinearLayout
             android:id="@+id/itemSavingsCard"
             android:layout_width="match_parent"
@@ -503,6 +457,7 @@
                 <ImageView
                     android:layout_width="17dp"
                     android:layout_height="17dp"
+                    android:layout_marginLeft="auto"
                     android:contentDescription="@string/content_description_chevron"
                     android:scaleType="centerInside"
                     android:src="@drawable/ic_chevron_right"
@@ -602,10 +557,9 @@
                 android:text="No income in period"
                 android:textColor="#a8b3c0"
                 android:textSize="12sp" />
-
         </LinearLayout>
 
-        <!-- ===== Quick Add Transaction ===== -->
+        <!-- Quick Add Transaction -->
         <LinearLayout
             android:id="@+id/itemQuickAdd"
             android:layout_width="match_parent"
@@ -634,13 +588,11 @@
                 android:textColor="#fff"
                 android:textSize="15sp"
                 android:textStyle="bold" />
-
         </LinearLayout>
 
         <!-- Bottom padding for nav -->
         <View
             android:layout_width="match_parent"
             android:layout_height="96dp" />
-
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

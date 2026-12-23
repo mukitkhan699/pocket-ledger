@@ -1,0 +1,162 @@
+name: Android Release
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Build release APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    env:
+      # Optional: when these secrets are absent the app builds in local-only mode.
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK platform 34 and build-tools 34.0.0
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager --install "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Validate Gradle wrapper
+        uses: gradle/actions/wrapper-validation@v4
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x ./gradlew
+
+      - name: Validate Gradle wrapper version
+        run: ./gradlew --version
+
+      - name: Prepare release signing
+        id: signing
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          missing=()
+          [ -n "${ANDROID_KEYSTORE_BASE64:-}" ] || missing+=("ANDROID_KEYSTORE_BASE64")
+          [ -n "${ANDROID_KEYSTORE_PASSWORD:-}" ] || missing+=("ANDROID_KEYSTORE_PASSWORD")
+          [ -n "${ANDROID_KEY_ALIAS:-}" ] || missing+=("ANDROID_KEY_ALIAS")
+          [ -n "${ANDROID_KEY_PASSWORD:-}" ] || missing+=("ANDROID_KEY_PASSWORD")
+
+          if [ "${#missing[@]}" -eq 0 ]; then
+            keystore_path="$RUNNER_TEMP/pocket-ledger-release.keystore"
+            printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$keystore_path"
+            if [ ! -s "$keystore_path" ]; then
+              echo "::error title=Invalid keystore secret::ANDROID_KEYSTORE_BASE64 did not decode to a non-empty file."
+              exit 1
+            fi
+            keytool -list -keystore "$keystore_path" -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias "$ANDROID_KEY_ALIAS" > /dev/null
+            echo "available=true" >> "$GITHUB_OUTPUT"
+            echo "keystore_path=$keystore_path" >> "$GITHUB_OUTPUT"
+            echo "Release signing secrets are configured; the APK will be signed." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "keystore_path=" >> "$GITHUB_OUTPUT"
+            echo "::warning title=Release signing unavailable::Missing signing secret(s): ${missing[*]}. A signed release APK cannot be generated; this run will produce an UNSIGNED release APK."
+            {
+              echo "### Release signing unavailable"
+              echo ""
+              echo "Missing signing secret(s): \`${missing[*]}\`"
+              echo ""
+              echo "A signed release APK cannot be generated. The artifact uploaded by this run is **UNSIGNED** and must not be distributed as a signed release."
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Build release APK
+        env:
+          ANDROID_KEYSTORE_FILE: ${{ steps.signing.outputs.keystore_path }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -o pipefail
+          ./gradlew assembleRelease --stacktrace 2>&1 | tee gradle-assemble-release.log
+
+      - name: Verify release APK and prepare artifact
+        id: artifact
+        run: |
+          mkdir -p release-artifacts
+          apk_dir="app/build/outputs/apk/release"
+          signed_apk="$apk_dir/app-release.apk"
+          unsigned_apk="$apk_dir/app-release-unsigned.apk"
+
+          if [ "${{ steps.signing.outputs.available }}" = "true" ]; then
+            if [ ! -f "$signed_apk" ]; then
+              echo "::error title=Signed APK missing::Expected signed APK at $signed_apk but it was not produced."
+              exit 1
+            fi
+            sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+            apksigner="$(command -v apksigner || true)"
+            if [ -z "$apksigner" ] && [ -n "$sdk_root" ]; then
+              apksigner="$(find "$sdk_root" -path '*/build-tools/34.0.0/apksigner' -type f 2>/dev/null | head -n 1)"
+            fi
+            if [ -z "$apksigner" ]; then
+              echo "::error title=apksigner not found::Cannot verify the signed release APK."
+              exit 1
+            fi
+            "$apksigner" verify --verbose "$signed_apk"
+            cp "$signed_apk" release-artifacts/pocket-ledger-release-signed.apk
+            echo "artifact_label=signed" >> "$GITHUB_OUTPUT"
+            echo "Release APK verified as signed with apksigner and prepared for upload." >> "$GITHUB_STEP_SUMMARY"
+          else
+            if [ ! -f "$unsigned_apk" ]; then
+              echo "::error title=Unsigned release APK missing::Expected $unsigned_apk but it was not produced."
+              exit 1
+            fi
+            cp "$unsigned_apk" release-artifacts/pocket-ledger-release-UNSIGNED.apk
+            echo "artifact_label=UNSIGNED" >> "$GITHUB_OUTPUT"
+            echo "Release APK was built WITHOUT signing because signing secrets are unavailable." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload release APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: pocket-ledger-release-${{ steps.artifact.outputs.artifact_label }}
+          path: release-artifacts/*.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload build logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-failure-logs
+          path: |
+            gradle-*.log
+            app/build/outputs/logs/
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Remove temporary keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/pocket-ledger-release.keystore"

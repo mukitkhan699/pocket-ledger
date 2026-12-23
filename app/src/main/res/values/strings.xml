@@ -180,6 +180,10 @@
     <string name="yearly">Yearly</string>
     <string name="food">Food</string>
     <string name="category_breakdown">Category breakdown</string>
+    <string name="monthly_savings_summary">Monthly Savings Summary</string>
+    <string name="content_description_profile">Profile</string>
+    <string name="content_description_chevron">Chevron</string>
+    <string name="content_description_chevron_right">Chevron right</string>
     <string name="income_vs_expense">Income vs expenses</string>
     <string name="monthly_comparison">Last 6 months</string>
     <string name="average_daily_spending">Average daily spending</string>

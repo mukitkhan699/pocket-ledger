@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="137dp"
+    android:layout_marginStart="14dp"
+    android:layout_marginEnd="14dp"
+    android:layout_marginTop="13dp"
+    android:background="@drawable/bg_pl_savings"
+    app:cardCornerRadius="22dp"
+    app:cardElevation="0dp"
+    app:cardPreventCornerOverlap="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="14dp"
+        android:paddingBottom="11dp"
+        android:orientation="vertical">
+
+        <!-- Savings header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:contentDescription="@string/content_description_category_icon"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_savings"
+                android:tint="#10dfa0" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:text="@string/monthly_savings_summary"
+                android:textColor="#f5f7fb"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <ImageView
+                android:layout_width="17dp"
+                android:layout_height="17dp"
+                android:layout_marginLeft="auto"
+                android:contentDescription="@string/content_description_chevron"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_chevron_right"
+                android:tint="#9aa9b6" />
+        </LinearLayout>
+
+        <!-- Saving values -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="11dp"
+            android:layout_marginBottom="8dp"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Saved"
+                    android:textColor="#aab5c2"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/savedAmount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="৳0.00"
+                    android:textColor="#22e99f"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <View
+                android:id="@+id/valueDivider"
+                android:layout_width="1dp"
+                android:layout_height="27dp"
+                android:layout_marginStart="-6dp"
+                android:layout_marginEnd="-6dp"
+                android:background="#8383bc59" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="end">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Target"
+                    android:textColor="#aab5c2"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/savingsTarget"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="৳0.00"
+                    android:textColor="#f6f7fb"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Progress -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="7dp"
+            android:orientation="horizontal">
+
+            <View
+                android:id="@+id/savingsProgress"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/bg_pl_progress"
+                android:layout_marginStart="0dp" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="#8383bc59" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/savingsProgressText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="7dp"
+            android:text="No income in period"
+            android:textColor="#a8b3c0"
+            android:textSize="12sp" />
+
+    </LinearLayout>
+</androidx.cardview.CardView>

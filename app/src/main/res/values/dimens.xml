@@ -46,4 +46,234 @@
     <dimen name="list_action_size">34dp</dimen>
     <dimen name="list_amount_max_width">140dp</dimen>
     <dimen name="settings_row_padding">14dp</dimen>
+
+    <!-- ===== Prototype design system dimensions (index.html) ===== -->
+    <!-- App container -->
+    <dimen name="pl_app_max_width">496dp</dimen>
+    <!-- Status bar -->
+    <dimen name="pl_statusbar_height">31dp</dimen>
+    <dimen name="pl_statusbar_padding_top">3dp</dimen>
+    <dimen name="pl_statusbar_padding_horiz">22dp</dimen>
+    <!-- Home header -->
+    <dimen name="pl_home_header_height">79dp</dimen>
+    <dimen name="pl_home_header_padding_top">12dp</dimen>
+    <dimen name="pl_home_header_padding_bottom">9dp</dimen>
+    <dimen name="pl_home_header_padding_start">16dp</dimen>
+    <dimen name="pl_home_header_padding_end">17dp</dimen>
+    <dimen name="pl_home_header_gap">12dp</dimen>
+    <!-- Avatar -->
+    <dimen name="pl_avatar_size">47dp</dimen>
+    <dimen name="pl_avatar_text_size">27sp</dimen>
+    <!-- Welcome text -->
+    <dimen name="pl_welcome_text_size">11sp</dimen>
+    <!-- Person name -->
+    <dimen name="pl_person_text_size">16sp</dimen>
+    <!-- Date line -->
+    <dimen name="pl_date_text_size">11sp</dimen>
+    <dimen name="pl_date_icon_size">13dp</dimen>
+    <!-- Icon button -->
+    <dimen name="pl_icon_button_size">45dp</dimen>
+    <dimen name="pl_icon_button_icon_size">22dp</dimen>
+    <!-- Notification dot -->
+    <dimen name="pl_notification_dot_size">8dp</dimen>
+    <!-- Money grid -->
+    <dimen name="pl_money_grid_gap">11dp</dimen>
+    <dimen name="pl_money_grid_padding_horiz">14dp</dimen>
+    <!-- Money card -->
+    <dimen name="pl_money_card_height">120dp</dimen>
+    <dimen name="pl_money_card_radius">21dp</dimen>
+    <dimen name="pl_money_card_padding">15dp</dimen>
+    <dimen name="pl_money_label_text_size">13sp</dimen>
+    <dimen name="pl_money_label_gap">11dp</dimen>
+    <dimen name="pl_money_icon_size">30dp</dimen>
+    <dimen name="pl_money_icon_radius">10dp</dimen>
+    <dimen name="pl_money_icon_inner_size">20dp</dimen>
+    <dimen name="pl_amount_text_size">32sp</dimen>
+    <dimen name="pl_period_text_size">12sp</dimen>
+    <dimen name="pl_period_icon_size">14dp</dimen>
+    <dimen name="pl_period_gap">6dp</dimen>
+    <!-- Wide row -->
+    <dimen name="pl_wide_row_height">48dp</dimen>
+    <dimen name="pl_wide_row_margin_top">15dp</dimen>
+    <dimen name="pl_wide_row_margin_horiz">14dp</dimen>
+    <dimen name="pl_wide_row_radius">28dp</dimen>
+    <dimen name="pl_wide_row_padding_horiz">16dp</dimen>
+    <dimen name="pl_wide_row_gap">14dp</dimen>
+    <dimen name="pl_wide_row_text_size">13sp</dimen>
+    <dimen name="pl_lead_icon_size">26dp</dimen>
+    <dimen name="pl_chevron_size">17dp</dimen>
+    <dimen name="pl_view_all_text_size">12dp</dimen>
+    <dimen name="pl_transaction_row_margin_top">13dp</dimen>
+    <!-- Empty state -->
+    <dimen name="pl_empty_state_height">137dp</dimen>
+    <dimen name="pl_empty_state_padding_top">3dp</dimen>
+    <dimen name="pl_empty_graphic_size">72dp</dimen>
+    <dimen name="pl_empty_graphic_svg_size">43dp</dimen>
+    <dimen name="pl_clock_small_size">24dp</dimen>
+    <dimen name="pl_empty_title_text_size">17sp</dimen>
+    <dimen name="pl_empty_subtitle_text_size">13sp</dimen>
+    <!-- Savings -->
+    <dimen name="pl_savings_min_height">137dp</dimen>
+    <dimen name="pl_savings_margin_top">2dp</dimen>
+    <dimen name="pl_savings_margin_horiz">14dp</dimen>
+    <dimen name="pl_savings_padding_top">14dp</dimen>
+    <dimen name="pl_savings_padding_horiz">20dp</dimen>
+    <dimen name="pl_savings_padding_bottom">11dp</dimen>
+    <dimen name="pl_savings_radius">22dp</dimen>
+    <dimen name="pl_savings_head_text_size">13sp</dimen>
+    <dimen name="pl_savings_head_gap">14dp</dimen>
+    <dimen name="pl_savings_head_icon_size">24dp</dimen>
+    <dimen name="pl_saving_values_text_size">12sp</dimen>
+    <dimen name="pl_saving_values_amount_text_size">22sp</dimen>
+    <dimen name="pl_progress_height">7dp</dimen>
+    <dimen name="pl_progress_radius">8dp</dimen>
+    <dimen name="pl_no_income_margin_top">7dp</dimen>
+    <dimen name="pl_no_income_text_size">12sp</dimen>
+    <!-- Quick Add -->
+    <dimen name="pl_quick_add_height">44dp</dimen>
+    <dimen name="pl_quick_add_margin_top">15dp</dimen>
+    <dimen name="pl_quick_add_margin_horiz">14dp</dimen>
+    <dimen name="pl_quick_add_margin_bottom">8dp</dimen>
+    <dimen name="pl_quick_add_radius">25dp</dimen>
+    <dimen name="pl_quick_add_gap">12dp</dimen>
+    <dimen name="pl_quick_add_text_size">15sp</dimen>
+    <dimen name="pl_quick_add_icon_size">22dp</dimen>
+    <!-- Explore header -->
+    <dimen name="pl_explore_header_height">48dp</dimen>
+    <dimen name="pl_explore_header_padding_top">3dp</dimen>
+    <dimen name="pl_explore_header_padding_horiz">15dp</dimen>
+    <dimen name="pl_explore_header_gap">12dp</dimen>
+    <!-- Explore mark -->
+    <dimen name="pl_explore_mark_size">40dp</dimen>
+    <dimen name="pl_explore_mark_svg_size">23dp</dimen>
+    <!-- Explore title/subtitle -->
+    <dimen name="pl_explore_title_text_size">24sp</dimen>
+    <dimen name="pl_explore_subtitle_margin_top">4dp</dimen>
+    <dimen name="pl_explore_subtitle_text_size">12sp</dimen>
+    <!-- Explore actions -->
+    <dimen name="pl_explore_actions_gap">8dp</dimen>
+    <!-- Round action -->
+    <dimen name="pl_round_action_size">39dp</dimen>
+    <dimen name="pl_round_action_icon_size">19dp</dimen>
+    <!-- Search bar -->
+    <dimen name="pl_searchbar_height">37dp</dimen>
+    <dimen name="pl_searchbar_margin_top">8dp</dimen>
+    <dimen name="pl_searchbar_padding_horiz">12dp</dimen>
+    <dimen name="pl_searchbar_radius">22dp</dimen>
+    <dimen name="pl_searchbar_icon_size">19dp</dimen>
+    <dimen name="pl_searchbar_gap">12dp</dimen>
+    <dimen name="pl_searchbar_input_text_size">12sp</dimen>
+    <dimen name="pl_searchbar_input_padding_horiz">14dp</dimen>
+    <!-- Categories -->
+    <dimen name="pl_categories_height">52dp</dimen>
+    <dimen name="pl_categories_gap">7dp</dimen>
+    <dimen name="pl_categories_padding_top">13dp</dimen>
+    <dimen name="pl_categories_padding_horiz">15dp</dimen>
+    <dimen name="pl_categories_padding_bottom">7dp</dimen>
+    <!-- Category chip -->
+    <dimen name="pl_category_height">27dp</dimen>
+    <dimen name="pl_category_padding_horiz">11dp</dimen>
+    <dimen name="pl_category_gap">7dp</dimen>
+    <dimen name="pl_category_radius">18dp</dimen>
+    <dimen name="pl_category_text_size">10sp</dimen>
+    <dimen name="pl_category_icon_size">15dp</dimen>
+    <!-- Category underline -->
+    <dimen name="pl_category_underline_margin_top">-5dp</dimen>
+    <dimen name="pl_category_underline_margin_horiz">15dp</dimen>
+    <dimen name="pl_category_underline_margin_bottom">9dp</dimen>
+    <dimen name="pl_category_underline_height">3dp</dimen>
+    <dimen name="pl_category_underline_width">66dp</dimen>
+    <dimen name="pl_category_underline_radius">4dp</dimen>
+    <!-- Story list -->
+    <dimen name="pl_story_list_gap">10dp</dimen>
+    <dimen name="pl_story_list_padding_horiz">10dp</dimen>
+    <dimen name="pl_story_list_padding_bottom">14dp</dimen>
+    <!-- Story -->
+    <dimen name="pl_story_height">115dp</dimen>
+    <dimen name="pl_story_padding">9dp</dimen>
+    <dimen name="pl_story_gap">15px</dimen>
+    <dimen name="pl_story_radius">20dp</dimen>
+    <!-- Story image -->
+    <dimen name="pl_story_image_width">97dp</dimen>
+    <dimen name="pl_story_image_min_height">95dp</dimen>
+    <dimen name="pl_story_image_radius">11dp</dimen>
+    <!-- Story copy -->
+    <!-- Tag -->
+    <dimen name="pl_tag_height">21dp</dimen>
+    <dimen name="pl_tag_padding_horiz">7dp</dimen>
+    <dimen name="pl_tag_margin_bottom">5dp</dimen>
+    <dimen name="pl_tag_gap">5dp</dimen>
+    <dimen name="pl_tag_radius">13dp</dimen>
+    <dimen name="pl_tag_icon_size">14dp</dimen>
+    <dimen name="pl_tag_text_size">10sp</dimen>
+    <!-- Story title -->
+    <dimen name="pl_story_title_text_size">12sp</dimen>
+    <!-- Story summary -->
+    <dimen name="pl_story_summary_margin_top">3dp</dimen>
+    <dimen name="pl_story_summary_text_size">10sp</dimen>
+    <!-- Story meta -->
+    <dimen name="pl_story_meta_margin_top">5dp</dimen>
+    <dimen name="pl_story_meta_gap">5dp</dimen>
+    <dimen name="pl_story_meta_text_size">10sp</dimen>
+    <dimen name="pl_story_meta_icon_size">12dp</dimen>
+    <!-- Story arrow -->
+    <dimen name="pl_story_arrow_size">23dp</dimen>
+    <dimen name="pl_story_arrow_icon_size">17dp</dimen>
+    <!-- Bottom nav -->
+    <dimen name="pl_bottom_nav_height">70dp</dimen>
+    <dimen name="pl_bottom_nav_padding">4dp</dimen>
+    <dimen name="pl_bottom_nav_margin_horiz">13dp</dimen>
+    <dimen name="pl_bottom_nav_margin_bottom">22dp</dimen>
+    <dimen name="pl_bottom_nav_radius">29dp</dimen>
+    <dimen name="pl_nav_item_radius">24dp</dimen>
+    <dimen name="pl_nav_item_icon_size">23dp</dimen>
+    <dimen name="pl_nav_item_label_text_size">10sp</dimen>
+    <dimen name="pl_nav_item_gap">4dp</dimen>
+    <!-- Nav active indicator -->
+    <dimen name="pl_nav_indicator_height">3dp</dimen>
+    <dimen name="pl_nav_indicator_radius">4dp</dimen>
+    <!-- Gesture pill -->
+    <dimen name="pl_gesture_width">147dp</dimen>
+    <dimen name="pl_gesture_height">4dp</dimen>
+    <dimen name="pl_gesture_radius">5dp</dimen>
+    <dimen name="pl_gesture_margin_bottom">8dp</dimen>
+    <!-- Toast -->
+    <dimen name="pl_toast_padding_vert">10dp</dimen>
+    <dimen name="pl_toast_padding_horiz">15dp</dimen>
+    <dimen name="pl_toast_radius">18dp</dimen>
+    <dimen name="pl_toast_text_size">12sp</dimen>
+    <dimen name="pl_toast_margin_bottom">104dp</dimen>
+    <!-- Modal -->
+    <dimen name="pl_modal_max_width">410dp</dimen>
+    <dimen name="pl_modal_padding_top">23dp</dimen>
+    <dimen name="pl_modal_padding_horiz">20dp</dimen>
+    <dimen name="pl_modal_padding_bottom">20dp</dimen>
+    <dimen name="pl_modal_radius">24dp</dimen>
+    <!-- Modal header -->
+    <dimen name="pl_modal_head_text_size">19sp</dimen>
+    <!-- Modal close -->
+    <dimen name="pl_modal_close_size">34dp</dimen>
+    <dimen name="pl_modal_close_text_size">23sp</dimen>
+    <!-- Type switch -->
+    <dimen name="pl_type_switch_margin_top">19dp</dimen>
+    <dimen name="pl_type_switch_padding">4dp</dimen>
+    <dimen name="pl_type_switch_gap">4dp</dimen>
+    <dimen name="pl_type_switch_radius">16dp</dimen>
+    <dimen name="pl_type_switch_button_height">39dp</dimen>
+    <dimen name="pl_type_switch_button_radius">12dp</dimen>
+    <dimen name="pl_type_switch_button_text_size">13sp</dimen>
+    <!-- Field -->
+    <dimen name="pl_field_margin_top">14dp</dimen>
+    <dimen name="pl_field_text_size">12sp</dimen>
+    <dimen name="pl_field_input_height">43dp</dimen>
+    <dimen name="pl_field_input_margin_top">7dp</dimen>
+    <dimen name="pl_field_input_padding_horiz">13dp</dimen>
+    <dimen name="pl_field_input_radius">12dp</dimen>
+    <dimen name="pl_field_input_text_size">14sp</dimen>
+    <!-- Save button -->
+    <dimen name="pl_save_button_height">45dp</dimen>
+    <dimen name="pl_save_button_margin_top">19dp</dimen>
+    <dimen name="pl_save_button_radius">15dp</dimen>
+    <dimen name="pl_save_button_text_size">14sp</dimen>
+
 </resources>

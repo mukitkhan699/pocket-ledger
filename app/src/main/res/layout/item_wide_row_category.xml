@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/itemWideRowCategory"
+    android:layout_width="match_parent"
+    android:layout_height="48dp"
+    android:layout_marginStart="14dp"
+    android:layout_marginEnd="14dp"
+    android:layout_marginTop="15dp"
+    android:background="@drawable/bg_pl_wide_row"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp">
+
+    <ImageView
+        android:layout_width="26dp"
+        android:layout_height="26dp"
+        android:background="@drawable/bg_pl_category_chip"
+        android:contentDescription="@string/content_description_category_icon"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_pie_chart" />
+
+    <TextView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="14dp"
+        android:text="@string/category_breakdown"
+        android:textColor="#f5f7fb"
+        android:textSize="13sp"
+        android:textStyle="bold" />
+
+    <ImageView
+        android:layout_width="17dp"
+        android:layout_height="17dp"
+        android:layout_marginLeft="auto"
+        android:contentDescription="@string/content_description_chevron"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_chevron_right"
+        android:tint="#9aa8b6" />

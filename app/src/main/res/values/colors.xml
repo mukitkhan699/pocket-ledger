@@ -88,4 +88,164 @@
     <color name="nav_bar_inactive">#777B86</color>
     <color name="nav_bar_active_bg">#192B27</color>
 
+    <!-- ===== Prototype design system (dark theme, source of truth: index.html) ===== -->
+    <!-- App background -->
+    <color name="pl_bg">#020b0d</color>
+    <!-- Surface/card background -->
+    <color name="pl_surface">#0c151b</color>
+    <!-- Secondary/elevated surface -->
+    <color name="pl_surface_2">#101a21</color>
+    <!-- Borders/dividers: rgba(88,174,158,.2) -->
+    <color name="pl_line">#2058AE9E</color>
+    <!-- Muted/secondary text -->
+    <color name="pl_muted">#9aa8b8</color>
+    <!-- Primary text -->
+    <color name="pl_text">#f5f7fb</color>
+    <!-- Primary accent (green, income/positive) -->
+    <color name="pl_green">#10e89d</color>
+    <!-- Primary accent darker -->
+    <color name="pl_green_2">#00c986</color>
+    <!-- Expense/negative red -->
+    <color name="pl_red">#ff646c</color>
+    <!-- Status bar text -->
+    <color name="pl_status_text">#f4f6fb</color>
+    <!-- Avatar gradient start -->
+    <color name="pl_avatar_start">#085c43</color>
+    <!-- Avatar gradient mid -->
+    <color name="pl_avatar_mid">#087954</color>
+    <!-- Avatar gradient end -->
+    <color name="pl_avatar_end">#034c3e</color>
+    <!-- Avatar border: rgba(22,231,154,.35) -->
+    <color name="pl_avatar_border">#5916E79A</color>
+    <!-- Empty state graphic inner -->
+    <color name="pl_empty_inner">#054c3a</color>
+    <!-- Empty state graphic outer -->
+    <color name="pl_empty_outer">#021414</color>
+    <!-- Empty state text color -->
+    <color name="pl_empty_text">#57d2bb</color>
+    <!-- Progress bar start -->
+    <color name="pl_progress_start">#0d755d</color>
+    <!-- Progress bar end -->
+    <color name="pl_progress_end">#09644f</color>
+    <!-- No income text -->
+    <color name="pl_no_income">#a8b3c0</color>
+    <!-- Quick Add shadow -->
+    <color name="pl_quick_add_shadow">#1b00e397</color>
+    <!-- Wide row border -->
+    <color name="pl_wide_row_border">#1473ca2e</color>
+    <!-- Wide row inner shadow -->
+    <color name="pl_wide_row_shadow">#17abe6de</color>
+    <!-- Explore mark border -->
+    <color name="pl_explore_mark_border">#0fe89960</color>
+    <!-- Explore mark bg inner -->
+    <color name="pl_explore_mark_inner">#087454</color>
+    <!-- Explore mark bg outer -->
+    <color name="pl_explore_mark_outer">#022a24</color>
+    <!-- Category chip border -->
+    <color name="pl_category_border">#1e7598a5</color>
+    <!-- Category chip bg start -->
+    <color name="pl_category_bg_start">#17222a</color>
+    <!-- Category chip bg end -->
+    <color name="pl_category_bg_end">#10171d</color>
+    <!-- Category chip inner shadow -->
+    <color name="pl_category_shadow">#e3f8ff0a</color>
+    <!-- Category selected bg start -->
+    <color name="pl_category_sel_start">#12e99c</color>
+    <!-- Category selected bg end -->
+    <color name="pl_category_sel_end">#00ae74</color>
+    <!-- Category selected border -->
+    <color name="pl_category_sel_border">#17f7a47a</color>
+    <!-- Category underline -->
+    <color name="pl_category_underline">#0fe99b</color>
+    <!-- Story card border -->
+    <color name="pl_story_border">#3cb4973d</color>
+    <!-- Story card bg start -->
+    <color name="pl_story_bg_start">#0e2d2b</color>
+    <!-- Story card bg mid -->
+    <color name="pl_story_bg_mid">#0f161d</color>
+    <!-- Story card bg end -->
+    <color name="pl_story_bg_end">#0d131a</color>
+    <!-- Story card inner shadow -->
+    <color name="pl_story_shadow">#a1e7da0e</color>
+    <!-- Story arrow bg -->
+    <color name="pl_story_arrow_bg">#2b37428c</color>
+    <!-- Money card income border -->
+    <color name="pl_money_income_border">#35c89a4f</color>
+    <!-- Money card expense border -->
+    <color name="pl_money_expense_border">#d34e5d4c</color>
+    <!-- Money card income bg start -->
+    <color name="pl_money_income_start">#084d39</color>
+    <!-- Money card income bg mid -->
+    <color name="pl_money_income_mid">#042924</color>
+    <!-- Money card income bg end -->
+    <color name="pl_money_income_end">#04191c</color>
+    <!-- Money card income inner shadow -->
+    <color name="pl_money_income_shadow">#38f0b20f</color>
+    <!-- Money card expense bg start -->
+    <color name="pl_money_expense_start">#511b28</color>
+    <!-- Money card expense bg mid -->
+    <color name="pl_money_expense_mid">#251723</color>
+    <!-- Money card expense bg end -->
+    <color name="pl_money_expense_end">#13121b</color>
+    <!-- Money icon bg income -->
+    <color name="pl_money_icon_income_bg">#00b47a47</color>
+    <!-- Money icon bg expense -->
+    <color name="pl_money_icon_expense_bg">#be3a4c47</color>
+    <!-- Savings card border -->
+    <color name="pl_savings_border">#2dc4923a</color>
+    <!-- Savings card bg start -->
+    <color name="pl_savings_bg_start">#0a3029</color>
+    <!-- Savings card bg end -->
+    <color name="pl_savings_bg_end">#081819</color>
+    <!-- Savings card inner shadow -->
+    <color name="pl_savings_shadow">#4fe4b40a</color>
+    <!-- Bottom nav border -->
+    <color name="pl_nav_border">#5fa99d2b</color>
+    <!-- Bottom nav bg start -->
+    <color name="pl_nav_bg_start">#0f2224</color>
+    <!-- Bottom nav bg mid -->
+    <color name="pl_nav_bg_mid">#0a1016</color>
+    <!-- Bottom nav bg end -->
+    <color name="pl_nav_bg_end">#0d181c</color>
+    <!-- Bottom nav inner shadow -->
+    <color name="pl_nav_shadow">#9eeadb3d</color>
+    <!-- Bottom nav active indicator -->
+    <color name="pl_nav_active_indicator">#0fea9b</color>
+    <!-- Toast border -->
+    <color name="pl_toast_border">#19e99d4d</color>
+    <!-- Toast bg -->
+    <color name="pl_toast_bg">#660a2622</color>
+    <!-- Modal border -->
+    <color name="pl_modal_border">#42cfa53f</color>
+    <!-- Modal bg start -->
+    <color name="pl_modal_bg_start">#102720</color>
+    <!-- Modal bg mid -->
+    <color name="pl_modal_bg_mid">#101a1f</color>
+    <!-- Modal bg end -->
+    <color name="pl_modal_bg_end">#0c1319</color>
+    <!-- Modal close bg -->
+    <color name="pl_modal_close_bg">#1b2b30</color>
+    <!-- Type switch bg -->
+    <color name="pl_type_switch_bg">#091513</color>
+    <!-- Type switch chosen start -->
+    <color name="pl_type_sel_start">#0bbd83</color>
+    <!-- Type switch chosen end -->
+    <color name="pl_type_sel_end">#078a67</color>
+    <!-- Field bg -->
+    <color name="pl_field_bg">#010b0d</color>
+    <!-- Field border -->
+    <color name="pl_field_border">#8cb4ae2e</color>
+    <!-- Field focus border -->
+    <color name="pl_field_focus_border">#11e89d8c</color>
+    <!-- Input placeholder -->
+    <color name="pl_input_placeholder">#b0bac7</color>
+    <!-- Radial glow 1 -->
+    <color name="pl_glow_1">#3a00aa70</color>
+    <!-- Radial glow 2 -->
+    <color name="pl_glow_2">#1e006f4d</color>
+    <!-- Decorative skew band -->
+    <color name="pl_deco_band_start">#00523d38</color>
+    <color name="pl_deco_band_mid">#005e4433</color>
+    <color name="pl_deco_band_end">#00000000</color>
+
 </resources>

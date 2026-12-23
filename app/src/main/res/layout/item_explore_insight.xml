@@ -57,3 +57,4 @@
             android:textSize="@dimen/text_micro"
             android:textStyle="bold" />
     </LinearLayout>
+</LinearLayout>

@@ -92,7 +92,7 @@ jobs:
           echo "no" | "$avdmanager" create avd --force --name pocket-ledger-ci \
             --package "system-images;android-34;google_apis;x86_64" --device "pixel_2"
           "$sdk_root/emulator/emulator" -avd pocket-ledger-ci -no-window -no-audio \
-            -no-boot-anim -no-snapshot -gpu swiftshader_indirect -accel off \
+            -no-boot-anim -no-snapshot -gpu swiftshader_indirect \
             > "$RUNNER_TEMP/emulator.log" 2>&1 &
           adb wait-for-device
           for attempt in $(seq 1 90); do

@@ -70,3 +70,7 @@ and installation safety.
 - versionName: `1.0.0`
 - minSdk: `26`
 - targetSdk / compileSdk: `34`
+
+The namespace and release application ID are permanently `com.zunari.pocketledger`; debug
+builds use `com.zunari.pocketledger.debug`. Keep `versionName` at `1.0.0` for now. The
+current `versionCode` remains `1`; every subsequent production release must increment it.

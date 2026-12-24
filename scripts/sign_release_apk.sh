@@ -90,6 +90,7 @@ OUTPUT_REAL="$(realpath -m -- "$OUTPUT")"
 [ "$INPUT_REAL" != "$OUTPUT_REAL" ] || fail "Refusing to overwrite the input APK. Choose a different output directory."
 
 APKSIGNER="$(resolve_apksigner)" || fail "Android SDK apksigner not found. Install Android build-tools or set ANDROID_HOME/ANDROID_SDK_ROOT."
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 
 if "$APKSIGNER" verify "$APK" >/dev/null 2>&1; then
   fail "Input APK is already signed. Pass the unsigned APK downloaded from GitHub Actions."
@@ -148,6 +149,8 @@ fi
 
 CERT_SHA256="$(printf '%s\n' "$VERIFY_OUTPUT" | sed -n 's/^Signer #1 certificate SHA-256 digest: *\([0-9a-fA-F]*\).*/\1/p' | head -n 1)"
 [ "${#CERT_SHA256}" -eq 64 ] || fail "Could not extract the signing certificate SHA-256 fingerprint."
+
+bash "$SCRIPT_DIR/verify_signed_release.sh" "$TMP_OUTPUT"
 
 mv -f -- "$TMP_OUTPUT" "$OUTPUT"
 OUTPUT_SHA256="$(sha256sum "$OUTPUT" | awk '{print $1}')"

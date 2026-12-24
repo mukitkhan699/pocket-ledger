@@ -47,6 +47,10 @@ unsigned, generates a SHA-256 checksum and metadata file, and uploads the unsign
 checksum, metadata and test reports as artifacts. If the APK is unexpectedly signed, the
 workflow fails.
 
+The namespace and release application ID are permanently `com.zunari.pocketledger`; debug
+builds use `com.zunari.pocketledger.debug`. Keep `versionName` at `1.0.0` for now. The
+current `versionCode` remains `1`; every subsequent production release must increment it.
+
 ## Download artifacts
 
 ```bash

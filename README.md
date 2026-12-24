@@ -113,24 +113,12 @@ local Gradle test command.
 - [Backup and restore](docs/BACKUP_RESTORE.md)
 - [Release audit](documentation/releases/v1.0.0-release-audit.md)
 
-## Architecture and data migration
+## Permanent application identity and versioning
 
-Pocket Ledger is now `com.zunari.pocketledger`, a local-only application. SQLite is the single
-source of truth for transactions, categories, loans, repayments, and settings.
-
-**Changing the application ID means data does not transfer automatically.** Existing
-installations of the previous `com.pocketledger` app keep their private app data isolated;
-Android does not share data between applications with different IDs, and this app never reads
-or deletes the old application's data.
-
-To move to the new app:
-
-1. On the old `com.pocketledger` install, open **Settings → Backup & restore → Create JSON backup** and save the exported file somewhere safe (for example, copy it to another device or cloud storage yourself).
-2. Install the new `com.zunari.pocketledger` app.
-3. Open **Settings → Backup & restore → Restore from JSON** and select the exported file. Records are merged by ID; existing records with the same ID are updated.
-
-This export/import step is user-controlled. The app does not offer automatic transfer, and no
-data from the old app is deleted or overwritten during installation of the new one.
+The permanent Android namespace and release application ID are
+`com.zunari.pocketledger`; debug builds use `com.zunari.pocketledger.debug`. Do not change
+these identities. The current version remains `1.0.0` (versionCode `1`). Every subsequent
+production release must increment `versionCode`.
 
 ## Removed
 

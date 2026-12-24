@@ -142,10 +142,11 @@ The script:
    keystore password).
 3. Signs with modern APK Signature Scheme v2 and v3 (`v1` and `v4` disabled) using
    `apksigner`, and rejects debuggable APKs.
-4. Writes `<output-dir>/pocket-ledger-release-signed.apk` only after verification succeeds.
-5. Runs `apksigner verify --verbose --print-certs` and prints the certificate SHA-256
-   fingerprint and the signed APK SHA-256 checksum.
-6. Verifies the unsigned source APK checksum is unchanged and deletes temporary files on
+4. Runs `scripts/verify_signed_release.sh` on the signed temporary APK, enforcing the
+   permanent package identity and release metadata before publishing the output.
+5. Writes `<output-dir>/pocket-ledger-release-signed.apk` only after verification succeeds.
+6. Prints the certificate SHA-256 fingerprint and signed APK SHA-256 checksum.
+7. Verifies the unsigned source APK checksum is unchanged and deletes temporary files on
    failure.
 
 Without the optional output directory, `pocket-ledger-release-signed.apk` is written to the
@@ -197,9 +198,8 @@ adb shell pm list packages | grep -i pocketledger
 adb shell dumpsys package com.zunari.pocketledger | grep -E 'versionCode|versionName|signatures|signingDetails'
 ```
 
-- If the installed package is a different application ID (for example, the historical
-  `com.pocketledger` or a `.debug` variant), it is a separate app and cannot receive this
-  update. Do not assume reverting the package ID is correct.
+- If the installed package is a different application ID (for example, a `.debug` variant),
+  it is a separate app and cannot receive this update.
 - **Do not automatically uninstall** the existing app or run `adb install -r` before checking
   compatibility. Uninstalling removes the app-private SQLite database, and this app disables
   OS backup/device transfer. If data must move between identities, export a JSON backup from
@@ -218,6 +218,7 @@ For a fresh installation with no existing compatible app, a normal install is sa
 adb install "$HOME/Downloads/pocket-ledger-signed/pocket-ledger-release-signed.apk"
 ```
 
-Current release configuration is versionCode `1`. Any future release intended to update an
-existing installation must both increment `versionCode` in `app/build.gradle` and be signed
-with the same production keystore.
+Current release configuration is versionName `1.0.0` and versionCode `1`. Keep the namespace
+and release application ID at `com.zunari.pocketledger` (debug application ID:
+`com.zunari.pocketledger.debug`). Every subsequent production release must increment
+`versionCode` in `app/build.gradle` and use the same production keystore.

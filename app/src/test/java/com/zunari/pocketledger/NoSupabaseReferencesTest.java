@@ -15,9 +15,8 @@ import java.util.stream.Stream;
  * obsolete {@code com.pocketledger} package identifiers in code, build scripts,
  * workflows, or documentation.
  *
- * <p>{@code README.md} is intentionally excluded: it documents the package transition
- * (previous {@code com.pocketledger} installs do not transfer data automatically) and
- * states that Supabase is not used. The historical release audit under
+ * <p>{@code README.md} is intentionally excluded because it documents that Supabase is
+ * not used. The historical release audit under
  * {@code documentation/releases/} is also excluded because it records the prior v1.0.0
  * release as it was.
  */

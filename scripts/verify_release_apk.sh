@@ -9,6 +9,7 @@ SDK_ROOT="${3:-${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}}
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd -- "$SCRIPT_DIR/.." && pwd)"
 GRADLE_FILE="$REPO_ROOT/app/build.gradle"
+PERMANENT_APPLICATION_ID="com.zunari.pocketledger"
 
 fail() {
   echo "::error title=Release APK verification failed::$*" >&2
@@ -19,13 +20,16 @@ fail() {
 [ -d "$SDK_ROOT" ] || fail "Android SDK root not found: $SDK_ROOT"
 [ -f "$GRADLE_FILE" ] || fail "Release configuration not found: $GRADLE_FILE"
 
-EXPECTED_PACKAGE="$(sed -n 's/^[[:space:]]*applicationId[[:space:]]*"\([^"]*\)".*/\1/p' "$GRADLE_FILE" | head -n 1)"
+GRADLE_NAMESPACE="$(sed -n "s/^[[:space:]]*namespace[[:space:]]*'\\([^']*\\)'.*/\\1/p" "$GRADLE_FILE" | head -n 1)"
+GRADLE_APPLICATION_ID="$(sed -n 's/^[[:space:]]*applicationId[[:space:]]*"\([^"]*\)".*/\1/p' "$GRADLE_FILE" | head -n 1)"
 EXPECTED_VERSION_CODE="$(sed -n 's/^[[:space:]]*versionCode[[:space:]]*\([0-9][0-9]*\).*/\1/p' "$GRADLE_FILE" | head -n 1)"
 EXPECTED_VERSION_NAME="$(sed -n 's/^[[:space:]]*versionName[[:space:]]*"\([^"]*\)".*/\1/p' "$GRADLE_FILE" | head -n 1)"
 EXPECTED_MIN_SDK="$(sed -n 's/^[[:space:]]*minSdk[[:space:]]*\([0-9][0-9]*\).*/\1/p' "$GRADLE_FILE" | head -n 1)"
 EXPECTED_TARGET_SDK="$(sed -n 's/^[[:space:]]*targetSdk[[:space:]]*\([0-9][0-9]*\).*/\1/p' "$GRADLE_FILE" | head -n 1)"
 
-[ -n "$EXPECTED_PACKAGE" ] || fail "Could not read applicationId from $GRADLE_FILE"
+[ "$GRADLE_NAMESPACE" = "$PERMANENT_APPLICATION_ID" ] || fail "Unexpected namespace in $GRADLE_FILE: ${GRADLE_NAMESPACE:-<missing>} (expected $PERMANENT_APPLICATION_ID)"
+[ "$GRADLE_APPLICATION_ID" = "$PERMANENT_APPLICATION_ID" ] || fail "Unexpected applicationId in $GRADLE_FILE: ${GRADLE_APPLICATION_ID:-<missing>} (expected $PERMANENT_APPLICATION_ID)"
+EXPECTED_PACKAGE="$PERMANENT_APPLICATION_ID"
 [ -n "$EXPECTED_VERSION_CODE" ] || fail "Could not read versionCode from $GRADLE_FILE"
 [ -n "$EXPECTED_VERSION_NAME" ] || fail "Could not read versionName from $GRADLE_FILE"
 [ -n "$EXPECTED_MIN_SDK" ] || fail "Could not read minSdk from $GRADLE_FILE"

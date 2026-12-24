@@ -44,6 +44,8 @@ public class ReportsFragment extends Fragment {
     private LinearLayout categoryContainer;
     private BarChartView reportChart;
     private BarChartView comparisonChart;
+    private View reportsContent;
+    private View reportsLoading;
     private LocalDate anchor = DateUtils.today();
     private String period = "monthly";
 
@@ -65,6 +67,8 @@ public class ReportsFragment extends Fragment {
         categoryContainer = view.findViewById(R.id.categoryContainer);
         reportChart = view.findViewById(R.id.reportChart);
         comparisonChart = view.findViewById(R.id.comparisonChart);
+        reportsContent = view.findViewById(R.id.reportsContent);
+        reportsLoading = view.findViewById(R.id.reportsLoading);
         periodControl.setItems(new String[]{"Daily", "Weekly", "Monthly", "Yearly"},
                 new String[]{"daily", "weekly", "monthly", "yearly"});
         periodControl.setSelectedValue(period);
@@ -106,6 +110,8 @@ public class ReportsFragment extends Fragment {
         ReportRepository repository = new ReportRepository(requireContext());
         LocalDate[] range = repository.range(period, anchor);
         periodLabel.setText(periodLabel(period, range[0], range[1]));
+        reportsContent.setVisibility(View.GONE);
+        reportsLoading.setVisibility(View.VISIBLE);
         AppExecutors.io().execute(() -> {
             ReportSummary summary = repository.build(userId, period, anchor);
             AppExecutors.main(() -> {
@@ -130,6 +136,8 @@ public class ReportsFragment extends Fragment {
     }
 
     private void bind(ReportSummary summary) {
+        reportsLoading.setVisibility(View.GONE);
+        reportsContent.setVisibility(View.VISIBLE);
         reportIncome.setText(Money.format(summary.incomeMinor));
         reportExpense.setText(Money.format(summary.expenseMinor));
         reportNet.setText(Money.signed(summary.netMinor, summary.netMinor >= 0));

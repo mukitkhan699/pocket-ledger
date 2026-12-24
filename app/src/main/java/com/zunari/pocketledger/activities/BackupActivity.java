@@ -14,6 +14,7 @@ import com.zunari.pocketledger.R;
 import com.zunari.pocketledger.backup.BackupManager;
 import com.zunari.pocketledger.utils.AppExecutors;
 import com.zunari.pocketledger.utils.DateUtils;
+import com.zunari.pocketledger.utils.LoadingStateHelper;
 import com.zunari.pocketledger.utils.LocalAccount;
 import com.zunari.pocketledger.utils.Prefs;
 
@@ -31,6 +32,7 @@ public class BackupActivity extends AppCompatActivity {
     private static final int MAX_RESTORE_BYTES = 10 * 1024 * 1024;
 
     private TextView lastBackup;
+    private LoadingStateHelper loadingHelper;
     private final ActivityResultLauncher<String> createJson =
             registerForActivityResult(new ActivityResultContracts.CreateDocument("application/json"),
                     uri -> {
@@ -66,6 +68,9 @@ public class BackupActivity extends AppCompatActivity {
         findViewById(R.id.restoreButton).setOnClickListener(v ->
                 openRestore.launch(new String[]{"application/json", "text/plain",
                         "application/octet-stream"}));
+        loadingHelper = new LoadingStateHelper(
+                findViewById(R.id.backupContent),
+                findViewById(R.id.backupLoading));
         updateLastBackup();
     }
 
@@ -82,11 +87,13 @@ public class BackupActivity extends AppCompatActivity {
     private void exportJson(Uri uri) {
         final String userId = LocalAccount.userId(this);
         final android.content.Context appContext = getApplicationContext();
+        loadingHelper.showLoading();
         AppExecutors.io().execute(() -> {
             try {
                 String json = BackupManager.exportJson(appContext, userId);
                 write(uri, json.getBytes(StandardCharsets.UTF_8));
                 AppExecutors.main(() -> {
+                    loadingHelper.hideLoading();
                     if (isFinishing() || isDestroyed()) return;
                     Prefs.setLastBackupAt(this, DateUtils.nowIso());
                     updateLastBackup();
@@ -94,6 +101,7 @@ public class BackupActivity extends AppCompatActivity {
                 });
             } catch (Exception e) {
                 AppExecutors.main(() -> {
+                    loadingHelper.hideLoading();
                     if (!isFinishing() && !isDestroyed()) {
                         Toast.makeText(this, R.string.export_failed, Toast.LENGTH_LONG).show();
                     }
@@ -105,17 +113,20 @@ public class BackupActivity extends AppCompatActivity {
     private void exportCsv(Uri uri) {
         final String userId = LocalAccount.userId(this);
         final android.content.Context appContext = getApplicationContext();
+        loadingHelper.showLoading();
         AppExecutors.io().execute(() -> {
             try {
                 String csv = BackupManager.exportTransactionsCsv(appContext, userId);
                 write(uri, csv.getBytes(StandardCharsets.UTF_8));
                 AppExecutors.main(() -> {
+                    loadingHelper.hideLoading();
                     if (!isFinishing() && !isDestroyed()) {
                         Toast.makeText(this, R.string.export_complete, Toast.LENGTH_LONG).show();
                     }
                 });
             } catch (Exception e) {
                 AppExecutors.main(() -> {
+                    loadingHelper.hideLoading();
                     if (!isFinishing() && !isDestroyed()) {
                         Toast.makeText(this, R.string.export_failed, Toast.LENGTH_LONG).show();
                     }
@@ -146,6 +157,7 @@ public class BackupActivity extends AppCompatActivity {
     private void restore(Uri uri) {
         final String userId = LocalAccount.userId(this);
         final android.content.Context appContext = getApplicationContext();
+        loadingHelper.showLoading();
         AppExecutors.io().execute(() -> {
             try {
                 String json = read(uri);
@@ -154,12 +166,14 @@ public class BackupActivity extends AppCompatActivity {
                     Prefs.setLastBackupAt(this, DateUtils.nowIso());
                 }
                 AppExecutors.main(() -> {
+                    loadingHelper.hideLoading();
                     if (!isFinishing() && !isDestroyed()) {
                         Toast.makeText(this, R.string.restore_complete, Toast.LENGTH_LONG).show();
                     }
                 });
             } catch (Exception e) {
                 AppExecutors.main(() -> {
+                    loadingHelper.hideLoading();
                     if (!isFinishing() && !isDestroyed()) {
                         Toast.makeText(this, R.string.restore_failed, Toast.LENGTH_LONG).show();
                     }

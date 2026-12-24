@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Reusable empty state component for all screens.
+     Provides consistent iconography, text, and optional action button.
+     Usage: <include layout="@layout/empty_state" />
+     Variables: empty_icon (drawable), empty_title (string), empty_subtitle (string),
+                empty_action_text (string), empty_action_onClick (view onClick)
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="@dimen/space_24">
+
+    <LinearLayout
+        android:layout_width="72dp"
+        android:layout_height="72dp"
+        android:layout_marginBottom="@dimen/space_12"
+        android:background="@drawable/bg_pl_empty_graphic"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <ImageView
+            android:layout_width="43dp"
+            android:layout_height="43dp"
+            android:contentDescription="@string/empty_state_icon_description"
+            android:scaleType="centerInside"
+            android:src="@{empty_icon}" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/empty_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@{empty_title}"
+        android:textColor="#f5f7fb"
+        android:textSize="17sp"
+        android:textStyle="bold"
+        android:lineHeight="24sp" />
+
+    <TextView
+        android:id="@+id/empty_subtitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_4"
+        android:text="@{empty_subtitle}"
+        android:textColor="#9aa8b8"
+        android:textSize="13sp" />
+
+    <Button
+        android:id="@+id/empty_action_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_16"
+        android:background="@drawable/bg_pl_quick_add"
+        android:paddingHorizontal="@dimen/space_16"
+        android:paddingVertical="@dimen/space_8"
+        android:text="@{empty_action_text}"
+        android:textColor="#fff"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
+</LinearLayout>

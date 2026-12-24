@@ -16,6 +16,7 @@ import com.zunari.pocketledger.models.Loan;
 import com.zunari.pocketledger.repositories.LoanRepository;
 import com.zunari.pocketledger.utils.AppExecutors;
 import com.zunari.pocketledger.utils.Constants;
+import com.zunari.pocketledger.utils.LoadingStateHelper;
 import com.zunari.pocketledger.utils.Money;
 import com.zunari.pocketledger.utils.LocalAccount;
 
@@ -30,6 +31,7 @@ public class LoansActivity extends AppCompatActivity {
     private View empty;
     private LoanAdapter adapter;
     private String direction = "";
+    private LoadingStateHelper loadingHelper;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -56,6 +58,9 @@ public class LoansActivity extends AppCompatActivity {
         findViewById(R.id.backButton).setOnClickListener(v -> finish());
         findViewById(R.id.addLoanButton).setOnClickListener(v ->
                 startActivity(new Intent(this, EditLoanActivity.class)));
+        loadingHelper = new LoadingStateHelper(
+                findViewById(R.id.loansContent),
+                findViewById(R.id.loansLoading));
     }
 
     @Override
@@ -66,6 +71,7 @@ public class LoansActivity extends AppCompatActivity {
 
     private void load() {
         String userId = LocalAccount.userId(this);
+        loadingHelper.showLoading();
         AppExecutors.io().execute(() -> {
             LoanRepository repository = new LoanRepository(this);
             List<Loan> loans = direction.isEmpty()
@@ -74,6 +80,7 @@ public class LoansActivity extends AppCompatActivity {
             long borrowed = repository.outstanding(userId, Constants.LOAN_BORROWED);
             long lent = repository.outstanding(userId, Constants.LOAN_LENT);
             AppExecutors.main(() -> {
+                loadingHelper.hideLoading();
                 if (isFinishing()) {
                     return;
                 }

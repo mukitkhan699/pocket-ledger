@@ -264,4 +264,7 @@
     <string name="content_description_search">Search</string>
     <string name="developer">Developer</string>
     <string name="developer_value">Pocket Ledger Team</string>
+    <string name="loading">Loading…</string>
+    <string name="empty_state_icon_description">Empty state illustration</string>
+    <string name="content_description_notifications">Notifications</string>
 </resources>

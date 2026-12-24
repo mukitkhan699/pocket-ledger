@@ -24,6 +24,7 @@ import com.zunari.pocketledger.repositories.CategoryRepository;
 import com.zunari.pocketledger.utils.AppExecutors;
 import com.zunari.pocketledger.utils.CategoryIcons;
 import com.zunari.pocketledger.utils.Constants;
+import com.zunari.pocketledger.utils.LoadingStateHelper;
 import com.zunari.pocketledger.utils.LocalAccount;
 import com.zunari.pocketledger.utils.UiUtils;
 
@@ -38,6 +39,7 @@ public class CategoriesActivity extends AppCompatActivity {
     private View empty;
     private String filter = "";
     private List<Category> current = new ArrayList<>();
+    private LoadingStateHelper loadingHelper;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -68,6 +70,9 @@ public class CategoriesActivity extends AppCompatActivity {
         list.setAdapter(adapter);
         findViewById(R.id.backButton).setOnClickListener(v -> finish());
         findViewById(R.id.addCategoryButton).setOnClickListener(v -> showDialog(null));
+        loadingHelper = new LoadingStateHelper(
+                findViewById(R.id.categoriesContent),
+                findViewById(R.id.categoriesLoading));
     }
 
     @Override
@@ -79,9 +84,11 @@ public class CategoriesActivity extends AppCompatActivity {
     private void load() {
         String userId = LocalAccount.userId(this);
         String type = filter.isEmpty() ? null : filter;
+        loadingHelper.showLoading();
         AppExecutors.io().execute(() -> {
             List<Category> categories = repository.list(userId, type);
             AppExecutors.main(() -> {
+                loadingHelper.hideLoading();
                 if (isFinishing()) {
                     return;
                 }

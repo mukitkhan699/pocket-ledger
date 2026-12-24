@@ -31,6 +31,7 @@ import com.zunari.pocketledger.repositories.DashboardRepository;
 import com.zunari.pocketledger.repositories.TransactionRepository;
 import com.zunari.pocketledger.utils.AppExecutors;
 import com.zunari.pocketledger.utils.DateUtils;
+import com.zunari.pocketledger.utils.LoadingStateHelper;
 import com.zunari.pocketledger.utils.LocalAccount;
 import com.zunari.pocketledger.utils.Money;
 
@@ -67,6 +68,7 @@ public class DashboardFragment extends Fragment {
 
     // Quick add
     private View quickAddButton;
+    private LoadingStateHelper loadingHelper;
 
     private boolean balanceHidden = false;
     private long totalBalanceMinor;
@@ -123,6 +125,10 @@ public class DashboardFragment extends Fragment {
             // Placeholder - notifications not yet implemented
         });
 
+        loadingHelper = new LoadingStateHelper(
+                view.findViewById(R.id.dashboardContent),
+                view.findViewById(R.id.dashboardLoading));
+
         return view;
     }
 
@@ -159,11 +165,13 @@ public class DashboardFragment extends Fragment {
         final String fromIso = dateRange[0];
         final String toIso = dateRange[1];
 
+        loadingHelper.showLoading();
         AppExecutors.io().execute(() -> {
             DashboardRepository repository = new DashboardRepository(appContext);
             DashboardSummary summary = repository.load(userId(), fromIso, toIso);
 
             AppExecutors.main(() -> {
+                loadingHelper.hideLoading();
                 if (!isRefreshActive(generation)) return;
 
                 incomeAmount.setText(Money.format(summary.incomeMinor));

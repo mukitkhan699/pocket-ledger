@@ -56,6 +56,20 @@
 
         </LinearLayout>
 
+        <!-- Loan Filter Chips -->
+        <com.zunari.pocketledger.customviews.SegmentedControl
+            android:id="@+id/loanFilter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_marginEnd="14dp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="14dp"
+            android:background="@color/pl_line" />
+
         <!-- Summary Cards: Borrowed / Lent -->
         <LinearLayout
             android:layout_width="match_parent"

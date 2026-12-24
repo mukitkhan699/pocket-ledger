@@ -43,6 +43,18 @@
                 android:textSize="31sp"
                 android:textStyle="bold" />
 
+            <ImageButton
+                android:id="@+id/addCategoryButton"
+                android:layout_width="45dp"
+                android:layout_height="45dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_pl_quick_add"
+                android:contentDescription="@string/new_category"
+                android:padding="12dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_add"
+                app:tint="#f5f7fb" />
+
         </LinearLayout>
 
         <!-- Category Filter Chips -->

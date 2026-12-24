@@ -93,18 +93,17 @@ public class BackupActivity extends AppCompatActivity {
                 String json = BackupManager.exportJson(appContext, userId);
                 write(uri, json.getBytes(StandardCharsets.UTF_8));
                 AppExecutors.main(() -> {
-                    loadingHelper.hideLoading();
                     if (isFinishing() || isDestroyed()) return;
+                    loadingHelper.hideLoading();
                     Prefs.setLastBackupAt(this, DateUtils.nowIso());
                     updateLastBackup();
                     Toast.makeText(this, R.string.export_complete, Toast.LENGTH_LONG).show();
                 });
             } catch (Exception e) {
                 AppExecutors.main(() -> {
+                    if (isFinishing() || isDestroyed()) return;
                     loadingHelper.hideLoading();
-                    if (!isFinishing() && !isDestroyed()) {
-                        Toast.makeText(this, R.string.export_failed, Toast.LENGTH_LONG).show();
-                    }
+                    Toast.makeText(this, R.string.export_failed, Toast.LENGTH_LONG).show();
                 });
             }
         });
@@ -119,17 +118,15 @@ public class BackupActivity extends AppCompatActivity {
                 String csv = BackupManager.exportTransactionsCsv(appContext, userId);
                 write(uri, csv.getBytes(StandardCharsets.UTF_8));
                 AppExecutors.main(() -> {
+                    if (isFinishing() || isDestroyed()) return;
                     loadingHelper.hideLoading();
-                    if (!isFinishing() && !isDestroyed()) {
-                        Toast.makeText(this, R.string.export_complete, Toast.LENGTH_LONG).show();
-                    }
+                    Toast.makeText(this, R.string.export_complete, Toast.LENGTH_LONG).show();
                 });
             } catch (Exception e) {
                 AppExecutors.main(() -> {
+                    if (isFinishing() || isDestroyed()) return;
                     loadingHelper.hideLoading();
-                    if (!isFinishing() && !isDestroyed()) {
-                        Toast.makeText(this, R.string.export_failed, Toast.LENGTH_LONG).show();
-                    }
+                    Toast.makeText(this, R.string.export_failed, Toast.LENGTH_LONG).show();
                 });
             }
         });
@@ -162,21 +159,20 @@ public class BackupActivity extends AppCompatActivity {
             try {
                 String json = read(uri);
                 int imported = BackupManager.restoreJson(appContext, userId, json);
-                if (imported > 0) {
-                    Prefs.setLastBackupAt(this, DateUtils.nowIso());
-                }
                 AppExecutors.main(() -> {
+                    if (isFinishing() || isDestroyed()) return;
                     loadingHelper.hideLoading();
-                    if (!isFinishing() && !isDestroyed()) {
-                        Toast.makeText(this, R.string.restore_complete, Toast.LENGTH_LONG).show();
+                    if (imported > 0) {
+                        Prefs.setLastBackupAt(this, DateUtils.nowIso());
+                        updateLastBackup();
                     }
+                    Toast.makeText(this, R.string.restore_complete, Toast.LENGTH_LONG).show();
                 });
             } catch (Exception e) {
                 AppExecutors.main(() -> {
+                    if (isFinishing() || isDestroyed()) return;
                     loadingHelper.hideLoading();
-                    if (!isFinishing() && !isDestroyed()) {
-                        Toast.makeText(this, R.string.restore_failed, Toast.LENGTH_LONG).show();
-                    }
+                    Toast.makeText(this, R.string.restore_failed, Toast.LENGTH_LONG).show();
                 });
             }
         });

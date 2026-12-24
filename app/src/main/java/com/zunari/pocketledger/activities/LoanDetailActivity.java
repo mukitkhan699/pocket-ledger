@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -21,8 +22,10 @@ import com.zunari.pocketledger.repositories.LoanRepository;
 import com.zunari.pocketledger.utils.AppExecutors;
 import com.zunari.pocketledger.utils.Constants;
 import com.zunari.pocketledger.utils.DateUtils;
+import com.zunari.pocketledger.utils.LoadingStateHelper;
 import com.zunari.pocketledger.utils.Money;
 import com.zunari.pocketledger.utils.LocalAccount;
+import com.zunari.pocketledger.utils.SubmissionGuard;
 import com.zunari.pocketledger.utils.UiUtils;
 
 import java.time.LocalDate;
@@ -37,6 +40,9 @@ public class LoanDetailActivity extends AppCompatActivity {
     private LoanRepository repository;
     private RepaymentAdapter adapter;
     private View repaymentsEmpty;
+    private LoadingStateHelper loadingHelper;
+    private final SubmissionGuard repaymentGuard = new SubmissionGuard();
+    private final SubmissionGuard deleteGuard = new SubmissionGuard();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -49,6 +55,9 @@ public class LoanDetailActivity extends AppCompatActivity {
         }
         repository = new LoanRepository(this);
         repaymentsEmpty = findViewById(R.id.repaymentsEmpty);
+        loadingHelper = new LoadingStateHelper(
+                findViewById(R.id.loanDetailContent),
+                findViewById(R.id.loanDetailLoading));
         adapter = new RepaymentAdapter(this::confirmDeleteRepayment);
         androidx.recyclerview.widget.RecyclerView list = findViewById(R.id.repaymentsContainer);
         list.setLayoutManager(new androidx.recyclerview.widget.LinearLayoutManager(this));
@@ -76,7 +85,7 @@ public class LoanDetailActivity extends AppCompatActivity {
             Loan loaded = repository.findLoan(userId, loanId);
             List<LoanRepayment> repayments = repository.repayments(userId, loanId);
             AppExecutors.main(() -> {
-                if (isFinishing()) {
+                if (isFinishing() || isDestroyed()) {
                     return;
                 }
                 if (loaded == null) {
@@ -85,6 +94,7 @@ public class LoanDetailActivity extends AppCompatActivity {
                 }
                 loan = loaded;
                 bind(loaded, repayments);
+                loadingHelper.hideLoading();
             });
         });
     }
@@ -118,14 +128,20 @@ public class LoanDetailActivity extends AppCompatActivity {
         TextInputEditText amountInput = view.findViewById(R.id.repaymentAmountInput);
         TextInputEditText notesInput = view.findViewById(R.id.repaymentNotesInput);
         TextView dateValue = view.findViewById(R.id.repaymentDateValue);
+        View dateRow = view.findViewById(R.id.repaymentDateRow);
+        View savingIndicator = view.findViewById(R.id.repaymentSavingIndicator);
+        View modalClose = view.findViewById(R.id.repaymentModalClose);
         final LocalDate[] date = {DateUtils.today()};
         dateValue.setText(DateUtils.dateForDisplay(date[0]));
-        view.findViewById(R.id.repaymentDateRow).setOnClickListener(v ->
+        dateRow.setOnClickListener(v -> {
+            if (!repaymentGuard.isInFlight()) {
                 new DatePickerDialog(this, (picker, year, month, dayOfMonth) -> {
                     date[0] = LocalDate.of(year, month + 1, dayOfMonth);
                     dateValue.setText(DateUtils.dateForDisplay(date[0]));
                 }, date[0].getYear(), date[0].getMonthValue() - 1,
-                        date[0].getDayOfMonth()).show());
+                        date[0].getDayOfMonth()).show();
+            }
+        });
 
         AlertDialog dialog = new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.record_repayment)
@@ -133,73 +149,177 @@ public class LoanDetailActivity extends AppCompatActivity {
                 .setNegativeButton(R.string.cancel, null)
                 .setPositiveButton(R.string.save, null)
                 .create();
-        dialog.setOnShowListener(d -> dialog.getButton(AlertDialog.BUTTON_POSITIVE)
-                .setOnClickListener(v -> {
-                    String text = amountInput.getText() == null
-                            ? "" : amountInput.getText().toString();
-                    if (!Money.isValidPositive(text)) {
-                        amountInput.setError(getString(R.string.error_amount));
-                        return;
+        if (modalClose != null) {
+            modalClose.setOnClickListener(v -> {
+                if (!repaymentGuard.isInFlight()) {
+                    dialog.dismiss();
+                }
+            });
+        }
+        dialog.setOnShowListener(d -> {
+            Button positive = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
+            Button negative = dialog.getButton(AlertDialog.BUTTON_NEGATIVE);
+            positive.setOnClickListener(v -> {
+                if (repaymentGuard.isInFlight()) {
+                    return;
+                }
+                amountInput.setError(null);
+                String text = amountInput.getText() == null
+                        ? "" : amountInput.getText().toString();
+                if (!Money.isValidPositive(text)) {
+                    amountInput.setError(getString(R.string.error_amount));
+                    return;
+                }
+                long amountMinor = Money.parseMinor(text);
+                long remainingMinor = Math.max(0, loan.principalMinor - loan.repaidMinor);
+                if (amountMinor > remainingMinor) {
+                    amountInput.setError(getString(R.string.error_repayment_too_large));
+                    return;
+                }
+                String notes = notesInput.getText() == null
+                        ? null : notesInput.getText().toString().trim();
+                if (notes != null && notes.isEmpty()) {
+                    notes = null;
+                }
+                String userId = LocalAccount.userId(this);
+                String finalNotes = notes;
+                if (!repaymentGuard.begin()) {
+                    return;
+                }
+                positive.setEnabled(false);
+                if (negative != null) {
+                    negative.setEnabled(false);
+                }
+                if (modalClose != null) {
+                    modalClose.setEnabled(false);
+                }
+                amountInput.setEnabled(false);
+                notesInput.setEnabled(false);
+                dateRow.setEnabled(false);
+                dateRow.setClickable(false);
+                dateRow.setAlpha(0.5f);
+                savingIndicator.setVisibility(View.VISIBLE);
+                dialog.setCancelable(false);
+                dialog.setCanceledOnTouchOutside(false);
+                AppExecutors.io().execute(() -> {
+                    boolean failed = false;
+                    String failureMessage = null;
+                    try {
+                        repository.addRepayment(userId, loanId, amountMinor,
+                                date[0].toString(), finalNotes);
+                    } catch (IllegalArgumentException e) {
+                        failed = true;
+                        failureMessage = e.getMessage();
+                    } catch (Exception e) {
+                        failed = true;
                     }
-                    long amountMinor = Money.parseMinor(text);
-                    long remainingMinor = Math.max(0, loan.principalMinor - loan.repaidMinor);
-                    if (amountMinor > remainingMinor) {
-                        amountInput.setError(getString(R.string.error_repayment_too_large));
-                        return;
-                    }
-                    String notes = notesInput.getText() == null
-                            ? null : notesInput.getText().toString().trim();
-                    if (notes != null && notes.isEmpty()) {
-                        notes = null;
-                    }
-                    String userId = LocalAccount.userId(this);
-                    String finalNotes = notes;
-                    AppExecutors.io().execute(() -> {
-                        try {
-                            repository.addRepayment(userId, loanId, amountMinor,
-                                    date[0].toString(), finalNotes);
-                            AppExecutors.main(() -> {
-                                dialog.dismiss();
-                                if (!isFinishing()) {
-                                    load();
-                                }
-                            });
-                        } catch (IllegalArgumentException e) {
-                            AppExecutors.main(() -> amountInput.setError(e.getMessage()));
+                    final boolean hadError = failed;
+                    final String message = failureMessage;
+                    AppExecutors.main(() -> {
+                        repaymentGuard.end();
+                        if (isFinishing() || isDestroyed()) {
+                            return;
+                        }
+                        positive.setEnabled(true);
+                        if (negative != null) {
+                            negative.setEnabled(true);
+                        }
+                        if (modalClose != null) {
+                            modalClose.setEnabled(true);
+                        }
+                        amountInput.setEnabled(true);
+                        notesInput.setEnabled(true);
+                        dateRow.setEnabled(true);
+                        dateRow.setClickable(true);
+                        dateRow.setAlpha(1f);
+                        savingIndicator.setVisibility(View.GONE);
+                        dialog.setCancelable(true);
+                        dialog.setCanceledOnTouchOutside(true);
+                        if (!hadError) {
+                            dialog.dismiss();
+                            load();
+                        } else {
+                            amountInput.setError(message != null && !message.trim().isEmpty()
+                                    ? message : getString(R.string.error_save_failed));
                         }
                     });
-                }));
+                });
+            });
+        });
         dialog.show();
     }
 
     private void confirmDeleteRepayment(LoanRepayment repayment) {
+        if (deleteGuard.isInFlight()) {
+            return;
+        }
         String userId = LocalAccount.userId(this);
         UiUtils.confirm(this, getString(R.string.delete_repayment),
                 getString(R.string.delete_repayment_confirm), getString(R.string.yes_delete),
-                () -> AppExecutors.io().execute(() -> {
-                    repository.deleteRepayment(userId, repayment.id);
-                    AppExecutors.main(() -> {
-                        if (!isFinishing()) {
-                            load();
+                () -> {
+                    if (!deleteGuard.begin()) {
+                        return;
+                    }
+                    loadingHelper.showLoading();
+                    AppExecutors.io().execute(() -> {
+                        boolean success = true;
+                        try {
+                            repository.deleteRepayment(userId, repayment.id);
+                        } catch (Exception e) {
+                            success = false;
                         }
+                        final boolean deleted = success;
+                        AppExecutors.main(() -> {
+                            deleteGuard.end();
+                            if (isFinishing() || isDestroyed()) {
+                                return;
+                            }
+                            if (deleted) {
+                                load();
+                            } else {
+                                loadingHelper.hideLoading();
+                                Toast.makeText(this, R.string.error_delete_failed,
+                                        Toast.LENGTH_LONG).show();
+                            }
+                        });
                     });
-                }));
+                });
     }
 
     private void confirmDeleteLoan() {
-        if (loan == null) {
+        if (loan == null || deleteGuard.isInFlight()) {
             return;
         }
         String userId = LocalAccount.userId(this);
         UiUtils.confirm(this, getString(R.string.confirm_delete_loan),
                 getString(R.string.delete_loan_confirm), getString(R.string.yes_delete),
-                () -> AppExecutors.io().execute(() -> {
-                    repository.deleteLoan(userId, loan.id);
-                    AppExecutors.main(() -> {
-                        if (!isFinishing()) {
-                            finish();
+                () -> {
+                    if (!deleteGuard.begin()) {
+                        return;
+                    }
+                    loadingHelper.showLoading();
+                    AppExecutors.io().execute(() -> {
+                        boolean success = true;
+                        try {
+                            repository.deleteLoan(userId, loan.id);
+                        } catch (Exception e) {
+                            success = false;
                         }
+                        final boolean deleted = success;
+                        AppExecutors.main(() -> {
+                            deleteGuard.end();
+                            if (isFinishing() || isDestroyed()) {
+                                return;
+                            }
+                            if (deleted) {
+                                finish();
+                            } else {
+                                loadingHelper.hideLoading();
+                                Toast.makeText(this, R.string.error_delete_failed,
+                                        Toast.LENGTH_LONG).show();
+                            }
+                        });
                     });
-                }));
+                });
     }
 }

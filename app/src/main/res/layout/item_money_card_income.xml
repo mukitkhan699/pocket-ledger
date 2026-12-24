@@ -30,7 +30,7 @@
                 android:layout_width="30dp"
                 android:layout_height="30dp"
                 android:background="@drawable/bg_pl_money_income_icon"
-                android:contentDescription="@string/content_description_category_icon"
+                android:importantForAccessibility="no"
                 android:scaleType="centerInside"
                 android:src="@drawable/ic_pl_money_income" />
 
@@ -68,6 +68,7 @@
             <ImageView
                 android:layout_width="14dp"
                 android:layout_height="14dp"
+                android:importantForAccessibility="no"
                 android:src="@drawable/ic_calendar"
                 android:tint="#bbc5d0" />
 

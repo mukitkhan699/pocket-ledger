@@ -74,6 +74,7 @@
                         <ImageView
                             android:layout_width="13dp"
                             android:layout_height="13dp"
+                            android:importantForAccessibility="no"
                             android:src="@drawable/ic_calendar"
                             android:tint="#a4afbe" />
 
@@ -90,8 +91,8 @@
 
                 <ImageButton
                     android:id="@+id/notificationButton"
-                    android:layout_width="45dp"
-                    android:layout_height="45dp"
+                    android:layout_width="@dimen/pl_icon_button_size"
+                    android:layout_height="@dimen/pl_icon_button_size"
                     android:background="@android:color/transparent"
                     android:contentDescription="@string/content_description_notifications"
                     android:padding="0dp"
@@ -142,7 +143,7 @@
                                     android:layout_width="30dp"
                                     android:layout_height="30dp"
                                     android:background="@drawable/bg_pl_money_income_icon"
-                                    android:contentDescription="@string/content_description_category_icon"
+                                    android:importantForAccessibility="no"
                                     android:scaleType="centerInside"
                                     android:src="@drawable/ic_pl_money_income" />
 
@@ -178,6 +179,7 @@
                                 <ImageView
                                     android:layout_width="14dp"
                                     android:layout_height="14dp"
+                                    android:importantForAccessibility="no"
                                     android:src="@drawable/ic_calendar"
                                     android:tint="#bbc5d0" />
 
@@ -220,7 +222,7 @@
                                     android:layout_width="30dp"
                                     android:layout_height="30dp"
                                     android:background="@drawable/bg_pl_money_expense_icon"
-                                    android:contentDescription="@string/content_description_category_icon"
+                                    android:importantForAccessibility="no"
                                     android:scaleType="centerInside"
                                     android:src="@drawable/ic_pl_money_expense" />
 
@@ -256,6 +258,7 @@
                                 <ImageView
                                     android:layout_width="14dp"
                                     android:layout_height="14dp"
+                                    android:importantForAccessibility="no"
                                     android:src="@drawable/ic_calendar"
                                     android:tint="#bbc5d0" />
 

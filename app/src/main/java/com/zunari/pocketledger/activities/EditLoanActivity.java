@@ -17,6 +17,7 @@ import com.zunari.pocketledger.utils.Constants;
 import com.zunari.pocketledger.utils.DateUtils;
 import com.zunari.pocketledger.utils.Money;
 import com.zunari.pocketledger.utils.LocalAccount;
+import com.zunari.pocketledger.utils.SubmissionGuard;
 
 import java.time.LocalDate;
 
@@ -31,12 +32,15 @@ public class EditLoanActivity extends AppCompatActivity {
     private TextView dateValue;
     private TextView errorText;
     private View saveButton;
+    private View savingIndicator;
+    private View backButton;
+    private View dateRow;
 
     private String loanId;
     private Loan existing;
     private String direction = Constants.LOAN_BORROWED;
     private LocalDate date = DateUtils.today();
-    private boolean saving;
+    private final SubmissionGuard saveGuard = new SubmissionGuard();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -50,14 +54,25 @@ public class EditLoanActivity extends AppCompatActivity {
         dateValue = findViewById(R.id.dateValue);
         errorText = findViewById(R.id.editError);
         saveButton = findViewById(R.id.saveButton);
+        savingIndicator = findViewById(R.id.savingIndicator);
+        backButton = findViewById(R.id.backButton);
+        dateRow = findViewById(R.id.dateRow);
 
         directionControl.setItems(new String[]{"Borrowed", "Lent"},
                 new String[]{Constants.LOAN_BORROWED, Constants.LOAN_LENT});
         directionControl.setSelectedValue(direction);
         directionControl.setOnSelectionChanged((index, value) -> direction = value);
         updateDate();
-        findViewById(R.id.backButton).setOnClickListener(v -> finish());
-        findViewById(R.id.dateRow).setOnClickListener(v -> pickDate());
+        backButton.setOnClickListener(v -> {
+            if (!saveGuard.isInFlight()) {
+                finish();
+            }
+        });
+        dateRow.setOnClickListener(v -> {
+            if (!saveGuard.isInFlight()) {
+                pickDate();
+            }
+        });
         saveButton.setOnClickListener(v -> save());
         load();
     }
@@ -103,7 +118,7 @@ public class EditLoanActivity extends AppCompatActivity {
     }
 
     private void save() {
-        if (saving) {
+        if (saveGuard.isInFlight()) {
             return;
         }
         hideError();
@@ -137,18 +152,44 @@ public class EditLoanActivity extends AppCompatActivity {
         loan.principalMinor = principalMinor;
         loan.loanDate = date.toString();
         loan.description = notes;
-        saving = true;
-        saveButton.setEnabled(false);
+        if (!saveGuard.begin()) {
+            return;
+        }
+        setSaving(true);
         AppExecutors.io().execute(() -> {
-            new LoanRepository(this).saveLoan(loan);
+            boolean saved = true;
+            try {
+                new LoanRepository(this).saveLoan(loan);
+            } catch (Exception e) {
+                saved = false;
+            }
+            final boolean success = saved;
             AppExecutors.main(() -> {
-                saving = false;
-                saveButton.setEnabled(true);
-                if (!isFinishing()) {
+                saveGuard.end();
+                if (isFinishing() || isDestroyed()) {
+                    return;
+                }
+                setSaving(false);
+                if (success) {
                     finish();
+                } else {
+                    showError(getString(R.string.error_save_failed));
                 }
             });
         });
+    }
+
+    private void setSaving(boolean saving) {
+        savingIndicator.setVisibility(saving ? View.VISIBLE : View.GONE);
+        saveButton.setEnabled(!saving);
+        backButton.setEnabled(!saving);
+        personInput.setEnabled(!saving);
+        principalInput.setEnabled(!saving);
+        notesInput.setEnabled(!saving);
+        directionControl.setControlEnabled(!saving);
+        dateRow.setEnabled(!saving);
+        dateRow.setClickable(!saving);
+        dateRow.setAlpha(saving ? 0.5f : 1f);
     }
 
     private void showError(String message) {

@@ -58,8 +58,8 @@
 
     <ImageButton
         android:id="@+id/repaymentDelete"
-        android:layout_width="39dp"
-        android:layout_height="39dp"
+        android:layout_width="@dimen/list_action_size"
+        android:layout_height="@dimen/list_action_size"
         android:layout_marginStart="8dp"
         android:background="@android:color/transparent"
         android:contentDescription="@string/content_description_delete"

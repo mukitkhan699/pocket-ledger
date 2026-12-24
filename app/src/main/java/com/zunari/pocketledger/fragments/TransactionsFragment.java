@@ -38,6 +38,7 @@ import com.zunari.pocketledger.utils.AppExecutors;
 import com.zunari.pocketledger.utils.DateUtils;
 import com.zunari.pocketledger.utils.Money;
 import com.zunari.pocketledger.utils.LocalAccount;
+import com.zunari.pocketledger.utils.RequestGeneration;
 import com.zunari.pocketledger.utils.UiUtils;
 
 import java.time.LocalDate;
@@ -75,6 +76,7 @@ public class TransactionsFragment extends Fragment {
     private LocalDate toDate;
     private long totalIncomeMinor;
     private long totalExpenseMinor;
+    private final RequestGeneration loadGeneration = new RequestGeneration();
 
     @Nullable
     @Override
@@ -176,7 +178,14 @@ public class TransactionsFragment extends Fragment {
         load();
     }
 
+    @Override
+    public void onDestroyView() {
+        loadGeneration.invalidate();
+        super.onDestroyView();
+    }
+
     private void load() {
+        final int generation = loadGeneration.next();
         String userId = LocalAccount.userId(requireContext());
         String search = searchInput.getText() == null ? "" : searchInput.getText().toString().trim();
         String fromIso = fromDate == null ? null : DateUtils.startOfDayIso(fromDate);
@@ -187,7 +196,8 @@ public class TransactionsFragment extends Fragment {
             List<Transaction> transactions = new TransactionRepository(appContext)
                     .query(userId, search, categoryId, type, fromIso, toIso, sort);
             AppExecutors.main(() -> {
-                if (!isAdded()) {
+                if (!isAdded() || getView() == null
+                        || !loadGeneration.isCurrent(generation)) {
                     return;
                 }
                 adapter.setItems(transactions);

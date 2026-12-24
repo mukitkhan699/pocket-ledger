@@ -23,6 +23,7 @@ import com.zunari.pocketledger.utils.CategoryIcons;
 import com.zunari.pocketledger.utils.DateUtils;
 import com.zunari.pocketledger.utils.Money;
 import com.zunari.pocketledger.utils.LocalAccount;
+import com.zunari.pocketledger.utils.RequestGeneration;
 
 import java.time.LocalDate;
 import java.time.YearMonth;
@@ -48,6 +49,7 @@ public class ReportsFragment extends Fragment {
     private View reportsLoading;
     private LocalDate anchor = DateUtils.today();
     private String period = "monthly";
+    private final RequestGeneration loadGeneration = new RequestGeneration();
 
     @Nullable
     @Override
@@ -87,6 +89,12 @@ public class ReportsFragment extends Fragment {
         load();
     }
 
+    @Override
+    public void onDestroyView() {
+        loadGeneration.invalidate();
+        super.onDestroyView();
+    }
+
     private void shift(int direction) {
         switch (period) {
             case "daily":
@@ -106,6 +114,7 @@ public class ReportsFragment extends Fragment {
     }
 
     private void load() {
+        final int generation = loadGeneration.next();
         String userId = LocalAccount.userId(requireContext());
         ReportRepository repository = new ReportRepository(requireContext());
         LocalDate[] range = repository.range(period, anchor);
@@ -115,9 +124,11 @@ public class ReportsFragment extends Fragment {
         AppExecutors.io().execute(() -> {
             ReportSummary summary = repository.build(userId, period, anchor);
             AppExecutors.main(() -> {
-                if (isAdded()) {
-                    bind(summary);
+                if (!isAdded() || getView() == null
+                        || !loadGeneration.isCurrent(generation)) {
+                    return;
                 }
+                bind(summary);
             });
         });
     }

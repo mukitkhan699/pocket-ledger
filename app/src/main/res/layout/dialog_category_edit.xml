@@ -25,8 +25,8 @@
 
         <Button
             android:id="@+id/modalClose"
-            android:layout_width="34dp"
-            android:layout_height="34dp"
+            android:layout_width="@dimen/pl_modal_close_size"
+            android:layout_height="@dimen/pl_modal_close_size"
             android:background="#1b2b30"
             android:contentDescription="@string/content_description_back"
             android:gravity="center"
@@ -110,5 +110,29 @@
         android:layout_marginTop="7dp"
         android:background="@drawable/bg_pl_field"
         android:paddingHorizontal="@dimen/space_10" />
+
+    <LinearLayout
+        android:id="@+id/categorySavingIndicator"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_12"
+        android:accessibilityLiveRegion="polite"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+        <ProgressBar
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:indeterminateTint="#10e89d" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_8"
+            android:text="@string/saving"
+            android:textColor="#9aa8b8"
+            android:textSize="13sp" />
+    </LinearLayout>
 
 </LinearLayout>

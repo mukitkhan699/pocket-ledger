@@ -22,6 +22,7 @@ import com.zunari.pocketledger.utils.Constants;
 import com.zunari.pocketledger.utils.DateUtils;
 import com.zunari.pocketledger.utils.Money;
 import com.zunari.pocketledger.utils.LocalAccount;
+import com.zunari.pocketledger.utils.SubmissionGuard;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -45,6 +46,10 @@ public class EditTransactionActivity extends AppCompatActivity {
     private TextView timeValue;
     private TextView errorText;
     private View saveButton;
+    private View savingIndicator;
+    private View backButton;
+    private View dateRow;
+    private View timeRow;
 
     private String transactionId;
     private Transaction existing;
@@ -54,7 +59,7 @@ public class EditTransactionActivity extends AppCompatActivity {
     private LocalDate date = DateUtils.today();
     private LocalTime time = LocalTime.now(DateUtils.ZONE).withSecond(0).withNano(0);
     private String type = Constants.TYPE_EXPENSE;
-    private boolean saving;
+    private final SubmissionGuard saveGuard = new SubmissionGuard();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -70,6 +75,10 @@ public class EditTransactionActivity extends AppCompatActivity {
         timeValue = findViewById(R.id.timeValue);
         errorText = findViewById(R.id.editError);
         saveButton = findViewById(R.id.saveButton);
+        savingIndicator = findViewById(R.id.savingIndicator);
+        backButton = findViewById(R.id.backButton);
+        dateRow = findViewById(R.id.dateRow);
+        timeRow = findViewById(R.id.timeRow);
 
         typeControl.setItems(new String[]{"Expense", "Income"},
                 new String[]{Constants.TYPE_EXPENSE, Constants.TYPE_INCOME});
@@ -82,9 +91,21 @@ public class EditTransactionActivity extends AppCompatActivity {
         });
         updateDate();
         updateTime();
-        findViewById(R.id.backButton).setOnClickListener(v -> finish());
-        findViewById(R.id.dateRow).setOnClickListener(v -> pickDate());
-        findViewById(R.id.timeRow).setOnClickListener(v -> pickTime());
+        backButton.setOnClickListener(v -> {
+            if (!saveGuard.isInFlight()) {
+                finish();
+            }
+        });
+        dateRow.setOnClickListener(v -> {
+            if (!saveGuard.isInFlight()) {
+                pickDate();
+            }
+        });
+        timeRow.setOnClickListener(v -> {
+            if (!saveGuard.isInFlight()) {
+                pickTime();
+            }
+        });
         categoryInput.setOnItemClickListener((parent, view, position, id) -> {
             if (position >= 0 && position < categories.size()) {
                 Category category = categories.get(position);
@@ -197,7 +218,7 @@ public class EditTransactionActivity extends AppCompatActivity {
     }
 
     private void save() {
-        if (saving) {
+        if (saveGuard.isInFlight()) {
             return;
         }
         hideError();
@@ -232,18 +253,48 @@ public class EditTransactionActivity extends AppCompatActivity {
         transaction.description = description;
         transaction.notes = notes;
         transaction.occurredAt = DateUtils.atLocalDateTime(date, time.getHour(), time.getMinute());
-        saving = true;
-        saveButton.setEnabled(false);
+        if (!saveGuard.begin()) {
+            return;
+        }
+        setSaving(true);
         AppExecutors.io().execute(() -> {
-            new TransactionRepository(this).save(transaction);
+            boolean saved = true;
+            try {
+                new TransactionRepository(this).save(transaction);
+            } catch (Exception e) {
+                saved = false;
+            }
+            final boolean success = saved;
             AppExecutors.main(() -> {
-                saving = false;
-                saveButton.setEnabled(true);
-                if (!isFinishing()) {
+                saveGuard.end();
+                if (isFinishing() || isDestroyed()) {
+                    return;
+                }
+                setSaving(false);
+                if (success) {
                     finish();
+                } else {
+                    showError(getString(R.string.error_save_failed));
                 }
             });
         });
+    }
+
+    private void setSaving(boolean saving) {
+        savingIndicator.setVisibility(saving ? View.VISIBLE : View.GONE);
+        saveButton.setEnabled(!saving);
+        backButton.setEnabled(!saving);
+        amountInput.setEnabled(!saving);
+        categoryInput.setEnabled(!saving);
+        descriptionInput.setEnabled(!saving);
+        notesInput.setEnabled(!saving);
+        typeControl.setControlEnabled(!saving);
+        dateRow.setEnabled(!saving);
+        dateRow.setClickable(!saving);
+        dateRow.setAlpha(saving ? 0.5f : 1f);
+        timeRow.setEnabled(!saving);
+        timeRow.setClickable(!saving);
+        timeRow.setAlpha(saving ? 0.5f : 1f);
     }
 
     private Category resolveCategory() {

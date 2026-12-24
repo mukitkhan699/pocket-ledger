@@ -82,6 +82,16 @@ public class SegmentedControl extends LinearLayout {
         return selectedIndex;
     }
 
+    public void setControlEnabled(boolean enabled) {
+        setEnabled(enabled);
+        for (TextView button : buttons) {
+            button.setEnabled(enabled);
+            button.setClickable(enabled);
+            button.setFocusable(enabled);
+            button.setAlpha(enabled ? 1f : 0.5f);
+        }
+    }
+
     public void setOnSelectionChanged(OnSelectionChanged listener) {
         this.listener = listener;
     }

@@ -7,7 +7,7 @@
     <dimen name="list_item_padding">12dp</dimen>
     <dimen name="list_icon_size">42dp</dimen>
     <dimen name="list_icon_padding">10dp</dimen>
-    <dimen name="list_action_size">36dp</dimen>
+    <dimen name="list_action_size">48dp</dimen>
     <dimen name="list_amount_max_width">144dp</dimen>
     <dimen name="settings_row_padding">14dp</dimen>
 </resources>

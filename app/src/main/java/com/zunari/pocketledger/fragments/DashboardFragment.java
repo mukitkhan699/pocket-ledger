@@ -9,7 +9,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.ImageButton;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -34,6 +33,7 @@ import com.zunari.pocketledger.utils.DateUtils;
 import com.zunari.pocketledger.utils.LoadingStateHelper;
 import com.zunari.pocketledger.utils.LocalAccount;
 import com.zunari.pocketledger.utils.Money;
+import com.zunari.pocketledger.utils.RequestGeneration;
 
 import java.time.LocalDate;
 import java.time.YearMonth;
@@ -46,7 +46,6 @@ public class DashboardFragment extends Fragment {
     private TextView greetingText;
     private TextView userName;
     private TextView dateText;
-    private ImageView avatar;
     private ImageButton notificationButton;
 
     // Money cards
@@ -76,7 +75,7 @@ public class DashboardFragment extends Fragment {
     private LocalDate customStartDate;
     private LocalDate customEndDate;
 
-    private int refreshGeneration = 0;
+    private final RequestGeneration refreshGeneration = new RequestGeneration();
 
     @Nullable
     @Override
@@ -88,7 +87,6 @@ public class DashboardFragment extends Fragment {
         greetingText = view.findViewById(R.id.greetingText);
         userName = view.findViewById(R.id.userName);
         dateText = view.findViewById(R.id.dateText);
-        avatar = view.findViewById(R.id.avatar);
         notificationButton = view.findViewById(R.id.notificationButton);
 
         // Money cards
@@ -138,6 +136,12 @@ public class DashboardFragment extends Fragment {
         refresh();
     }
 
+    @Override
+    public void onDestroyView() {
+        refreshGeneration.invalidate();
+        super.onDestroyView();
+    }
+
     public void refresh() {
         if (!isAdded() || getView() == null) {
             return;
@@ -147,8 +151,6 @@ public class DashboardFragment extends Fragment {
         dateText.setText(DateUtils.dateForDisplay(DateUtils.today()));
         String name = LocalAccount.displayName(requireContext());
         userName.setText(name);
-        String firstLetter = name.substring(0, 1).toUpperCase();
-        avatar.setContentDescription(firstLetter);
 
         refreshData();
     }
@@ -159,19 +161,19 @@ public class DashboardFragment extends Fragment {
         }
 
         final Context appContext = requireContext().getApplicationContext();
-        final int generation = ++refreshGeneration;
+        final int generation = refreshGeneration.next();
         final String filter = currentDateFilter;
         final String[] dateRange = getDateRangeForFilter(filter);
         final String fromIso = dateRange[0];
         final String toIso = dateRange[1];
+        final String userId = LocalAccount.userId(appContext);
 
         loadingHelper.showLoading();
         AppExecutors.io().execute(() -> {
             DashboardRepository repository = new DashboardRepository(appContext);
-            DashboardSummary summary = repository.load(userId(), fromIso, toIso);
+            DashboardSummary summary = repository.load(userId, fromIso, toIso);
 
             AppExecutors.main(() -> {
-                loadingHelper.hideLoading();
                 if (!isRefreshActive(generation)) return;
 
                 incomeAmount.setText(Money.format(summary.incomeMinor));
@@ -179,19 +181,14 @@ public class DashboardFragment extends Fragment {
 
                 totalBalanceMinor = summary.totalBalanceMinor;
 
-                loadRecentTransactions(appContext, generation, userId(), fromIso, toIso);
-
                 updateSavingsSummary(summary);
+                loadRecentTransactions(appContext, generation, userId, fromIso, toIso);
             });
         });
     }
 
-    private String userId() {
-        return com.zunari.pocketledger.utils.LocalAccount.userId(requireContext());
-    }
-
     private boolean isRefreshActive(int generation) {
-        if (generation != refreshGeneration || !isAdded() || getView() == null) {
+        if (!refreshGeneration.isCurrent(generation) || !isAdded() || getView() == null) {
             return false;
         }
         return getViewLifecycleOwner().getLifecycle().getCurrentState()
@@ -248,6 +245,7 @@ public class DashboardFragment extends Fragment {
 
             AppExecutors.main(() -> {
                 if (!isRefreshActive(generation)) return;
+                loadingHelper.hideLoading();
 
                 if (transactions.isEmpty()) {
                     recentTransactionsRecyclerView.setVisibility(View.GONE);

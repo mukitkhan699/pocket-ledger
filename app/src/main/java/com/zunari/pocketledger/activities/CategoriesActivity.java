@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.ArrayAdapter;
+import android.widget.Button;
 import android.widget.Spinner;
 import android.widget.Toast;
 
@@ -26,6 +27,7 @@ import com.zunari.pocketledger.utils.CategoryIcons;
 import com.zunari.pocketledger.utils.Constants;
 import com.zunari.pocketledger.utils.LoadingStateHelper;
 import com.zunari.pocketledger.utils.LocalAccount;
+import com.zunari.pocketledger.utils.SubmissionGuard;
 import com.zunari.pocketledger.utils.UiUtils;
 
 import java.util.ArrayList;
@@ -40,6 +42,8 @@ public class CategoriesActivity extends AppCompatActivity {
     private String filter = "";
     private List<Category> current = new ArrayList<>();
     private LoadingStateHelper loadingHelper;
+    private final SubmissionGuard categorySaveGuard = new SubmissionGuard();
+    private final SubmissionGuard categoryDeleteGuard = new SubmissionGuard();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -88,10 +92,10 @@ public class CategoriesActivity extends AppCompatActivity {
         AppExecutors.io().execute(() -> {
             List<Category> categories = repository.list(userId, type);
             AppExecutors.main(() -> {
-                loadingHelper.hideLoading();
-                if (isFinishing()) {
+                if (isFinishing() || isDestroyed()) {
                     return;
                 }
+                loadingHelper.hideLoading();
                 current = categories;
                 adapter.setItems(categories);
                 boolean isEmpty = categories.isEmpty();
@@ -110,6 +114,8 @@ public class CategoriesActivity extends AppCompatActivity {
         SwitchMaterial foodSwitch = view.findViewById(R.id.categoryFoodSwitch);
         Spinner iconSpinner = view.findViewById(R.id.iconSpinner);
         Spinner colorSpinner = view.findViewById(R.id.colorSpinner);
+        View savingIndicator = view.findViewById(R.id.categorySavingIndicator);
+        View modalClose = view.findViewById(R.id.modalClose);
 
         typeControl.setItems(new String[]{"Expense", "Income"},
                 new String[]{Constants.TYPE_EXPENSE, Constants.TYPE_INCOME});
@@ -137,65 +143,151 @@ public class CategoriesActivity extends AppCompatActivity {
                 .setNegativeButton(R.string.cancel, null)
                 .setPositiveButton(R.string.save, null)
                 .create();
-        dialog.setOnShowListener(d -> dialog.getButton(AlertDialog.BUTTON_POSITIVE)
-                .setOnClickListener(v -> {
-                    String name = nameInput.getText() == null
-                            ? "" : nameInput.getText().toString().trim();
-                    if (name.isEmpty()) {
-                        nameLayout.setError(getString(R.string.error_name));
-                        return;
+        if (modalClose != null) {
+            modalClose.setOnClickListener(v -> {
+                if (!categorySaveGuard.isInFlight()) {
+                    dialog.dismiss();
+                }
+            });
+        }
+        dialog.setOnShowListener(d -> {
+            Button positive = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
+            Button negative = dialog.getButton(AlertDialog.BUTTON_NEGATIVE);
+            positive.setOnClickListener(v -> {
+                if (categorySaveGuard.isInFlight()) {
+                    return;
+                }
+                nameLayout.setError(null);
+                String name = nameInput.getText() == null
+                        ? "" : nameInput.getText().toString().trim();
+                if (name.isEmpty()) {
+                    nameLayout.setError(getString(R.string.error_name));
+                    return;
+                }
+                String type = typeControl.getSelectedValue();
+                String icon = CategoryIcons.ICON_KEYS.get(iconSpinner.getSelectedItemPosition());
+                String color = CategoryIcons.COLORS.get(colorSpinner.getSelectedItemPosition());
+                boolean isFood = foodSwitch.isChecked();
+                String excludeId = existing == null ? null : existing.id;
+                if (!categorySaveGuard.begin()) {
+                    return;
+                }
+                positive.setEnabled(false);
+                if (negative != null) {
+                    negative.setEnabled(false);
+                }
+                if (modalClose != null) {
+                    modalClose.setEnabled(false);
+                }
+                nameInput.setEnabled(false);
+                typeControl.setControlEnabled(false);
+                foodSwitch.setEnabled(false);
+                iconSpinner.setEnabled(false);
+                colorSpinner.setEnabled(false);
+                savingIndicator.setVisibility(View.VISIBLE);
+                dialog.setCancelable(false);
+                dialog.setCanceledOnTouchOutside(false);
+                AppExecutors.io().execute(() -> {
+                    boolean exists = false;
+                    boolean success = true;
+                    try {
+                        exists = repository.nameExists(userId, name, excludeId);
+                        if (!exists) {
+                            if (existing == null) {
+                                repository.create(userId, name, type, icon, color, isFood);
+                            } else {
+                                Category updated = new Category();
+                                updated.id = existing.id;
+                                updated.userId = existing.userId;
+                                updated.name = name;
+                                updated.type = type;
+                                updated.icon = icon;
+                                updated.color = color;
+                                updated.isDefault = existing.isDefault;
+                                updated.isFood = isFood;
+                                updated.createdAt = existing.createdAt;
+                                updated.updatedAt = existing.updatedAt;
+                                updated.deleted = existing.deleted;
+                                repository.update(updated);
+                            }
+                        }
+                    } catch (Exception e) {
+                        success = false;
                     }
-                    String type = typeControl.getSelectedValue();
-                    String icon = CategoryIcons.ICON_KEYS.get(iconSpinner.getSelectedItemPosition());
-                    String color = CategoryIcons.COLORS.get(colorSpinner.getSelectedItemPosition());
-                    boolean isFood = foodSwitch.isChecked();
-                    String excludeId = existing == null ? null : existing.id;
-                    AppExecutors.io().execute(() -> {
-                        boolean exists = repository.nameExists(userId, name, excludeId);
-                        AppExecutors.main(() -> {
-                            if (isFinishing()) {
-                                return;
-                            }
-                            if (exists) {
-                                nameLayout.setError(getString(R.string.category_exists));
-                                return;
-                            }
-                            AppExecutors.io().execute(() -> {
-                                if (existing == null) {
-                                    repository.create(userId, name, type, icon, color, isFood);
-                                } else {
-                                    existing.name = name;
-                                    existing.type = type;
-                                    existing.icon = icon;
-                                    existing.color = color;
-                                    existing.isFood = isFood;
-                                    repository.update(existing);
-                                }
-                                AppExecutors.main(() -> {
-                                    dialog.dismiss();
-                                    if (!isFinishing()) {
-                                        load();
-                                    }
-                                });
-                            });
-                        });
+                    final boolean existsResult = exists;
+                    final boolean successResult = success;
+                    AppExecutors.main(() -> {
+                        categorySaveGuard.end();
+                        if (isFinishing() || isDestroyed()) {
+                            return;
+                        }
+                        positive.setEnabled(true);
+                        if (negative != null) {
+                            negative.setEnabled(true);
+                        }
+                        if (modalClose != null) {
+                            modalClose.setEnabled(true);
+                        }
+                        nameInput.setEnabled(true);
+                        typeControl.setControlEnabled(true);
+                        foodSwitch.setEnabled(true);
+                        iconSpinner.setEnabled(true);
+                        colorSpinner.setEnabled(true);
+                        savingIndicator.setVisibility(View.GONE);
+                        dialog.setCancelable(true);
+                        dialog.setCanceledOnTouchOutside(true);
+                        if (!successResult) {
+                            nameLayout.setError(getString(R.string.error_save_failed));
+                            return;
+                        }
+                        if (existsResult) {
+                            nameLayout.setError(getString(R.string.category_exists));
+                            return;
+                        }
+                        dialog.dismiss();
+                        load();
                     });
-                }));
+                });
+            });
+        });
         dialog.show();
     }
 
     private void confirmDelete(Category category) {
+        if (categoryDeleteGuard.isInFlight()) {
+            return;
+        }
         String userId = LocalAccount.userId(this);
         UiUtils.confirm(this, getString(R.string.confirm_delete_category),
                 getString(R.string.delete_category_message), getString(R.string.yes_delete),
-                () -> AppExecutors.io().execute(() -> {
-                    repository.delete(userId, category.id);
-                    AppExecutors.main(() -> {
-                        if (!isFinishing()) {
-                            load();
+                () -> {
+                    if (!categoryDeleteGuard.begin()) {
+                        return;
+                    }
+                    loadingHelper.showLoading();
+                    AppExecutors.io().execute(() -> {
+                        boolean success = true;
+                        try {
+                            repository.delete(userId, category.id);
+                        } catch (Exception e) {
+                            success = false;
                         }
+                        final boolean deleted = success;
+                        AppExecutors.main(() -> {
+                            categoryDeleteGuard.end();
+                            if (isFinishing() || isDestroyed()) {
+                                return;
+                            }
+                            if (deleted) {
+                                load();
+                            } else {
+                                loadingHelper.hideLoading();
+                                Toast.makeText(this, R.string.error_delete_failed,
+                                        Toast.LENGTH_LONG).show();
+                            }
+                        });
                     });
-                }));
+                });
     }
 
     private String capitalize(String value) {

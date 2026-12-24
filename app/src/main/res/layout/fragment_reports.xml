@@ -36,8 +36,8 @@
 
                 <ImageButton
                     android:id="@+id/periodPrev"
-                    android:layout_width="45dp"
-                    android:layout_height="45dp"
+                    android:layout_width="@dimen/pl_icon_button_size"
+                    android:layout_height="@dimen/pl_icon_button_size"
                     android:background="@drawable/bg_pl_quick_add"
                     android:contentDescription="@string/previous_day"
                     android:padding="12dp"
@@ -59,8 +59,8 @@
 
                 <ImageButton
                     android:id="@+id/periodNext"
-                    android:layout_width="45dp"
-                    android:layout_height="45dp"
+                    android:layout_width="@dimen/pl_icon_button_size"
+                    android:layout_height="@dimen/pl_icon_button_size"
                     android:background="@drawable/bg_pl_quick_add"
                     android:contentDescription="@string/next_day"
                     android:padding="12dp"

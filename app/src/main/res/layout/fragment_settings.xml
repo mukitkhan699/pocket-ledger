@@ -24,22 +24,10 @@
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <ImageButton
-                android:id="@+id/backButton"
-                android:layout_width="45dp"
-                android:layout_height="45dp"
-                android:background="@drawable/bg_pl_quick_add"
-                android:contentDescription="@string/content_description_back"
-                android:padding="12dp"
-                android:scaleType="centerInside"
-                android:src="@drawable/ic_arrow_back"
-                app:tint="#f5f7fb" />
-
             <TextView
                 android:id="@+id/screenTitle"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="14dp"
                 android:layout_weight="1"
                 android:text="@string/settings"
                 android:textColor="#f5f7fb"

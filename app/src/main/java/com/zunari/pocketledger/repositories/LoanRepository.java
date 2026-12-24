@@ -7,9 +7,7 @@ import com.zunari.pocketledger.models.Loan;
 import com.zunari.pocketledger.models.LoanRepayment;
 import com.zunari.pocketledger.utils.DateUtils;
 import com.zunari.pocketledger.utils.Ids;
-import com.zunari.pocketledger.utils.Money;
 
-import java.math.BigDecimal;
 import java.util.List;
 
 public class LoanRepository {
@@ -17,7 +15,11 @@ public class LoanRepository {
     private final LoanDao loanDao;
 
     public LoanRepository(Context context) {
-        this.loanDao = new LoanDao(context);
+        this(new LoanDao(context));
+    }
+
+    LoanRepository(LoanDao loanDao) {
+        this.loanDao = loanDao;
     }
 
     public Loan saveLoan(Loan loan) {
@@ -35,11 +37,7 @@ public class LoanRepository {
     }
 
     public void deleteLoan(String userId, String loanId) {
-        String now = DateUtils.nowIso();
-        for (LoanRepayment repayment : loanDao.repayments(userId, loanId)) {
-            loanDao.softDeleteRepayment(userId, repayment.id, now);
-        }
-        loanDao.softDelete(userId, loanId, now);
+        loanDao.softDeleteLoanAndRepayments(userId, loanId, DateUtils.nowIso());
     }
 
     public Loan findLoan(String userId, String loanId) {
@@ -79,11 +77,6 @@ public class LoanRepository {
         if (amountMinor <= 0) {
             throw new IllegalArgumentException("Enter a valid repayment amount.");
         }
-        BigDecimal remaining = Money.of(remaining(userId, loanId));
-        BigDecimal amount = Money.of(amountMinor);
-        if (amount.compareTo(remaining) > 0) {
-            throw new IllegalArgumentException("Repayment cannot exceed the remaining amount.");
-        }
         LoanRepayment repayment = new LoanRepayment();
         repayment.id = Ids.newId();
         repayment.userId = userId;
@@ -94,7 +87,7 @@ public class LoanRepository {
         repayment.createdAt = DateUtils.nowIso();
         repayment.updatedAt = repayment.createdAt;
         repayment.deleted = false;
-        loanDao.upsertRepayment(repayment);
+        loanDao.insertRepaymentIfWithinBalance(repayment);
         return repayment;
     }
 

@@ -22,7 +22,11 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     }
 
     private DatabaseHelper(Context context) {
-        super(context, Constants.DB_NAME, null, Constants.DB_VERSION);
+        this(context, Constants.DB_NAME);
+    }
+
+    DatabaseHelper(Context context, String databaseName) {
+        super(context, databaseName, null, Constants.DB_VERSION);
         setWriteAheadLoggingEnabled(true);
     }
 

@@ -7,12 +7,19 @@ import android.database.sqlite.SQLiteDatabase;
 
 import com.zunari.pocketledger.models.Profile;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class ProfileDao {
 
     private final DatabaseHelper helper;
 
     public ProfileDao(Context context) {
-        this.helper = DatabaseHelper.get(context);
+        this(DatabaseHelper.get(context));
+    }
+
+    public ProfileDao(DatabaseHelper helper) {
+        this.helper = helper;
     }
 
     public Profile find(String userId) {
@@ -26,14 +33,20 @@ public class ProfileDao {
     }
 
     public Profile findAnyActive() {
+        List<Profile> profiles = findAllActive();
+        return profiles.isEmpty() ? null : profiles.get(0);
+    }
+
+    public List<Profile> findAllActive() {
+        List<Profile> profiles = new ArrayList<>();
         SQLiteDatabase db = helper.getReadableDatabase();
         try (Cursor c = db.rawQuery(
-                "SELECT * FROM profiles WHERE deleted=0 ORDER BY updated_at DESC LIMIT 1", null)) {
-            if (c.moveToFirst()) {
-                return Profile.fromCursor(c);
+                "SELECT * FROM profiles WHERE deleted=0 ORDER BY updated_at DESC, id ASC", null)) {
+            while (c.moveToNext()) {
+                profiles.add(Profile.fromCursor(c));
             }
         }
-        return null;
+        return profiles;
     }
 
     public void upsert(Profile profile) {

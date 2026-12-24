@@ -29,7 +29,6 @@ public class BackupActivity extends AppCompatActivity {
 
     private static final DateTimeFormatter FILE_STAMP =
             DateTimeFormatter.ofPattern("yyyyMMdd-HHmm");
-    private static final int MAX_RESTORE_BYTES = 10 * 1024 * 1024;
 
     private TextView lastBackup;
     private LoadingStateHelper loadingHelper;
@@ -189,7 +188,7 @@ public class BackupActivity extends AppCompatActivity {
             int total = 0;
             while ((read = input.read(buffer)) != -1) {
                 total += read;
-                if (total > MAX_RESTORE_BYTES) {
+                if (total > BackupManager.MAX_BACKUP_BYTES) {
                     throw new IllegalStateException("Backup file is too large.");
                 }
                 output.write(buffer, 0, read);

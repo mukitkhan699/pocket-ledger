@@ -17,7 +17,11 @@ public class LoanDao {
     private final DatabaseHelper helper;
 
     public LoanDao(Context context) {
-        this.helper = DatabaseHelper.get(context);
+        this(DatabaseHelper.get(context));
+    }
+
+    public LoanDao(DatabaseHelper helper) {
+        this.helper = helper;
     }
 
     public List<Loan> list(String userId, String direction) {
@@ -73,12 +77,29 @@ public class LoanDao {
         }
     }
 
-    public void softDelete(String userId, String id, String updatedAt) {
+    public void softDeleteLoanAndRepayments(String userId, String loanId, String updatedAt) {
         SQLiteDatabase db = helper.getWritableDatabase();
-        ContentValues values = new ContentValues();
-        values.put("deleted", 1);
-        values.put("updated_at", updatedAt);
-        db.update("loans", values, "user_id=? AND id=?", new String[]{userId, id});
+        db.beginTransaction();
+        try {
+            ContentValues loanValues = new ContentValues();
+            loanValues.put("deleted", 1);
+            loanValues.put("updated_at", updatedAt);
+            int updated = db.update("loans", loanValues,
+                    "user_id=? AND id=? AND deleted=0", new String[]{userId, loanId});
+            if (updated == 0) {
+                throw new IllegalArgumentException("Loan is no longer available.");
+            }
+
+            ContentValues repaymentValues = new ContentValues();
+            repaymentValues.put("deleted", 1);
+            repaymentValues.put("updated_at", updatedAt);
+            db.update("loan_repayments", repaymentValues,
+                    "user_id=? AND loan_id=? AND deleted=0",
+                    new String[]{userId, loanId});
+            db.setTransactionSuccessful();
+        } finally {
+            db.endTransaction();
+        }
     }
 
     public List<LoanRepayment> repayments(String userId, String loanId) {
@@ -106,8 +127,36 @@ public class LoanDao {
         return null;
     }
 
-    public void upsertRepayment(LoanRepayment repayment) {
+    public void insertRepaymentIfWithinBalance(LoanRepayment repayment) {
+        if (repayment.amountMinor <= 0) {
+            throw new IllegalArgumentException("Enter a valid repayment amount.");
+        }
         SQLiteDatabase db = helper.getWritableDatabase();
+        db.beginTransaction();
+        try {
+            long remaining;
+            String sql = "SELECT l.principal_minor, COALESCE(SUM(r.amount_minor),0) " +
+                    "FROM loans l LEFT JOIN loan_repayments r " +
+                    "ON r.loan_id=l.id AND r.deleted=0 " +
+                    "WHERE l.user_id=? AND l.id=? AND l.deleted=0 GROUP BY l.id";
+            try (Cursor c = db.rawQuery(sql, new String[]{repayment.userId, repayment.loanId})) {
+                if (!c.moveToFirst()) {
+                    throw new IllegalArgumentException("Loan is no longer available.");
+                }
+                remaining = Math.max(0L, c.getLong(0) - c.getLong(1));
+            }
+            if (repayment.amountMinor > remaining) {
+                throw new IllegalArgumentException(
+                        "Repayment cannot exceed the remaining amount.");
+            }
+            db.insertOrThrow("loan_repayments", null, repaymentValues(repayment));
+            db.setTransactionSuccessful();
+        } finally {
+            db.endTransaction();
+        }
+    }
+
+    private static ContentValues repaymentValues(LoanRepayment repayment) {
         ContentValues values = new ContentValues();
         values.put("id", repayment.id);
         values.put("user_id", repayment.userId);
@@ -118,7 +167,7 @@ public class LoanDao {
         values.put("created_at", repayment.createdAt);
         values.put("updated_at", repayment.updatedAt);
         values.put("deleted", repayment.deleted ? 1 : 0);
-        db.insertWithOnConflict("loan_repayments", null, values, SQLiteDatabase.CONFLICT_REPLACE);
+        return values;
     }
 
     public void softDeleteRepayment(String userId, String id, String updatedAt) {

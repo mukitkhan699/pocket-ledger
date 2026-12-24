@@ -9,6 +9,7 @@ public final class Prefs {
     private static final String KEY_BALANCE_HIDDEN = "balance_hidden";
     private static final String KEY_LAST_BACKUP = "last_backup_at";
     private static final String KEY_REALTIME = "realtime_enabled";
+    private static final String KEY_ACTIVE_PROFILE = "active_profile_user_id";
 
     private Prefs() {
     }
@@ -47,5 +48,13 @@ public final class Prefs {
 
     public static void setRealtimeEnabled(Context context, boolean enabled) {
         prefs(context).edit().putBoolean(KEY_REALTIME, enabled).apply();
+    }
+
+    public static String getActiveProfileUserId(Context context) {
+        return prefs(context).getString(KEY_ACTIVE_PROFILE, null);
+    }
+
+    public static void setActiveProfileUserId(Context context, String userId) {
+        prefs(context).edit().putString(KEY_ACTIVE_PROFILE, userId).apply();
     }
 }

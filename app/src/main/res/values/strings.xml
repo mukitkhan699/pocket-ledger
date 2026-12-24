@@ -203,6 +203,8 @@
     <string name="theme_system">System</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
+    <string name="local_profile">Local profile</string>
+    <string name="choose_local_profile">Choose local profile</string>
     <string name="export_data">Export data</string>
     <string name="export_csv">Export transactions CSV</string>
     <string name="backup_restore">Backup &amp; restore</string>
@@ -241,15 +243,15 @@
     <string name="no_categories">No categories</string>
 
     <string name="backup_title">Backup &amp; restore</string>
-    <string name="backup_desc">Exports contain all local records on this device. Store them somewhere safe.</string>
+    <string name="backup_desc">Exports contain all local records for the selected profile. Switch profiles to back them up separately.</string>
     <string name="create_backup">Create JSON backup</string>
     <string name="restore_backup">Restore from JSON</string>
-    <string name="restore_warning">Restoring merges records into this device by ID. Existing records with the same ID will be updated. Continue?</string>
+    <string name="restore_warning">Restoring merges records into the selected local profile by ID. Existing records with the same ID will be updated. Continue?</string>
     <string name="restore_complete">Backup restored.</string>
     <string name="restore_failed">Could not restore this backup. Check the file format.</string>
     <string name="export_complete">Export complete</string>
     <string name="export_failed">Export failed</string>
-    <string name="backup_note">Keep this backup file safe. It contains your transactions, categories, loans and settings from this device.</string>
+    <string name="backup_note">Keep this backup file safe. It contains the selected profile\'s transactions, categories, loans, repayments and settings.</string>
     <string name="backup_status">Last backup</string>
     <string name="never_backed_up">No manual backup yet</string>
     <string name="choose_file">Choose a file</string>

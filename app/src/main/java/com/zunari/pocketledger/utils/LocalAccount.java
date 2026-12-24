@@ -8,10 +8,11 @@ import com.zunari.pocketledger.database.SettingsDao;
 import com.zunari.pocketledger.models.Profile;
 import com.zunari.pocketledger.models.UserSettings;
 
+import java.util.List;
+
 /**
- * Resolves the single on-device local profile. It reuses an existing profile
- * when a database already contains one so upgraded or imported financial data
- * stays accessible, and creates a deterministic local profile on first launch.
+ * Resolves the selected on-device profile. Existing profiles remain available
+ * for selection, and a deterministic local profile is created on first launch.
  */
 public final class LocalAccount {
 
@@ -24,7 +25,9 @@ public final class LocalAccount {
         Context app = context.getApplicationContext();
         synchronized (LOCK) {
             ProfileDao profileDao = new ProfileDao(app);
-            Profile profile = profileDao.findAnyActive();
+            List<Profile> profiles = profileDao.findAllActive();
+            Profile profile = selectActiveProfile(
+                    profiles, Prefs.getActiveProfileUserId(app));
             if (profile == null) {
                 String now = DateUtils.nowIso();
                 profile = new Profile();
@@ -37,6 +40,7 @@ public final class LocalAccount {
                 profile.deleted = false;
                 profileDao.upsert(profile);
             }
+            Prefs.setActiveProfileUserId(app, profile.userId);
             new CategoryDao(app).seedDefaults(profile.userId);
             UserSettings settings = new SettingsDao(app).getUserSettings(profile.userId);
             Prefs.setTheme(app, settings.theme);
@@ -54,5 +58,16 @@ public final class LocalAccount {
             return Constants.LOCAL_DISPLAY_NAME;
         }
         return profile.fullName.trim();
+    }
+
+    static Profile selectActiveProfile(List<Profile> profiles, String selectedUserId) {
+        if (selectedUserId != null) {
+            for (Profile profile : profiles) {
+                if (selectedUserId.equals(profile.userId)) {
+                    return profile;
+                }
+            }
+        }
+        return profiles.isEmpty() ? null : profiles.get(0);
     }
 }

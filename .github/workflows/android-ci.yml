@@ -48,7 +48,8 @@ jobs:
             exit 1
           fi
           yes | "$sdkmanager" --licenses >/dev/null || true
-          "$sdkmanager" --install "platforms;android-34" "build-tools;34.0.0"
+          "$sdkmanager" --install "platforms;android-34" "build-tools;34.0.0" \
+            "emulator" "system-images;android-34;google_apis;x86_64"
           echo "$sdk_root/platform-tools" >> "$GITHUB_PATH"
           echo "$sdk_root/build-tools/34.0.0" >> "$GITHUB_PATH"
 
@@ -80,6 +81,37 @@ jobs:
           set -o pipefail
           ./gradlew testDebugUnitTest --stacktrace 2>&1 | tee gradle-test.log
 
+      - name: Start Android emulator
+        run: |
+          sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT}}"
+          avdmanager="$(find "$sdk_root/cmdline-tools" -maxdepth 3 -type f -name avdmanager | sort | tail -n 1)"
+          if [ -z "$avdmanager" ]; then
+            echo "::error title=avdmanager missing::Could not locate avdmanager under $sdk_root"
+            exit 1
+          fi
+          echo "no" | "$avdmanager" create avd --force --name pocket-ledger-ci \
+            --package "system-images;android-34;google_apis;x86_64" --device "pixel_2"
+          "$sdk_root/emulator/emulator" -avd pocket-ledger-ci -no-window -no-audio \
+            -no-boot-anim -no-snapshot -gpu swiftshader_indirect -accel off \
+            > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          adb wait-for-device
+          for attempt in $(seq 1 90); do
+            if [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ]; then
+              break
+            fi
+            sleep 5
+          done
+          if [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" != "1" ]; then
+            cat "$RUNNER_TEMP/emulator.log"
+            echo "::error title=Android emulator timeout::Emulator did not finish booting"
+            exit 1
+          fi
+
+      - name: Run Android instrumentation tests
+        run: |
+          set -o pipefail
+          ./gradlew connectedDebugAndroidTest --stacktrace 2>&1 | tee gradle-android-test.log
+
       - name: Build debug APK
         run: |
           set -o pipefail
@@ -101,6 +133,8 @@ jobs:
           path: |
             app/build/reports/tests/
             app/build/test-results/
+            app/build/outputs/androidTest-results/
+            app/build/reports/androidTests/
             migration-test.log
           if-no-files-found: ignore
           retention-days: 14

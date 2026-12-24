@@ -188,24 +188,130 @@
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-        </LinearLayout>
-
-        <!-- Coming Soon placeholder -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="14dp"
-            android:layout_marginEnd="14dp"
-            android:layout_marginBottom="24dp"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <TextView
-                android:layout_width="wrap_content"
+            <!-- Reports Card -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/reportsRow"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/tools_coming_soon"
-                android:textAppearance="@style/TextAppearance.PocketLedger.Caption"
-                android:textColor="#9aa8b8" />
+                android:layout_marginBottom="14dp"
+                android:background="@drawable/bg_pl_story_card"
+                app:cardCornerRadius="21dp"
+                app:cardElevation="0dp"
+                app:cardPreventCornerOverlap="true">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="16dp">
+
+                    <ImageView
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:background="@drawable/bg_pl_category_chip"
+                        android:contentDescription="@string/reports"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_pie_chart"
+                        app:tint="#10e89d" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/reports"
+                            android:textColor="#f5f7fb"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="Income, expense &amp; category breakdown"
+                            android:textColor="#9aa8b8"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="23dp"
+                        android:layout_height="23dp"
+                        android:layout_gravity="end"
+                        android:contentDescription="@string/content_description_more"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_chevron_right"
+                        app:tint="#9aa8b6" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Backup Card -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/backupRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="24dp"
+                android:background="@drawable/bg_pl_story_card"
+                app:cardCornerRadius="21dp"
+                app:cardElevation="0dp"
+                app:cardPreventCornerOverlap="true">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="16dp">
+
+                    <ImageView
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:background="@drawable/bg_pl_category_chip"
+                        android:contentDescription="@string/backup_restore"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_upload"
+                        app:tint="#10e89d" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/backup_restore"
+                            android:textColor="#f5f7fb"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="Export &amp; restore your financial data"
+                            android:textColor="#9aa8b8"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="23dp"
+                        android:layout_height="23dp"
+                        android:layout_gravity="end"
+                        android:contentDescription="@string/content_description_more"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_chevron_right"
+                        app:tint="#9aa8b6" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
         </LinearLayout>
 
     </LinearLayout>

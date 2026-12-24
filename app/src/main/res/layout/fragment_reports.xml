@@ -3,6 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@drawable/bg_pl_app"
     android:clipToPadding="false"
     android:fillViewport="true"
     android:paddingBottom="@dimen/fab_bottom_offset">
@@ -17,7 +18,9 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/reports"
-            android:textAppearance="@style/TextAppearance.PocketLedger.Title" />
+            android:textColor="#f5f7fb"
+            android:textSize="31sp"
+            android:textStyle="bold" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -28,32 +31,37 @@
 
             <ImageButton
                 android:id="@+id/periodPrev"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:background="@drawable/bg_toolbar_icon"
+                android:layout_width="45dp"
+                android:layout_height="45dp"
+                android:background="@drawable/bg_pl_quick_add"
                 android:contentDescription="@string/previous_day"
-                android:padding="@dimen/space_10"
+                android:padding="12dp"
+                android:scaleType="centerInside"
                 android:src="@drawable/ic_chevron_right"
                 android:rotation="180"
-                app:tint="@color/text_primary" />
+                app:tint="#f5f7fb" />
 
             <TextView
                 android:id="@+id/periodLabel"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
                 android:layout_weight="1"
                 android:gravity="center"
-                android:textAppearance="@style/TextAppearance.PocketLedger.Section" />
+                android:textColor="#f5f7fb"
+                android:textSize="15sp"
+                android:textStyle="bold" />
 
             <ImageButton
                 android:id="@+id/periodNext"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:background="@drawable/bg_toolbar_icon"
+                android:layout_width="45dp"
+                android:layout_height="45dp"
+                android:background="@drawable/bg_pl_quick_add"
                 android:contentDescription="@string/next_day"
-                android:padding="@dimen/space_10"
+                android:padding="12dp"
+                android:scaleType="centerInside"
                 android:src="@drawable/ic_chevron_right"
-                app:tint="@color/text_primary" />
+                app:tint="#f5f7fb" />
         </LinearLayout>
 
         <com.zunari.pocketledger.customviews.SegmentedControl
@@ -62,11 +70,17 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_10" />
 
+        <!-- Summary: Income / Expense / Net -->
         <com.google.android.material.card.MaterialCardView
-            style="@style/Widget.PocketLedger.Card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_16">
+            android:layout_marginStart="14dp"
+            android:layout_marginEnd="14dp"
+            android:layout_marginTop="@dimen/space_16"
+            android:background="@drawable/bg_pl_story_card"
+            app:cardCornerRadius="21dp"
+            app:cardElevation="0dp"
+            app:cardPreventCornerOverlap="true">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -86,18 +100,25 @@
                         android:ellipsize="end"
                         android:maxLines="1"
                         android:text="@string/total_income"
-                        android:textAppearance="@style/TextAppearance.PocketLedger.Caption" />
+                        android:textAppearance="@style/TextAppearance.PocketLedger.Caption"
+                        android:textColor="#9aa8b8" />
 
                     <TextView
                         android:id="@+id/reportIncome"
-                        style="@style/Widget.PocketLedger.AmountText"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/space_2"
                         android:text="৳0.00"
                         android:textAppearance="@style/TextAppearance.PocketLedger.Amount"
-                        android:textColor="@color/income" />
+                        android:textColor="#10e89d" />
                 </LinearLayout>
+
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="14dp"
+                    android:layout_marginEnd="14dp"
+                    android:background="#1e7598a5" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -111,18 +132,25 @@
                         android:ellipsize="end"
                         android:maxLines="1"
                         android:text="@string/total_spent"
-                        android:textAppearance="@style/TextAppearance.PocketLedger.Caption" />
+                        android:textAppearance="@style/TextAppearance.PocketLedger.Caption"
+                        android:textColor="#9aa8b8" />
 
                     <TextView
                         android:id="@+id/reportExpense"
-                        style="@style/Widget.PocketLedger.AmountText"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/space_2"
                         android:text="৳0.00"
                         android:textAppearance="@style/TextAppearance.PocketLedger.Amount"
-                        android:textColor="@color/expense" />
+                        android:textColor="#ff646c" />
                 </LinearLayout>
+
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="14dp"
+                    android:layout_marginEnd="14dp"
+                    android:background="#1e7598a5" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -136,37 +164,45 @@
                         android:ellipsize="end"
                         android:maxLines="1"
                         android:text="@string/net"
-                        android:textAppearance="@style/TextAppearance.PocketLedger.Caption" />
+                        android:textAppearance="@style/TextAppearance.PocketLedger.Caption"
+                        android:textColor="#9aa8b8" />
 
                     <TextView
                         android:id="@+id/reportNet"
-                        style="@style/Widget.PocketLedger.AmountText"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/space_2"
                         android:text="৳0.00"
-                        android:textAppearance="@style/TextAppearance.PocketLedger.Amount" />
+                        android:textAppearance="@style/TextAppearance.PocketLedger.Amount"
+                        android:textColor="#10e89d" />
                 </LinearLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
+        <!-- Spending chart -->
         <com.google.android.material.card.MaterialCardView
-            style="@style/Widget.PocketLedger.Card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_14">
+            android:layout_marginStart="14dp"
+            android:layout_marginEnd="14dp"
+            android:layout_marginTop="@dimen/space_14"
+            android:background="@drawable/bg_pl_story_card"
+            app:cardCornerRadius="21dp"
+            app:cardElevation="0dp"
+            app:cardPreventCornerOverlap="true">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="@dimen/space_16">
+                android:padding="16dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/spending_chart"
-                    android:textAppearance="@style/TextAppearance.PocketLedger.Section" />
+                    android:textAppearance="@style/TextAppearance.PocketLedger.Caption"
+                    android:textColor="#9aa8b8" />
 
                 <com.zunari.pocketledger.customviews.BarChartView
                     android:id="@+id/reportChart"
@@ -182,27 +218,35 @@
                     android:padding="@dimen/space_20"
                     android:text="@string/no_data"
                     android:textAppearance="@style/TextAppearance.PocketLedger.Caption"
+                    android:textColor="#9aa8b8"
                     android:visibility="gone" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
+        <!-- Category breakdown -->
         <com.google.android.material.card.MaterialCardView
-            style="@style/Widget.PocketLedger.Card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_14">
+            android:layout_marginStart="14dp"
+            android:layout_marginEnd="14dp"
+            android:layout_marginTop="@dimen/space_14"
+            android:background="@drawable/bg_pl_story_card"
+            app:cardCornerRadius="21dp"
+            app:cardElevation="0dp"
+            app:cardPreventCornerOverlap="true">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="@dimen/space_16">
+                android:padding="16dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/category_breakdown"
-                    android:textAppearance="@style/TextAppearance.PocketLedger.Section" />
+                    android:textAppearance="@style/TextAppearance.PocketLedger.Caption"
+                    android:textColor="#9aa8b8" />
 
                 <LinearLayout
                     android:id="@+id/categoryContainer"
@@ -219,27 +263,35 @@
                     android:padding="@dimen/space_16"
                     android:text="@string/no_data"
                     android:textAppearance="@style/TextAppearance.PocketLedger.Caption"
+                    android:textColor="#9aa8b8"
                     android:visibility="gone" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
+        <!-- Monthly comparison -->
         <com.google.android.material.card.MaterialCardView
-            style="@style/Widget.PocketLedger.Card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_14">
+            android:layout_marginStart="14dp"
+            android:layout_marginEnd="14dp"
+            android:layout_marginTop="@dimen/space_14"
+            android:background="@drawable/bg_pl_story_card"
+            app:cardCornerRadius="21dp"
+            app:cardElevation="0dp"
+            app:cardPreventCornerOverlap="true">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="@dimen/space_16">
+                android:padding="16dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/monthly_comparison"
-                    android:textAppearance="@style/TextAppearance.PocketLedger.Section" />
+                    android:textAppearance="@style/TextAppearance.PocketLedger.Caption"
+                    android:textColor="#9aa8b8" />
 
                 <com.zunari.pocketledger.customviews.BarChartView
                     android:id="@+id/comparisonChart"
@@ -249,17 +301,23 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
+        <!-- Key metrics -->
         <com.google.android.material.card.MaterialCardView
-            style="@style/Widget.PocketLedger.Card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_14">
+            android:layout_marginStart="14dp"
+            android:layout_marginEnd="14dp"
+            android:layout_marginTop="@dimen/space_14"
+            android:background="@drawable/bg_pl_story_card"
+            app:cardCornerRadius="21dp"
+            app:cardElevation="0dp"
+            app:cardPreventCornerOverlap="true">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="@dimen/space_16">
+                android:padding="16dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -276,15 +334,24 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/average_daily_spending"
-                            android:textAppearance="@style/TextAppearance.PocketLedger.Caption" />
+                            android:textAppearance="@style/TextAppearance.PocketLedger.Caption"
+                            android:textColor="#9aa8b8" />
 
                         <TextView
                             android:id="@+id/reportAverage"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/space_2"
-                            android:textAppearance="@style/TextAppearance.PocketLedger.Amount" />
+                            android:textAppearance="@style/TextAppearance.PocketLedger.Amount"
+                            android:textColor="#f5f7fb" />
                     </LinearLayout>
+
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="14dp"
+                        android:layout_marginEnd="14dp"
+                        android:background="#1e7598a5" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -296,16 +363,24 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/food_spending"
-                            android:textAppearance="@style/TextAppearance.PocketLedger.Caption" />
+                            android:textAppearance="@style/TextAppearance.PocketLedger.Caption"
+                            android:textColor="#9aa8b8" />
 
                         <TextView
                             android:id="@+id/reportFood"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/space_2"
-                            android:textAppearance="@style/TextAppearance.PocketLedger.Amount" />
+                            android:textAppearance="@style/TextAppearance.PocketLedger.Amount"
+                            android:textColor="#f5f7fb" />
                     </LinearLayout>
                 </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="@dimen/space_12"
+                    android:background="#1e7598a5" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -323,16 +398,17 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/highest_spending_day"
-                            android:textAppearance="@style/TextAppearance.PocketLedger.Caption" />
+                            android:textAppearance="@style/TextAppearance.PocketLedger.Caption"
+                            android:textColor="#9aa8b8" />
 
                         <TextView
                             android:id="@+id/reportHighest"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/space_2"
-                            android:textAppearance="@style/TextAppearance.PocketLedger.Amount" />
+                            android:textAppearance="@style/TextAppearance.PocketLedger.Amount"
+                            android:textColor="#f5f7fb" />
                     </LinearLayout>
-
                 </LinearLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>

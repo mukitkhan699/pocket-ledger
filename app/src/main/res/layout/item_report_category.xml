@@ -16,11 +16,11 @@
             android:id="@+id/reportCategoryIcon"
             android:layout_width="28dp"
             android:layout_height="28dp"
-            android:background="@drawable/bg_icon_circle"
+            android:background="@drawable/bg_pl_category_chip"
             android:contentDescription="@string/content_description_category_icon"
             android:padding="@dimen/space_6"
             android:src="@drawable/ic_other"
-            app:tint="@color/text_secondary" />
+            app:tint="#f5f7fb" />
 
         <TextView
             android:id="@+id/reportCategoryName"
@@ -28,7 +28,8 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/space_10"
             android:layout_weight="1"
-            android:textAppearance="@style/TextAppearance.PocketLedger.Body" />
+            android:textAppearance="@style/TextAppearance.PocketLedger.Body"
+            android:textColor="#f5f7fb" />
 
         <TextView
             android:id="@+id/reportCategoryAmount"
@@ -37,7 +38,8 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/space_8"
             android:maxWidth="@dimen/list_amount_max_width"
-            android:textAppearance="@style/TextAppearance.PocketLedger.Amount" />
+            android:textAppearance="@style/TextAppearance.PocketLedger.Amount"
+            android:textColor="#10e89d" />
     </LinearLayout>
 
     <ProgressBar
@@ -48,6 +50,6 @@
         android:layout_marginTop="@dimen/space_6"
         android:max="100"
         android:progress="0"
-        android:progressTint="@color/accent"
-        android:progressBackgroundTint="@color/surface_alt" />
+        android:progressTint="#10e89d"
+        android:progressBackgroundTint="#101a21" />
 </LinearLayout>

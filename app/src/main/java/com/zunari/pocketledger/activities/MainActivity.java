@@ -20,6 +20,7 @@ import com.google.android.material.snackbar.Snackbar;
 import com.zunari.pocketledger.R;
 import com.zunari.pocketledger.fragments.DashboardFragment;
 import com.zunari.pocketledger.fragments.ExploreFragment;
+import com.zunari.pocketledger.fragments.ReportsFragment;
 import com.zunari.pocketledger.fragments.SettingsFragment;
 import com.zunari.pocketledger.fragments.ToolsFragment;
 import com.zunari.pocketledger.fragments.TransactionsFragment;
@@ -148,6 +149,12 @@ public class MainActivity extends AppCompatActivity {
 
     public void openTransactions() {
         showTab(R.id.nav_transactions);
+    }
+
+    public void showReports() {
+        getSupportFragmentManager().beginTransaction()
+                .replace(R.id.fragmentContainer, new ReportsFragment(), "reports")
+                .commit();
     }
 
     public void showMessage(String message) {

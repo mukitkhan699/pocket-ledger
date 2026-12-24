@@ -1,5 +1,6 @@
 package com.zunari.pocketledger;
 
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
@@ -24,6 +25,8 @@ public class DashboardViewBindingTest {
             "src/main/java/com/zunari/pocketledger/fragments/DashboardFragment.java";
     private static final String LAYOUT_XML =
             "src/main/res/layout/fragment_dashboard.xml";
+    private static final String DASHBOARD_REPOSITORY =
+            "src/main/java/com/zunari/pocketledger/repositories/DashboardRepository.java";
 
     @Test
     public void savingsProgressFieldMatchesXmlViewType() throws IOException {
@@ -76,6 +79,81 @@ public class DashboardViewBindingTest {
             assertTrue("DashboardFragment references missing layout id: " + id,
                     xml.contains("android:id=\"@+id/" + id + "\""));
         }
+    }
+
+    @Test
+    public void dashboardMoneyCardsDoNotCoverContentWithForegroundDrawables() throws IOException {
+        String xml = read(LAYOUT_XML);
+
+        assertFalse("Dashboard cards must not draw opaque foreground drawables over their content",
+                xml.contains("android:foreground="));
+        assertEquals("Income gradient should be applied as a background",
+                1, countOccurrences(xml,
+                        "android:background=\"@drawable/bg_pl_money_income\""));
+        assertEquals("Expense gradient should be applied as a background",
+                1, countOccurrences(xml,
+                        "android:background=\"@drawable/bg_pl_money_expense\""));
+        assertEquals("Savings gradient should remain a background",
+                1, countOccurrences(xml,
+                        "android:background=\"@drawable/bg_pl_savings\""));
+        assertTrue(xml.contains("android:id=\"@+id/incomeAmount\""));
+        assertTrue(xml.contains("android:id=\"@+id/expenseAmount\""));
+        assertTrue(xml.contains("android:id=\"@+id/savedAmount\""));
+    }
+
+    @Test
+    public void dashboardCardsUseMonthlyTotalsAndKeepAllTimeTotals() throws IOException {
+        String java = read(FRAGMENT_JAVA);
+        String repository = read(DASHBOARD_REPOSITORY);
+
+        assertTrue(java.contains("private String currentDateFilter = \"This month\";"));
+        assertTrue(java.contains(
+                "incomeAmount.setText(Money.format(summary.monthIncomeMinor));"));
+        assertTrue(java.contains(
+                "expenseAmount.setText(Money.format(summary.monthExpenseMinor));"));
+        assertFalse("Income card must not display the all-time total under a This month label",
+                java.contains("incomeAmount.setText(Money.format(summary.incomeMinor));"));
+        assertFalse("Expense card must not display the all-time total under a This month label",
+                java.contains("expenseAmount.setText(Money.format(summary.expenseMinor));"));
+        assertTrue("All-time income calculation must still be populated",
+                repository.contains("summary.incomeMinor = transactionDao.totalIncome(userId);"));
+        assertTrue("All-time expense calculation must still be populated",
+                repository.contains("summary.expenseMinor = transactionDao.totalExpense(userId);"));
+    }
+
+    @Test
+    public void dashboardRefreshHandlesFailuresAndAlwaysHidesLoading() throws IOException {
+        String java = read(FRAGMENT_JAVA);
+
+        int refreshStart = java.indexOf("private void refreshData()");
+        int recentStart = java.indexOf("private void loadRecentTransactions(");
+        int savingsStart = java.indexOf("private void updateSavingsSummary(");
+        assertTrue(refreshStart >= 0);
+        assertTrue(recentStart > refreshStart);
+        assertTrue(savingsStart > recentStart);
+
+        String refreshData = java.substring(refreshStart, recentStart);
+        String recentTransactions = java.substring(recentStart, savingsStart);
+
+        assertTrue("Summary failures must hide the loading overlay",
+                refreshData.contains("hideLoadingAfterFailure(generation);"));
+        assertTrue("Summary bind failures must hide the loading overlay",
+                refreshData.contains("loadingHelper.hideLoading();"));
+        assertTrue("Recent transaction failures must hide the loading overlay",
+                recentTransactions.contains("hideLoadingAfterFailure(generation);"));
+        assertTrue("Recent transaction binding must always complete loading",
+                recentTransactions.contains("finally {"));
+        assertTrue(recentTransactions.contains("loadingHelper.hideLoading();"));
+    }
+
+    private static int countOccurrences(String text, String needle) {
+        int count = 0;
+        int index = 0;
+        while ((index = text.indexOf(needle, index)) >= 0) {
+            count++;
+            index += needle.length();
+        }
+        return count;
     }
 
     private static String read(String relativePath) throws IOException {

@@ -4,6 +4,7 @@ import android.app.DatePickerDialog;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -40,6 +41,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class DashboardFragment extends Fragment {
+
+    private static final String TAG = "DashboardFragment";
 
     // Header elements
     private TextView greetingText;
@@ -169,20 +172,40 @@ public class DashboardFragment extends Fragment {
 
         loadingHelper.showLoading();
         AppExecutors.io().execute(() -> {
-            DashboardRepository repository = new DashboardRepository(appContext);
-            DashboardSummary summary = repository.load(userId, fromIso, toIso);
+            DashboardSummary summary;
+            try {
+                DashboardRepository repository = new DashboardRepository(appContext);
+                summary = repository.load(userId, fromIso, toIso);
+            } catch (RuntimeException e) {
+                Log.e(TAG, "Failed to load dashboard summary", e);
+                hideLoadingAfterFailure(generation);
+                return;
+            }
 
             AppExecutors.main(() -> {
                 if (!isRefreshActive(generation)) return;
 
-                incomeAmount.setText(Money.format(summary.incomeMinor));
-                expenseAmount.setText(Money.format(summary.expenseMinor));
+                try {
+                    incomeAmount.setText(Money.format(summary.monthIncomeMinor));
+                    expenseAmount.setText(Money.format(summary.monthExpenseMinor));
 
-                totalBalanceMinor = summary.totalBalanceMinor;
+                    totalBalanceMinor = summary.totalBalanceMinor;
 
-                updateSavingsSummary(summary);
-                loadRecentTransactions(appContext, generation, userId, fromIso, toIso);
+                    updateSavingsSummary(summary);
+                    loadRecentTransactions(appContext, generation, userId, fromIso, toIso);
+                } catch (RuntimeException e) {
+                    Log.e(TAG, "Failed to bind dashboard summary", e);
+                    loadingHelper.hideLoading();
+                }
             });
+        });
+    }
+
+    private void hideLoadingAfterFailure(int generation) {
+        AppExecutors.main(() -> {
+            if (isRefreshActive(generation)) {
+                loadingHelper.hideLoading();
+            }
         });
     }
 
@@ -239,21 +262,32 @@ public class DashboardFragment extends Fragment {
     private void loadRecentTransactions(Context appContext, int generation,
                                         String userId, String fromIso, String toIso) {
         AppExecutors.io().execute(() -> {
-            List<Transaction> transactions = new TransactionRepository(appContext)
-                    .query(userId, null, null, null, fromIso, toIso, "newest");
+            List<Transaction> transactions;
+            try {
+                transactions = new TransactionRepository(appContext)
+                        .query(userId, null, null, null, fromIso, toIso, "newest");
+            } catch (RuntimeException e) {
+                Log.e(TAG, "Failed to load recent transactions", e);
+                hideLoadingAfterFailure(generation);
+                return;
+            }
 
             AppExecutors.main(() -> {
                 if (!isRefreshActive(generation)) return;
-                loadingHelper.hideLoading();
-
-                if (transactions.isEmpty()) {
-                    recentTransactionsRecyclerView.setVisibility(View.GONE);
-                    recentTransactionsEmpty.setVisibility(View.VISIBLE);
-                } else {
-                    recentTransactionsRecyclerView.setVisibility(View.VISIBLE);
-                    recentTransactionsEmpty.setVisibility(View.GONE);
-                    RecentTransactionsAdapter adapter = new RecentTransactionsAdapter(transactions);
-                    recentTransactionsRecyclerView.setAdapter(adapter);
+                try {
+                    if (transactions.isEmpty()) {
+                        recentTransactionsRecyclerView.setVisibility(View.GONE);
+                        recentTransactionsEmpty.setVisibility(View.VISIBLE);
+                    } else {
+                        recentTransactionsRecyclerView.setVisibility(View.VISIBLE);
+                        recentTransactionsEmpty.setVisibility(View.GONE);
+                        RecentTransactionsAdapter adapter = new RecentTransactionsAdapter(transactions);
+                        recentTransactionsRecyclerView.setAdapter(adapter);
+                    }
+                } catch (RuntimeException e) {
+                    Log.e(TAG, "Failed to bind recent transactions", e);
+                } finally {
+                    loadingHelper.hideLoading();
                 }
             });
         });

@@ -110,6 +110,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_14"
                 android:hint="@string/description"
+                app:placeholderText="@string/description_hint"
                 app:boxBackgroundColor="#010b0d"
                 app:boxStrokeColor="#2e8cb4ae">
 
@@ -118,7 +119,6 @@
                     style="@style/Widget.PocketLedger.TextInputEditText"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/description_hint"
                     android:inputType="textCapSentences"
                     android:maxLines="2"
                     android:textColor="#f5f7fb"

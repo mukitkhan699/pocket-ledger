@@ -3,34 +3,41 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background"
+    android:background="@drawable/bg_pl_app"
     android:orientation="vertical">
 
+    <!-- Header -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="@dimen/screen_padding">
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="24dp">
 
         <ImageButton
             android:id="@+id/backButton"
-            android:layout_width="42dp"
-            android:layout_height="42dp"
-            android:background="@drawable/bg_toolbar_icon"
+            android:layout_width="45dp"
+            android:layout_height="45dp"
+            android:background="@drawable/bg_pl_quick_add"
             android:contentDescription="@string/content_description_back"
-            android:padding="@dimen/space_10"
+            android:padding="12dp"
+            android:scaleType="centerInside"
             android:src="@drawable/ic_arrow_back"
-            app:tint="@color/text_primary" />
+            app:tint="#f5f7fb" />
 
         <TextView
             android:id="@+id/screenTitle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/space_12"
+            android:layout_marginStart="14dp"
             android:layout_weight="1"
             android:text="@string/add_transaction"
-            android:textAppearance="@style/TextAppearance.PocketLedger.Section" />
+            android:textColor="#f5f7fb"
+            android:textSize="31sp"
+            android:textStyle="bold" />
     </LinearLayout>
 
     <androidx.core.widget.NestedScrollView
@@ -58,7 +65,9 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_16"
                 android:hint="@string/amount_bdt"
-                app:prefixText="৳ ">
+                app:prefixText="৳ "
+                app:boxBackgroundColor="#010b0d"
+                app:boxStrokeColor="#2e8cb4ae">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/amountInput"
@@ -67,7 +76,9 @@
                     android:layout_height="wrap_content"
                     android:inputType="numberDecimal"
                     android:maxLines="1"
-                    android:textSize="22sp" />
+                    android:textSize="22sp"
+                    android:textColor="#f5f7fb"
+                    android:textColorHint="#b0bac7" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
@@ -77,7 +88,9 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_14"
                 android:hint="@string/category"
-                app:endIconMode="dropdown_menu">
+                app:endIconMode="dropdown_menu"
+                app:boxBackgroundColor="#010b0d"
+                app:boxStrokeColor="#2e8cb4ae">
 
                 <com.google.android.material.textfield.MaterialAutoCompleteTextView
                     android:id="@+id/categoryInput"
@@ -85,7 +98,9 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="none"
-                    android:maxLines="1" />
+                    android:maxLines="1"
+                    android:textColor="#f5f7fb"
+                    android:textColorHint="#b0bac7" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
@@ -94,7 +109,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_14"
-                android:hint="@string/description">
+                android:hint="@string/description"
+                app:boxBackgroundColor="#010b0d"
+                app:boxStrokeColor="#2e8cb4ae">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/descriptionInput"
@@ -103,7 +120,9 @@
                     android:layout_height="wrap_content"
                     android:hint="@string/description_hint"
                     android:inputType="textCapSentences"
-                    android:maxLines="2" />
+                    android:maxLines="2"
+                    android:textColor="#f5f7fb"
+                    android:textColorHint="#b0bac7" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <LinearLayout
@@ -117,7 +136,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:background="@drawable/bg_amount_field"
+                    android:background="@drawable/bg_pl_field"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
                     android:padding="@dimen/space_14">
@@ -127,14 +146,15 @@
                         android:layout_height="22dp"
                         android:contentDescription="@string/date"
                         android:src="@drawable/ic_calendar"
-                        app:tint="@color/accent" />
+                        app:tint="#f5f7fb" />
 
                     <TextView
                         android:id="@+id/dateValue"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="@dimen/space_10"
-                        android:textAppearance="@style/TextAppearance.PocketLedger.BodyMedium" />
+                        android:textAppearance="@style/TextAppearance.PocketLedger.BodyMedium"
+                        android:textColor="#f5f7fb" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -143,7 +163,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/space_10"
                     android:layout_weight="1"
-                    android:background="@drawable/bg_amount_field"
+                    android:background="@drawable/bg_pl_field"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
                     android:padding="@dimen/space_14">
@@ -153,14 +173,15 @@
                         android:layout_height="22dp"
                         android:contentDescription="@string/time"
                         android:src="@drawable/ic_history"
-                        app:tint="@color/accent" />
+                        app:tint="#f5f7fb" />
 
                     <TextView
                         android:id="@+id/timeValue"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="@dimen/space_10"
-                        android:textAppearance="@style/TextAppearance.PocketLedger.BodyMedium" />
+                        android:textAppearance="@style/TextAppearance.PocketLedger.BodyMedium"
+                        android:textColor="#f5f7fb" />
                 </LinearLayout>
             </LinearLayout>
 
@@ -169,7 +190,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_14"
-                android:hint="@string/notes">
+                android:hint="@string/notes"
+                app:boxBackgroundColor="#010b0d"
+                app:boxStrokeColor="#2e8cb4ae">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/notesInput"
@@ -178,7 +201,9 @@
                     android:layout_height="wrap_content"
                     android:inputType="textMultiLine|textCapSentences"
                     android:maxLines="4"
-                    android:minLines="2" />
+                    android:minLines="2"
+                    android:textColor="#f5f7fb"
+                    android:textColorHint="#b0bac7" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <TextView
@@ -186,7 +211,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_8"
-                android:textColor="@color/expense"
+                android:textColor="#ff646c"
                 android:textSize="13sp"
                 android:visibility="gone" />
 

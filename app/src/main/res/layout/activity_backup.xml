@@ -3,33 +3,40 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background"
+    android:background="@drawable/bg_pl_app"
     android:orientation="vertical">
 
+    <!-- Header -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="@dimen/screen_padding">
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="24dp">
 
         <ImageButton
             android:id="@+id/backButton"
-            android:layout_width="42dp"
-            android:layout_height="42dp"
-            android:background="@drawable/bg_toolbar_icon"
+            android:layout_width="45dp"
+            android:layout_height="45dp"
+            android:background="@drawable/bg_pl_quick_add"
             android:contentDescription="@string/content_description_back"
-            android:padding="@dimen/space_10"
+            android:padding="12dp"
+            android:scaleType="centerInside"
             android:src="@drawable/ic_arrow_back"
-            app:tint="@color/text_primary" />
+            app:tint="#f5f7fb" />
 
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/space_12"
+            android:layout_marginStart="14dp"
             android:layout_weight="1"
             android:text="@string/backup_title"
-            android:textAppearance="@style/TextAppearance.PocketLedger.Section" />
+            android:textColor="#f5f7fb"
+            android:textSize="31sp"
+            android:textStyle="bold" />
     </LinearLayout>
 
     <androidx.core.widget.NestedScrollView
@@ -50,7 +57,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/backup_desc"
                 android:textAppearance="@style/TextAppearance.PocketLedger.Body"
-                android:textColor="@color/text_secondary" />
+                android:textColor="#9aa8b8" />
 
             <TextView
                 android:id="@+id/lastBackup"
@@ -58,7 +65,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_8"
                 android:text="@string/never_backed_up"
-                android:textAppearance="@style/TextAppearance.PocketLedger.Caption" />
+                android:textAppearance="@style/TextAppearance.PocketLedger.Caption"
+                android:textColor="#f5f7fb" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/exportJsonButton"
@@ -91,10 +99,11 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_20"
-                android:background="@drawable/bg_pill"
+                android:background="#1e7598a5"
                 android:padding="@dimen/space_14"
                 android:text="@string/backup_note"
-                android:textAppearance="@style/TextAppearance.PocketLedger.Caption" />
+                android:textAppearance="@style/TextAppearance.PocketLedger.Caption"
+                android:textColor="#9aa8b8" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 </LinearLayout>

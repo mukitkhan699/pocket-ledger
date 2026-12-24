@@ -3,54 +3,63 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background"
+    android:background="@drawable/bg_pl_app"
     android:orientation="vertical">
 
+    <!-- Header -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="@dimen/screen_padding">
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="24dp">
 
         <ImageButton
             android:id="@+id/backButton"
-            android:layout_width="42dp"
-            android:layout_height="42dp"
-            android:background="@drawable/bg_toolbar_icon"
+            android:layout_width="45dp"
+            android:layout_height="45dp"
+            android:background="@drawable/bg_pl_quick_add"
             android:contentDescription="@string/content_description_back"
-            android:padding="@dimen/space_10"
+            android:padding="12dp"
+            android:scaleType="centerInside"
             android:src="@drawable/ic_arrow_back"
-            app:tint="@color/text_primary" />
+            app:tint="#f5f7fb" />
 
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/space_12"
+            android:layout_marginStart="14dp"
             android:layout_weight="1"
             android:text="@string/transaction_detail"
-            android:textAppearance="@style/TextAppearance.PocketLedger.Section" />
+            android:textColor="#f5f7fb"
+            android:textSize="31sp"
+            android:textStyle="bold" />
 
         <ImageButton
             android:id="@+id/editButton"
-            android:layout_width="42dp"
-            android:layout_height="42dp"
-            android:background="@drawable/bg_toolbar_icon"
+            android:layout_width="45dp"
+            android:layout_height="45dp"
+            android:background="@drawable/bg_pl_quick_add"
             android:contentDescription="@string/content_description_edit"
-            android:padding="@dimen/space_10"
+            android:padding="12dp"
+            android:scaleType="centerInside"
             android:src="@drawable/ic_edit"
-            app:tint="@color/text_primary" />
+            app:tint="#f5f7fb" />
 
         <ImageButton
             android:id="@+id/deleteButton"
-            android:layout_width="42dp"
-            android:layout_height="42dp"
-            android:layout_marginStart="@dimen/space_6"
-            android:background="@drawable/bg_toolbar_icon"
+            android:layout_width="45dp"
+            android:layout_height="45dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_pl_quick_add"
             android:contentDescription="@string/content_description_delete"
-            android:padding="@dimen/space_10"
+            android:padding="12dp"
+            android:scaleType="centerInside"
             android:src="@drawable/ic_delete"
-            app:tint="@color/expense" />
+            app:tint="#ff646c" />
     </LinearLayout>
 
     <androidx.core.widget.NestedScrollView
@@ -69,7 +78,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_balance_card"
+                android:background="@drawable/bg_pl_story_card"
                 android:gravity="center"
                 android:orientation="vertical"
                 android:padding="@dimen/space_24">
@@ -79,7 +88,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="৳0.00"
-                    android:textColor="@color/balance_text"
+                    android:textColor="#10e89d"
                     android:textSize="34sp"
                     android:textStyle="bold" />
 
@@ -89,21 +98,27 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/space_4"
                     android:text="@string/type_expense"
-                    android:textColor="@color/balance_text_muted"
+                    android:textColor="#9aa8b8"
                     android:textSize="13sp" />
             </LinearLayout>
 
             <com.google.android.material.card.MaterialCardView
-                style="@style/Widget.PocketLedger.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/space_16">
+                android:layout_marginStart="14dp"
+                android:layout_marginEnd="14dp"
+                android:layout_marginTop="@dimen/space_16"
+                android:layout_marginBottom="@dimen/space_24"
+                android:background="@drawable/bg_pl_story_card"
+                app:cardCornerRadius="21dp"
+                app:cardElevation="0dp"
+                app:cardPreventCornerOverlap="true">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="@dimen/space_16">
+                    android:padding="16dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -116,13 +131,15 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:text="@string/category"
-                            android:textAppearance="@style/TextAppearance.PocketLedger.Caption" />
+                            android:textAppearance="@style/TextAppearance.PocketLedger.Caption"
+                            android:textColor="#9aa8b8" />
 
                         <TextView
                             android:id="@+id/detailCategory"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textAppearance="@style/TextAppearance.PocketLedger.BodyMedium" />
+                            android:textAppearance="@style/TextAppearance.PocketLedger.BodyMedium"
+                            android:textColor="#f5f7fb" />
                     </LinearLayout>
 
                     <View style="@style/Widget.PocketLedger.Divider" />
@@ -138,13 +155,15 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:text="@string/date"
-                            android:textAppearance="@style/TextAppearance.PocketLedger.Caption" />
+                            android:textAppearance="@style/TextAppearance.PocketLedger.Caption"
+                            android:textColor="#9aa8b8" />
 
                         <TextView
                             android:id="@+id/detailDate"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textAppearance="@style/TextAppearance.PocketLedger.BodyMedium" />
+                            android:textAppearance="@style/TextAppearance.PocketLedger.BodyMedium"
+                            android:textColor="#f5f7fb" />
                     </LinearLayout>
 
                     <View style="@style/Widget.PocketLedger.Divider" />
@@ -160,14 +179,16 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:text="@string/description"
-                            android:textAppearance="@style/TextAppearance.PocketLedger.Caption" />
+                            android:textAppearance="@style/TextAppearance.PocketLedger.Caption"
+                            android:textColor="#9aa8b8" />
 
                         <TextView
                             android:id="@+id/detailDescription"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:gravity="end"
-                            android:textAppearance="@style/TextAppearance.PocketLedger.BodyMedium" />
+                            android:textAppearance="@style/TextAppearance.PocketLedger.BodyMedium"
+                            android:textColor="#f5f7fb" />
                     </LinearLayout>
 
                     <View style="@style/Widget.PocketLedger.Divider" />
@@ -182,14 +203,16 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/notes"
-                            android:textAppearance="@style/TextAppearance.PocketLedger.Caption" />
+                            android:textAppearance="@style/TextAppearance.PocketLedger.Caption"
+                            android:textColor="#9aa8b8" />
 
                         <TextView
                             android:id="@+id/detailNotes"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/space_4"
-                            android:textAppearance="@style/TextAppearance.PocketLedger.Body" />
+                            android:textAppearance="@style/TextAppearance.PocketLedger.Body"
+                            android:textColor="#f5f7fb" />
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>

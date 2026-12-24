@@ -88,7 +88,7 @@
                         android:background="@drawable/bg_pl_category_chip"
                         android:contentDescription="@string/categories"
                         android:scaleType="centerInside"
-                        android:src="@drawable/ic_category_bangladesh"
+                        android:src="@drawable/ic_pl_category_bangladesh"
                         app:tint="#10e89d" />
 
                     <LinearLayout
@@ -118,7 +118,7 @@
                     <ImageView
                         android:layout_width="23dp"
                         android:layout_height="23dp"
-                        android:layout_marginLeft="auto"
+                        android:layout_gravity="end"
                         android:contentDescription="@string/content_description_more"
                         android:scaleType="centerInside"
                         android:src="@drawable/ic_chevron_right"
@@ -180,7 +180,7 @@
                     <ImageView
                         android:layout_width="23dp"
                         android:layout_height="23dp"
-                        android:layout_marginLeft="auto"
+                        android:layout_gravity="end"
                         android:contentDescription="@string/content_description_more"
                         android:scaleType="centerInside"
                         android:src="@drawable/ic_chevron_right"

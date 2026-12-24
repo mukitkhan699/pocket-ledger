@@ -87,7 +87,7 @@
                 android:background="@drawable/bg_pl_empty_graphic"
                 android:contentDescription="@string/no_categories"
                 android:scaleType="centerInside"
-                android:src="@drawable/ic_category_bangladesh" />
+                android:src="@drawable/ic_pl_category_bangladesh" />
 
             <TextView
                 android:layout_width="wrap_content"

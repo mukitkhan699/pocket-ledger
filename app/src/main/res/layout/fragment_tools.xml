@@ -65,7 +65,7 @@
             android:paddingHorizontal="14dp">
 
             <!-- Categories Card -->
-            <androidx.cardview.CardView
+            <androidx.cardview.widget.CardView
                 android:id="@+id/categoriesRow"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -124,10 +124,10 @@
                         android:src="@drawable/ic_chevron_right"
                         app:tint="#9aa8b6" />
                 </LinearLayout>
-            </androidx.cardview.CardView>
+            </androidx.cardview.widget.CardView>
 
             <!-- Loans Card -->
-            <androidx.cardview.CardView
+            <androidx.cardview.widget.CardView
                 android:id="@+id/loansRow"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -186,7 +186,7 @@
                         android:src="@drawable/ic_chevron_right"
                         app:tint="#9aa8b6" />
                 </LinearLayout>
-            </androidx.cardview.CardView>
+            </androidx.cardview.widget.CardView>
 
         </LinearLayout>
 

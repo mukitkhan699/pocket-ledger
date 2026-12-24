@@ -34,9 +34,11 @@ Workflows:
   dependencies, runs the SQLite migration test and unit tests, builds the debug APK, and
   uploads the debug APK with test reports. It never produces a production release.
 - [`.github/workflows/android-release.yml`](.github/workflows/android-release.yml) — manual
-  dispatch and `v*` tags. Runs tests, builds the release APK, verifies package
-  `com.zunari.pocketledger` / version `1.0.0` (versionCode `1`), verifies signing state with
-  `apksigner`, generates SHA-256 checksums, and uploads the APK, checksum and test reports.
+  dispatch and `v*` tags. Runs tests, builds the release APK **unsigned**, verifies package
+  `com.zunari.pocketledger` / version `1.0.0` (versionCode `1`), fails if the APK is
+  unexpectedly signed, generates SHA-256 checksum and metadata, and uploads the unsigned
+  APK as `pocket-ledger-release-unsigned`. Production signing happens locally with your
+  private keystore — see [Local signing](documentation/releases/LOCAL_SIGNING.md).
 
 ### Trigger and download
 
@@ -48,29 +50,36 @@ gh run download --name pocket-ledger-debug-apk
 gh workflow run android-release.yml --ref main
 gh run list --workflow android-release.yml
 gh run watch
-gh run download --name pocket-ledger-release-signed
+gh run download --name pocket-ledger-release-unsigned
 ```
 
 On GitHub: **Actions → Android CI / Android Release → Run workflow**, then download artifacts
-from the completed run. If the release signing secrets are absent, the artifact is named
-`pocket-ledger-release-UNSIGNED` and the run summary marks it **UNSIGNED**.
+from the completed run. The release artifact contains
+`pocket-ledger-release-unsigned.apk`, its `.sha256` checksum, and a `.metadata.txt` summary.
+It is always **UNSIGNED** and must be signed locally before installation or distribution.
 
-## Release signing secrets
+## Local production signing
 
-Add these GitHub repository secrets under **Settings → Secrets and variables → Actions**:
+GitHub Actions never receives the production keystore, alias, or passwords. On Kali Linux:
 
-| Secret | Description |
-| --- | --- |
-| `ANDROID_KEYSTORE_BASE64` | Base64-encoded release keystore (`.jks` or `.keystore`). |
-| `ANDROID_KEYSTORE_PASSWORD` | Keystore password. |
-| `ANDROID_KEY_ALIAS` | Signing key alias inside the keystore. |
-| `ANDROID_KEY_PASSWORD` | Signing key password. |
+1. Download `pocket-ledger-release-unsigned` from a successful Android Release run and
+   verify `sha256sum -c pocket-ledger-release-unsigned.apk.sha256`.
+2. Sign locally with your private keystore:
+   ```bash
+   scripts/sign_release_apk.sh \
+     ~/Downloads/pocket-ledger-unsigned/pocket-ledger-release-unsigned.apk \
+     ~/.pocket-ledger-keys/pocket-ledger-release.jks \
+     pocket-ledger-release \
+     ~/Downloads/pocket-ledger-signed
+   ```
+3. Verify the result with `scripts/verify_signed_release.sh` and the fingerprint printed by
+   the signing step.
 
-Supabase is not used; no `SUPABASE_URL` or `SUPABASE_ANON_KEY` secrets exist.
-
-Never commit keystores, passwords, `local.properties`, or tokens. The workflow decodes the
-keystore into `$RUNNER_TEMP`, deletes it in an `always()` step, never prints secret values, and
-verifies signed output with `apksigner`. An unsigned APK is never labeled as a signed release.
+Passwords are prompted securely and never stored in the repository. Never commit keystores,
+passwords, `local.properties`, or tokens; `.gitignore` excludes common keystore extensions.
+See [documentation/releases/LOCAL_SIGNING.md](documentation/releases/LOCAL_SIGNING.md) for
+keystore creation, backup, signing, verification, fingerprint checks, and installation
+safety.
 
 ## Tests
 
@@ -87,17 +96,19 @@ local Gradle test command.
   `gradle/wrapper/gradle-wrapper.jar`; restore the committed wrapper files.
 - **Dependency resolution failures** — Check that `google()` and `mavenCentral()` are reachable
   from the runner, then re-run the workflow.
-- **Signing fails with a keystore error** — Confirm all four signing secrets are present,
-  `ANDROID_KEYSTORE_BASE64` encodes the complete keystore on one line, and the password/alias
-  match. Invalid keystore secrets fail the workflow instead of producing a misleading artifact.
-- **Unsigned release artifact** — One or more signing secrets is missing. Add all four secrets
-  and re-run the release workflow; the run summary lists the missing names.
+- **Release APK unexpectedly signed** — CI must upload only an unsigned APK. Check
+  `app/build.gradle` has no release signing configuration; the workflow fails rather than
+  publishing a signed CI artifact.
+- **Local signing fails** — Verify the APK is the unsigned CI artifact, the keystore path and
+  alias are correct, `apksigner` is installed in Android SDK build-tools (or `ANDROID_HOME` is
+  set), and the keystore/key passwords match. The unsigned source is never modified.
 - **Need failure logs** — Download `ci-failure-logs` or `release-failure-logs` from the failed
   workflow run.
 
 ## Documentation
 
 - [Build instructions](docs/BUILD_INSTRUCTIONS.md)
+- [Local production signing](documentation/releases/LOCAL_SIGNING.md)
 - [Database schema](docs/DATABASE_SCHEMA.md)
 - [Backup and restore](docs/BACKUP_RESTORE.md)
 - [Release audit](documentation/releases/v1.0.0-release-audit.md)

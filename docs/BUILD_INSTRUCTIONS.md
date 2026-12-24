@@ -40,38 +40,43 @@ gh run list --workflow android-release.yml
 gh run watch
 ```
 
-It runs the migration test and unit tests, builds the release APK, verifies package ID
-`com.zunari.pocketledger`, version `1.0.0` (versionCode `1`), minSdk 26 / targetSdk 34 and
-non-debuggable status with `aapt2`, verifies the signature state with `apksigner`, generates
-a SHA-256 checksum, and uploads the APK/checksum and test reports as artifacts.
+It runs the migration test and unit tests, builds the release APK **unsigned**, verifies
+package ID `com.zunari.pocketledger`, version `1.0.0` (versionCode `1`), minSdk 26 /
+targetSdk 34 and non-debuggable status with `aapt2`, confirms with `apksigner` that the APK is
+unsigned, generates a SHA-256 checksum and metadata file, and uploads the unsigned APK,
+checksum, metadata and test reports as artifacts. If the APK is unexpectedly signed, the
+workflow fails.
 
 ## Download artifacts
 
 ```bash
 gh run download --name pocket-ledger-debug-apk
-gh run download --name pocket-ledger-release-signed   # or pocket-ledger-release-UNSIGNED when signing secrets are absent
+gh run download --name pocket-ledger-release-unsigned
 gh run download --name unit-test-reports
 ```
 
-If the release signing secrets are missing, the upload is named
-`pocket-ledger-release-UNSIGNED` and includes an explicit warning. Do not distribute an
-unsigned APK as a signed release.
+The release artifact is always unsigned and includes
+`pocket-ledger-release-unsigned.apk`, `.sha256`, and `.metadata.txt`. Never distribute an
+unsigned APK as a production release.
 
-## Release signing secrets
+## Local production signing (Kali Linux)
 
-Signing credentials are read only from GitHub repository secrets:
+Sign the downloaded artifact locally using your private keystore. The keystore and passwords
+never enter GitHub, the repository, or CI artifacts:
 
-```text
-ANDROID_KEYSTORE_BASE64
-ANDROID_KEYSTORE_PASSWORD
-ANDROID_KEY_ALIAS
-ANDROID_KEY_PASSWORD
+```bash
+scripts/sign_release_apk.sh \
+  ~/Downloads/pocket-ledger-unsigned/pocket-ledger-release-unsigned.apk \
+  ~/.pocket-ledger-keys/pocket-ledger-release.jks \
+  pocket-ledger-release \
+  ~/Downloads/pocket-ledger-signed
+
+scripts/verify_signed_release.sh \
+  ~/Downloads/pocket-ledger-signed/pocket-ledger-release-signed.apk
 ```
 
-The workflow decodes the keystore into `$RUNNER_TEMP` with mode `600`, validates it with
-`keytool`, passes the values only to the Gradle process environment, verifies signed output
-with `apksigner`, and removes the temporary keystore in an `always()` step. Never commit or
-print credentials.
+See `documentation/releases/LOCAL_SIGNING.md` for keystore creation with `keytool`, secure
+backup, signing prompts, fingerprint comparison, checksum verification and installation safety.
 
 ## Verification scripts
 
@@ -79,6 +84,11 @@ print credentials.
   local-only migration (financial data preserved, sync tables removed) and fresh-schema SQL
   from `DatabaseHelper.java` against in-memory SQLite.
 - `scripts/verify_release_apk.sh` — run by the release workflow to verify package/version,
-  SDK levels, non-debuggable status, and signed/unsigned state with `aapt2` and `apksigner`.
+  SDK levels, non-debuggable status, and unsigned/signed state with `aapt2` and `apksigner`.
+- `scripts/sign_release_apk.sh` — local-only signing script using `apksigner` with secure
+  password prompts, modern v2/v3 schemes, and post-sign verification.
+- `scripts/verify_signed_release.sh` — local verification of a signed APK's signature,
+  package/version metadata against `app/build.gradle`, certificate fingerprint and checksum.
 
-These scripts are CI-only. Do not run local Gradle tasks.
+Do not run local Gradle tasks. Local signing uses Android SDK `apksigner` only, after the APK
+has been built by GitHub Actions.

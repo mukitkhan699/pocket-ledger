@@ -11,6 +11,14 @@ captures/
 *.aab
 *.jks
 *.keystore
+*.p12
+*.pfx
+*.pem
+*.pk8
+*.p8
+*.bks
+keystores/
+signing-keys/
 .env
 .env.*
 docs/ui-reference/*.png

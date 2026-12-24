@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   release:
-    name: Build and verify production release
+    name: Build and verify unsigned release
     runs-on: ubuntu-latest
     timeout-minutes: 45
 
@@ -63,54 +63,11 @@ jobs:
       - name: Validate Gradle wrapper version
         run: ./gradlew --version
 
-      - name: Prepare release signing
-        id: signing
-        env:
-          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      - name: Validate release helper scripts
         run: |
-          set -euo pipefail
-          missing=()
-          [ -n "${ANDROID_KEYSTORE_BASE64:-}" ] || missing+=("ANDROID_KEYSTORE_BASE64")
-          [ -n "${ANDROID_KEYSTORE_PASSWORD:-}" ] || missing+=("ANDROID_KEYSTORE_PASSWORD")
-          [ -n "${ANDROID_KEY_ALIAS:-}" ] || missing+=("ANDROID_KEY_ALIAS")
-          [ -n "${ANDROID_KEY_PASSWORD:-}" ] || missing+=("ANDROID_KEY_PASSWORD")
-
-          if [ "${#missing[@]}" -eq 0 ]; then
-            umask 077
-            keystore_path="$RUNNER_TEMP/pocket-ledger-release.keystore"
-            printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$keystore_path"
-            if [ ! -s "$keystore_path" ]; then
-              echo "::error title=Invalid keystore secret::ANDROID_KEYSTORE_BASE64 did not decode to a non-empty file."
-              rm -f "$keystore_path"
-              exit 1
-            fi
-            if ! keytool -list -keystore "$keystore_path" \
-                -storepass:env ANDROID_KEYSTORE_PASSWORD \
-                -alias "$ANDROID_KEY_ALIAS" >/dev/null 2>&1; then
-              echo "::error title=Invalid signing secrets::Could not open the keystore with the supplied password and alias."
-              rm -f "$keystore_path"
-              exit 1
-            fi
-            echo "available=true" >> "$GITHUB_OUTPUT"
-            echo "keystore_path=$keystore_path" >> "$GITHUB_OUTPUT"
-            echo "missing=" >> "$GITHUB_OUTPUT"
-            echo "Release signing secrets are configured; the APK will be signed." >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo "available=false" >> "$GITHUB_OUTPUT"
-            echo "keystore_path=" >> "$GITHUB_OUTPUT"
-            echo "missing=${missing[*]}" >> "$GITHUB_OUTPUT"
-            echo "::warning title=Release signing unavailable::Missing signing secret(s): ${missing[*]}. A signed release APK cannot be generated; this run will produce an UNSIGNED release APK."
-            {
-              echo "### Release signing unavailable"
-              echo ""
-              echo "Missing signing secret(s): \`${missing[*]}\`"
-              echo ""
-              echo "A signed release APK cannot be generated. The artifact uploaded by this run is **UNSIGNED** and must not be distributed as a signed Galaxy Store release."
-            } >> "$GITHUB_STEP_SUMMARY"
-          fi
+          bash -n scripts/verify_release_apk.sh
+          bash -n scripts/sign_release_apk.sh
+          bash -n scripts/verify_signed_release.sh
 
       - name: Run database migration tests
         run: |
@@ -122,71 +79,94 @@ jobs:
           set -o pipefail
           ./gradlew testDebugUnitTest --stacktrace 2>&1 | tee gradle-test.log
 
-      - name: Build release APK
-        env:
-          ANDROID_KEYSTORE_FILE: ${{ steps.signing.outputs.keystore_path }}
-          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      - name: Build unsigned release APK
         run: |
           set -o pipefail
           ./gradlew assembleRelease --stacktrace 2>&1 | tee gradle-assemble-release.log
 
-      - name: Verify release APK and generate checksum
+      - name: Verify unsigned release APK and generate checksum and metadata
         id: artifact
-        env:
-          SIGNING_AVAILABLE: ${{ steps.signing.outputs.available }}
-          MISSING_SECRETS: ${{ steps.signing.outputs.missing }}
         run: |
           set -euo pipefail
           mkdir -p release-artifacts
           apk_dir="app/build/outputs/apk/release"
-          if [ "$SIGNING_AVAILABLE" = "true" ]; then
-            mode="signed"
-            artifact_label="signed"
-            artifact_name="pocket-ledger-release-signed.apk"
-            apk="$apk_dir/app-release.apk"
-          else
-            mode="unsigned"
-            artifact_label="UNSIGNED"
-            artifact_name="pocket-ledger-release-UNSIGNED.apk"
-            apk="$apk_dir/app-release-unsigned.apk"
-          fi
-          if [ ! -f "$apk" ]; then
-            echo "::error title=Release APK missing::Expected $apk for $mode build."
+          apk="$apk_dir/app-release-unsigned.apk"
+
+          if [ -f "$apk_dir/app-release.apk" ]; then
+            echo "::error title=Unexpected signed release output::Found $apk_dir/app-release.apk. The release build must produce only an unsigned APK."
             exit 1
           fi
+          if [ ! -f "$apk" ]; then
+            echo "::error title=Unsigned release APK missing::Expected $apk."
+            exit 1
+          fi
+
           sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
-          bash scripts/verify_release_apk.sh "$apk" "$mode" "$sdk_root" 2>&1 | tee apksigner-verify.log
+          bash scripts/verify_release_apk.sh "$apk" unsigned "$sdk_root" 2>&1 | tee apksigner-verify.log
+
+          artifact_name="pocket-ledger-release-unsigned.apk"
           cp "$apk" "release-artifacts/$artifact_name"
           (
             cd release-artifacts
             sha256sum "$artifact_name" | tee "$artifact_name.sha256"
           )
           checksum="$(cd release-artifacts && sha256sum "$artifact_name" | awk '{print $1}')"
-          echo "artifact_label=$artifact_label" >> "$GITHUB_OUTPUT"
+
+          aapt2_tool="$sdk_root/build-tools/34.0.0/aapt2"
+          if [ ! -x "$aapt2_tool" ]; then
+            echo "::error title=aapt2 missing::Expected $aapt2_tool."
+            exit 1
+          fi
+          badging="$("$aapt2_tool" dump badging "$apk")"
+          first_line="${badging%%$'\n'*}"
+          package="$(printf '%s\n' "$first_line" | sed -n "s/^package: name='\([^']*\)'.*/\1/p")"
+          version_code="$(printf '%s\n' "$first_line" | sed -n "s/.* versionCode='\([^']*\)'.*/\1/p")"
+          version_name="$(printf '%s\n' "$first_line" | sed -n "s/.* versionName='\([^']*\)'.*/\1/p")"
+          min_sdk="$(printf '%s\n' "$badging" | sed -n "s/^sdkVersion:'\([^']*\)'.*/\1/p" | head -n 1)"
+          target_sdk="$(printf '%s\n' "$badging" | sed -n "s/^targetSdkVersion:'\([^']*\)'.*/\1/p" | head -n 1)"
+          debuggable="false"
+          if printf '%s\n' "$badging" | grep -q '^application-debuggable'; then
+            debuggable="true"
+          fi
+
+          metadata_name="pocket-ledger-release-unsigned.apk.metadata.txt"
+          {
+            echo "artifact=$artifact_name"
+            echo "sha256=$checksum"
+            echo "signing=UNSIGNED"
+            echo "package=$package"
+            echo "versionCode=$version_code"
+            echo "versionName=$version_name"
+            echo "minSdk=$min_sdk"
+            echo "targetSdk=$target_sdk"
+            echo "debuggable=$debuggable"
+          } > "release-artifacts/$metadata_name"
+
           echo "artifact_name=$artifact_name" >> "$GITHUB_OUTPUT"
           echo "sha256=$checksum" >> "$GITHUB_OUTPUT"
+          echo "package=$package" >> "$GITHUB_OUTPUT"
+          echo "version_code=$version_code" >> "$GITHUB_OUTPUT"
+          echo "version_name=$version_name" >> "$GITHUB_OUTPUT"
+          echo "min_sdk=$min_sdk" >> "$GITHUB_OUTPUT"
+          echo "target_sdk=$target_sdk" >> "$GITHUB_OUTPUT"
           {
-            echo "### Release APK verification"
+            echo "### Unsigned release APK"
             echo ""
-            echo "- Package: \`com.zunari.pocketledger\`"
-            echo "- Version: \`1.0.0\` (versionCode \`1\`)"
-            echo "- Signing status: **${artifact_label}**"
-            echo "- Artifact: \`${artifact_name}\`"
-            echo "- SHA-256: \`${checksum}\`"
-            if [ "$mode" = "unsigned" ]; then
-              echo ""
-              echo "Missing signing secret(s): \`${MISSING_SECRETS}\`"
-              echo ""
-              echo "This artifact is **UNSIGNED** and must not be uploaded or distributed as a signed Galaxy Store release."
-            fi
+            echo "- Package: \`$package\`"
+            echo "- Version: \`$version_name\` (versionCode \`$version_code\`)"
+            echo "- minSdk / targetSdk: \`$min_sdk\` / \`$target_sdk\`"
+            echo "- Signing status: **UNSIGNED** (verified by \`apksigner\`)"
+            echo "- Artifact: \`$artifact_name\`"
+            echo "- SHA-256: \`$checksum\`"
+            echo ""
+            echo "Download this artifact and sign it locally with \`scripts/sign_release_apk.sh\`."
+            echo "The production keystore, alias and passwords never enter GitHub Actions."
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Upload release APK and checksum
+      - name: Upload unsigned release APK, checksum and metadata
         uses: actions/upload-artifact@v4
         with:
-          name: pocket-ledger-release-${{ steps.artifact.outputs.artifact_label }}
+          name: pocket-ledger-release-unsigned
           path: release-artifacts/*
           if-no-files-found: error
           retention-days: 30
@@ -216,7 +196,3 @@ jobs:
             app/build/reports/
           if-no-files-found: ignore
           retention-days: 14
-
-      - name: Remove temporary keystore
-        if: always()
-        run: rm -f "$RUNNER_TEMP/pocket-ledger-release.keystore"

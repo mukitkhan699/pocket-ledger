@@ -1,10 +1,14 @@
 #!/usr/bin/env bash
-# CI-only release APK verification. Run by GitHub Actions, never locally.
+# CI-only release APK verification. Run by GitHub Actions, never locally for builds.
 set -euo pipefail
 
 APK="${1:?usage: verify_release_apk.sh <apk> <signed|unsigned> [sdk_root]}"
 MODE="${2:?usage: verify_release_apk.sh <apk> <signed|unsigned> [sdk_root]}"
 SDK_ROOT="${3:-${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}}"
+
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd -- "$SCRIPT_DIR/.." && pwd)"
+GRADLE_FILE="$REPO_ROOT/app/build.gradle"
 
 fail() {
   echo "::error title=Release APK verification failed::$*" >&2
@@ -13,6 +17,19 @@ fail() {
 
 [ -f "$APK" ] || fail "APK not found: $APK"
 [ -d "$SDK_ROOT" ] || fail "Android SDK root not found: $SDK_ROOT"
+[ -f "$GRADLE_FILE" ] || fail "Release configuration not found: $GRADLE_FILE"
+
+EXPECTED_PACKAGE="$(sed -n 's/^[[:space:]]*applicationId[[:space:]]*"\([^"]*\)".*/\1/p' "$GRADLE_FILE" | head -n 1)"
+EXPECTED_VERSION_CODE="$(sed -n 's/^[[:space:]]*versionCode[[:space:]]*\([0-9][0-9]*\).*/\1/p' "$GRADLE_FILE" | head -n 1)"
+EXPECTED_VERSION_NAME="$(sed -n 's/^[[:space:]]*versionName[[:space:]]*"\([^"]*\)".*/\1/p' "$GRADLE_FILE" | head -n 1)"
+EXPECTED_MIN_SDK="$(sed -n 's/^[[:space:]]*minSdk[[:space:]]*\([0-9][0-9]*\).*/\1/p' "$GRADLE_FILE" | head -n 1)"
+EXPECTED_TARGET_SDK="$(sed -n 's/^[[:space:]]*targetSdk[[:space:]]*\([0-9][0-9]*\).*/\1/p' "$GRADLE_FILE" | head -n 1)"
+
+[ -n "$EXPECTED_PACKAGE" ] || fail "Could not read applicationId from $GRADLE_FILE"
+[ -n "$EXPECTED_VERSION_CODE" ] || fail "Could not read versionCode from $GRADLE_FILE"
+[ -n "$EXPECTED_VERSION_NAME" ] || fail "Could not read versionName from $GRADLE_FILE"
+[ -n "$EXPECTED_MIN_SDK" ] || fail "Could not read minSdk from $GRADLE_FILE"
+[ -n "$EXPECTED_TARGET_SDK" ] || fail "Could not read targetSdk from $GRADLE_FILE"
 
 BUILD_TOOLS="$(find "$SDK_ROOT/build-tools" -mindepth 1 -maxdepth 1 -type d -name '34.0.0' -print -quit 2>/dev/null || true)"
 [ -n "$BUILD_TOOLS" ] || fail "Android build-tools 34.0.0 not found under $SDK_ROOT"
@@ -31,16 +48,16 @@ PACKAGE="$(printf '%s\n' "$FIRST_LINE" | sed -n "s/^package: name='\([^']*\)'.*/
 VERSION_CODE="$(printf '%s\n' "$FIRST_LINE" | sed -n "s/.* versionCode='\([^']*\)'.*/\1/p")"
 VERSION_NAME="$(printf '%s\n' "$FIRST_LINE" | sed -n "s/.* versionName='\([^']*\)'.*/\1/p")"
 
-[ "$PACKAGE" = "com.zunari.pocketledger" ] || fail "Unexpected package ID: ${PACKAGE:-<missing>} (expected com.zunari.pocketledger)"
-[ "$VERSION_CODE" = "1" ] || fail "Unexpected versionCode: ${VERSION_CODE:-<missing>} (expected 1)"
-[ "$VERSION_NAME" = "1.0.0" ] || fail "Unexpected versionName: ${VERSION_NAME:-<missing>} (expected 1.0.0)"
-printf '%s\n' "$BADGING" | grep -q "^sdkVersion:'26'" || fail "Unexpected minSdkVersion (expected 26)"
-printf '%s\n' "$BADGING" | grep -q "^targetSdkVersion:'34'" || fail "Unexpected targetSdkVersion (expected 34)"
+[ "$PACKAGE" = "$EXPECTED_PACKAGE" ] || fail "Unexpected package ID: ${PACKAGE:-<missing>} (expected $EXPECTED_PACKAGE)"
+[ "$VERSION_CODE" = "$EXPECTED_VERSION_CODE" ] || fail "Unexpected versionCode: ${VERSION_CODE:-<missing>} (expected $EXPECTED_VERSION_CODE)"
+[ "$VERSION_NAME" = "$EXPECTED_VERSION_NAME" ] || fail "Unexpected versionName: ${VERSION_NAME:-<missing>} (expected $EXPECTED_VERSION_NAME)"
+printf '%s\n' "$BADGING" | grep -q "^sdkVersion:'$EXPECTED_MIN_SDK'" || fail "Unexpected minSdkVersion (expected $EXPECTED_MIN_SDK)"
+printf '%s\n' "$BADGING" | grep -q "^targetSdkVersion:'$EXPECTED_TARGET_SDK'" || fail "Unexpected targetSdkVersion (expected $EXPECTED_TARGET_SDK)"
 if printf '%s\n' "$BADGING" | grep -q "^application-debuggable"; then
   fail "Release APK is marked debuggable"
 fi
 
-echo "APK metadata verified: package=$PACKAGE versionCode=$VERSION_CODE versionName=$VERSION_NAME minSdk=26 targetSdk=34"
+echo "APK metadata verified: package=$PACKAGE versionCode=$VERSION_CODE versionName=$VERSION_NAME minSdk=$EXPECTED_MIN_SDK targetSdk=$EXPECTED_TARGET_SDK"
 
 case "$MODE" in
   signed)
@@ -49,7 +66,7 @@ case "$MODE" in
     ;;
   unsigned)
     if "$APKSIGNER" verify --verbose "$APK" >/dev/null 2>&1; then
-      fail "APK unexpectedly has a valid signature even though signing secrets were unavailable"
+      fail "APK unexpectedly has a valid signature; CI release artifacts must be unsigned"
     fi
     echo "apksigner confirmed the APK has no valid signature: UNSIGNED"
     ;;

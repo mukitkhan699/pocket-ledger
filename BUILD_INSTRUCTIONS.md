@@ -30,33 +30,38 @@ Download workflow artifacts:
 
 ```bash
 gh run download --name pocket-ledger-debug-apk
-gh run download --name pocket-ledger-release-signed   # or pocket-ledger-release-UNSIGNED when signing secrets are absent
+gh run download --name pocket-ledger-release-unsigned
 ```
 
-If signing secrets are unavailable, the release workflow uploads
-`pocket-ledger-release-UNSIGNED` instead and clearly marks it **UNSIGNED**. Never distribute an
-unsigned artifact as a signed release.
+The release workflow builds and verifies an **unsigned** release APK, uploads it with a
+SHA-256 checksum and metadata file as `pocket-ledger-release-unsigned`, and fails if the APK
+is unexpectedly signed. Production signing is done locally on Kali Linux with your private
+keystore; the keystore and passwords never enter GitHub Actions:
 
-## Release signing secrets
+```bash
+scripts/sign_release_apk.sh \
+  ~/Downloads/pocket-ledger-unsigned/pocket-ledger-release-unsigned.apk \
+  ~/.pocket-ledger-keys/pocket-ledger-release.jks \
+  pocket-ledger-release \
+  ~/Downloads/pocket-ledger-signed
 
-All four repository secrets must be present for a signed production APK:
+scripts/verify_signed_release.sh \
+  ~/Downloads/pocket-ledger-signed/pocket-ledger-release-signed.apk
+```
 
-- `ANDROID_KEYSTORE_BASE64` — base64-encoded release keystore (`.jks` or `.keystore`).
-- `ANDROID_KEYSTORE_PASSWORD`
-- `ANDROID_KEY_ALIAS`
-- `ANDROID_KEY_PASSWORD`
-
-The release workflow writes the decoded keystore to `$RUNNER_TEMP` with restricted permissions,
-verifies it with `keytool`, uses it with the Gradle signing config, verifies the APK with
-`apksigner`, generates a SHA-256 checksum, and deletes the temporary keystore in an `always()`
-step. No signing credential is committed or printed.
+Never commit, upload, or paste keystores and passwords. See
+`documentation/releases/LOCAL_SIGNING.md` for keystore creation, secure backup, verification
+and installation safety.
 
 ## Workflow outputs
 
 - **Android CI:** debug APK (`pocket-ledger-debug-apk`), unit test reports and migration test log.
-- **Android Release:** package/version-verified release APK plus `.sha256` checksum
-  (`pocket-ledger-release-signed` or `pocket-ledger-release-UNSIGNED`), unit test reports and
-  migration test log. Failed runs also upload Gradle/verification logs.
+- **Android Release:** unsigned release APK, `.sha256` checksum and `.metadata.txt`
+  (`pocket-ledger-release-unsigned`), unit test reports and migration test log. Failed runs
+  also upload Gradle/verification logs.
+- **Local signing:** `pocket-ledger-release-signed.apk` created only on your machine by
+  `scripts/sign_release_apk.sh`; `scripts/verify_signed_release.sh` checks signature,
+  package metadata, certificate fingerprint and checksum.
 
 ## Version info
 

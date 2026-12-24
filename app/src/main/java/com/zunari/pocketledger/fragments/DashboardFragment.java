@@ -7,7 +7,6 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.FrameLayout;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -62,7 +61,7 @@ public class DashboardFragment extends Fragment {
     // Savings card
     private TextView savedAmount;
     private TextView savingsTarget;
-    private FrameLayout savingsProgress;
+    private View savingsProgress;
     private TextView savingsProgressText;
 
     // Quick add
@@ -264,18 +263,34 @@ public class DashboardFragment extends Fragment {
         long periodNet = summary.monthIncomeMinor - summary.monthExpenseMinor;
         savedAmount.setText(Money.format(periodNet));
         savingsTarget.setText(Money.format(summary.monthIncomeMinor));
+        int progress = 0;
         if (summary.monthIncomeMinor > 0) {
             long rawProgress = (periodNet * 100L) / summary.monthIncomeMinor;
-            int progress = (int) Math.max(0, Math.min(100, rawProgress));
-            FrameLayout.LayoutParams params = (FrameLayout.LayoutParams) savingsProgress.getLayoutParams();
-            params.width = (int) (getResources().getDisplayMetrics().widthPixels * progress / 100f);
-            savingsProgress.setLayoutParams(params);
+            progress = (int) Math.max(0, Math.min(100, rawProgress));
             savingsProgressText.setText(progress + "% of income saved");
         } else {
-            FrameLayout.LayoutParams params = (FrameLayout.LayoutParams) savingsProgress.getLayoutParams();
-            params.width = 0;
-            savingsProgress.setLayoutParams(params);
             savingsProgressText.setText("No income in period");
         }
+        updateSavingsProgress(progress);
+    }
+
+    private void updateSavingsProgress(int progress) {
+        ViewGroup parent = (ViewGroup) savingsProgress.getParent();
+        if (parent == null || parent.getChildCount() < 2) {
+            return;
+        }
+        View track = parent.getChildAt(1);
+
+        LinearLayout.LayoutParams fillParams =
+                (LinearLayout.LayoutParams) savingsProgress.getLayoutParams();
+        fillParams.width = 0;
+        fillParams.weight = progress;
+        savingsProgress.setLayoutParams(fillParams);
+
+        LinearLayout.LayoutParams trackParams =
+                (LinearLayout.LayoutParams) track.getLayoutParams();
+        trackParams.width = 0;
+        trackParams.weight = 100 - progress;
+        track.setLayoutParams(trackParams);
     }
 }

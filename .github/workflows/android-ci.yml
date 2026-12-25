@@ -81,6 +81,34 @@ jobs:
           set -o pipefail
           ./gradlew testDebugUnitTest --stacktrace 2>&1 | tee gradle-test.log
 
+      - name: Build debug APK
+        run: |
+          set -o pipefail
+          ./gradlew assembleDebug --stacktrace 2>&1 | tee gradle-assemble-debug.log
+
+      - name: Build instrumentation test APK
+        run: |
+          set -o pipefail
+          ./gradlew assembleDebugAndroidTest --stacktrace 2>&1 | tee gradle-assemble-debug-android-test.log
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: pocket-ledger-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload physical device APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: pocket-ledger-physical-device-apks
+          path: |
+            app/build/outputs/apk/debug/*.apk
+            app/build/outputs/apk/androidTest/debug/*.apk
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Start Android emulator
         run: |
           sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT}}"
@@ -111,19 +139,6 @@ jobs:
         run: |
           set -o pipefail
           ./gradlew connectedDebugAndroidTest --stacktrace 2>&1 | tee gradle-android-test.log
-
-      - name: Build debug APK
-        run: |
-          set -o pipefail
-          ./gradlew assembleDebug --stacktrace 2>&1 | tee gradle-assemble-debug.log
-
-      - name: Upload debug APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: pocket-ledger-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
-          retention-days: 14
 
       - name: Upload test reports
         if: always()
